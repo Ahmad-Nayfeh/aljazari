@@ -1,0 +1,63 @@
+{
+  "mode": "warm",
+  "conditions": "same context; service worker active; context.setOffline(true); CPU 4x; viewport 415x923 DPR 2.6",
+  "online_loads": [
+    {
+      "n": 1,
+      "first_frame_ms": 4429.1,
+      "controlled": false,
+      "caches": [
+        {
+          "k": "الجزري — نموذج أ-sw-cache-1796410650|3189472",
+          "n": [
+            "index.html",
+            "index.js",
+            "index.offline.html",
+            "index.icon.png",
+            "index.apple-touch-icon.png",
+            "index.audio.worklet.js",
+            "index.audio.position.worklet.js"
+          ]
+        }
+      ],
+      "offline_attempt": "FAILED: page.waitForFunction: Timeout 30000ms exceeded. | title=You are offline"
+    },
+    {
+      "n": 2,
+      "first_frame_ms": 4802.1,
+      "controlled": true,
+      "caches": [
+        {
+          "k": "الجزري — نموذج أ-sw-cache-1796410650|3189472",
+          "n": [
+            "index.html",
+            "index.js",
+            "index.offline.html",
+            "index.icon.png",
+            "index.apple-touch-icon.png",
+            "index.audio.worklet.js",
+            "index.audio.position.worklet.js",
+            "index.pck",
+            "index.wasm"
+          ]
+        }
+      ]
+    }
+  ],
+  "offline_after_n_online_loads": 2,
+  "first_frame_ms": [
+    2431.4,
+    2237.6,
+    2317.5,
+    2284.7,
+    2331
+  ],
+  "median_ms": 2317.5,
+  "console_tail": [
+    "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+    "ORNAMENT_SHAPES 150",
+    "FIRST_FRAME 2331 step=16"
+  ]
+}

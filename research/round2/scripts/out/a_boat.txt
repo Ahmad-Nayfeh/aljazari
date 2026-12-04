@@ -1,0 +1,35 @@
+A=337.5 cm2, H=6.0 cm, hull 688 g + sailor 200 g -> m=889 g; capacity A*H=2025 mL
+model=0.61: h0=26.33 mm, V_fill=1136 mL, Q=0.3157 mL/s, d=0.958 mm, Reh=688, Cd=0.610, h_cap(dry)=31.0 mm, descent speed 9.35 um/s
+model=merritt: h0=26.33 mm, V_fill=1136 mL, Q=0.3157 mL/s, d=0.928 mm, Reh=667, Cd=0.650, h_cap(dry)=32.0 mm, descent speed 9.35 um/s
+
+sensitivities dlnT/dlnx  [const Cd | Merritt Cd(Re)]
+  d (hole diameter)    -2.000 | -1.938
+  m (total mass)       -1.282 | -1.251
+  H (side height)      +1.782 | +1.782
+  A (waterplane)       +2.282 | +2.251
+  Cd                   -1 ; nu (temperature) via Cd(Re):  
+  T(20C)=3600 s, T(30C, nu=0.80e-6)=3649 s, T(10C, nu=1.31e-6)=3540 s
+
+combos: hole for 3600 s (Merritt) vs mass and beam
+  W=10 cm m=0.6 kg: h0=21.3 mm, freeboard at start 38.7 mm, d=0.954 mm, Reh=617, h_cap=31 mm
+  W=10 cm m=0.9 kg: h0=32.0 mm, freeboard at start 28.0 mm, d=0.732 mm, Reh=580, h_cap=41 mm
+  W=10 cm m=1.2 kg: h0=42.7 mm, freeboard at start 17.3 mm, d=0.533 mm, Reh=488, h_cap=56 mm
+  W=12 cm m=0.6 kg: h0=17.8 mm, freeboard at start 42.2 mm, d=1.146 mm, Reh=677, h_cap=26 mm
+  W=12 cm m=0.9 kg: h0=26.7 mm, freeboard at start 33.3 mm, d=0.920 mm, Reh=665, h_cap=32 mm
+  W=12 cm m=1.2 kg: h0=35.6 mm, freeboard at start 24.4 mm, d=0.731 mm, Reh=611, h_cap=41 mm
+  W=15 cm m=0.6 kg: h0=14.2 mm, freeboard at start 45.8 mm, d=1.416 mm, Reh=748, h_cap=21 mm
+  W=15 cm m=0.9 kg: h0=21.3 mm, freeboard at start 38.7 mm, d=1.176 mm, Reh=761, h_cap=25 mm
+  W=15 cm m=1.2 kg: h0=28.4 mm, freeboard at start 31.6 mm, d=0.988 mm, Reh=738, h_cap=30 mm
+  forward: d=0.8 mm -> T=5157.4 s (Cd=0.61), 4796.7 s (Merritt)
+  forward: d=0.9 mm -> T=4075.0 s (Cd=0.61), 3817.9 s (Merritt)
+  forward: d=1.0 mm -> T=3300.7 s (Cd=0.61), 3112.6 s (Merritt)
+  forward: d=1.2 mm -> T=2292.2 s (Cd=0.61), 2185.0 s (Merritt)
+
+== whistle
+tunic air column 7.5 cm x 19.6 cm2 = 147 mL; buoyancy of trapped air 1.44 N vs submerged weight 7.69 N
+before foundering: air speed in windway 14.85 mm/s  -> silent (threshold ~10 m/s)
+after foundering: p0=736 Pa (75 mm water), jet speed 35.0 m/s, initial air flow 43.2 mL/s
+time for water to fill the tunic T=6.81 s; audible (p>60 Pa, y>6.1 mm) for 4.87 s
+dlnT_whistle: d_w -2, Lt +0.5, tunic area +1.  With d_w=1.0 mm: 15.3 s; d_w=2.5 mm: 2.5 s
+founder: net weight 6.25 N on ~3.76 kg -> 7 cm drop in ~0.29 s (no drag; real ~2x)
+tub water depth must be 13 cm +- ~1 cm (shoulders); deeper by >3 cm floods the whistle (head at 16 cm)

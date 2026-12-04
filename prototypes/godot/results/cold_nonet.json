@@ -1,0 +1,52 @@
+{
+  "mode": "cold",
+  "conditions": "fresh browser per run; NO network throttle (localhost); CPU throttle 4x; viewport 415x923 DPR 2.6; brotli-11 precompressed",
+  "first_frame_ms": [
+    4355.7,
+    4449.8,
+    4536.1,
+    4559.1,
+    4521.6
+  ],
+  "median_ms": 4521.6,
+  "sim_step_at_first_frame": [
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "transferred_bytes": [
+    7216454,
+    7216454,
+    7216454,
+    7216454,
+    7216454
+  ],
+  "resources_run0": [
+    {
+      "n": "index.png",
+      "end": 25,
+      "xfer": 21743,
+      "enc": 21443
+    },
+    {
+      "n": "index.js",
+      "end": 27,
+      "xfer": 60154,
+      "enc": 59854
+    },
+    {
+      "n": "index.wasm",
+      "end": 818,
+      "xfer": 6902899,
+      "enc": 6902599
+    },
+    {
+      "n": "index.pck",
+      "end": 123,
+      "xfer": 231658,
+      "enc": 231358
+    }
+  ]
+}

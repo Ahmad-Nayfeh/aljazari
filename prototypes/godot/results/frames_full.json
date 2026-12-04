@@ -1,0 +1,118 @@
+{
+  "mode": "frames",
+  "variant": "full",
+  "cpu_throttle": 4,
+  "seconds": 60,
+  "webgl": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+    "canvas": [
+      1078,
+      2399
+    ]
+  },
+  "raf_delta_ms": {
+    "n": 478,
+    "mean": 129.667,
+    "p50": 133.3,
+    "p95": 150,
+    "p99": 200,
+    "max": 266.7,
+    "over16_7": 478,
+    "over20": 478,
+    "over33": 478
+  },
+  "main_loop_callback_ms": {
+    "n": 491,
+    "mean": 11.35,
+    "p50": 10.3,
+    "p95": 19,
+    "p99": 30.1,
+    "max": 47.8,
+    "over16_7": 34,
+    "over20": 17,
+    "over33": 4
+  },
+  "fps_mean": 7.71,
+  "godot": {
+    "frames": 468,
+    "process_delta_ms": {
+      "n": 468,
+      "mean": 66.678,
+      "p50": 66.667,
+      "p95": 72.533,
+      "p99": 73.8,
+      "max": 75,
+      "over16_7": 468,
+      "over20": 468,
+      "over33": 468
+    },
+    "time_process_monitor_1s_max_ms": {
+      "n": 468,
+      "mean": 16.064,
+      "p50": 14.9,
+      "p95": 28.3,
+      "p99": 46.8,
+      "max": 46.8,
+      "over16_7": 134,
+      "over20": 53,
+      "over33": 16
+    },
+    "time_physics_process_monitor_1s_max_ms": {
+      "n": 468,
+      "mean": 2.116,
+      "p50": 1,
+      "p95": 3.7,
+      "p99": 31.4,
+      "max": 31.4,
+      "over16_7": 15,
+      "over20": 7,
+      "over33": 0
+    },
+    "sim_ms_per_frame": {
+      "n": 468,
+      "mean": 0.145,
+      "p50": 0,
+      "p95": 0.8,
+      "p99": 1.3,
+      "max": 3.7,
+      "over16_7": 0,
+      "over20": 0,
+      "over33": 0
+    },
+    "gdscript_ms_per_frame": {
+      "n": 468,
+      "mean": 2.068,
+      "p50": 1.9,
+      "p95": 4.3,
+      "p99": 7.1,
+      "max": 13.5,
+      "over16_7": 0,
+      "over20": 0,
+      "over33": 0
+    },
+    "render_cpu_setup_ms": {
+      "n": 468,
+      "mean": 0.057,
+      "p50": 0,
+      "p95": 0.4,
+      "p99": 1,
+      "max": 2.4,
+      "over16_7": 0,
+      "over20": 0,
+      "over33": 0
+    },
+    "draw_calls": 278,
+    "objects": 662,
+    "video_adapter": "WebKit WebGL",
+    "video_vendor": "WebKit",
+    "api_version": "OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))",
+    "window_size": [
+      1078,
+      2399
+    ],
+    "sim_step": 4008
+  }
+}

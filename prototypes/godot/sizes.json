@@ -8,22 +8,10 @@
       "brotli11": 10421
     },
     {
-      "file": "index.144x144.png.import",
-      "raw": 952,
-      "gzip9": 452,
-      "brotli11": 403
-    },
-    {
       "file": "index.180x180.png",
       "raw": 14473,
       "gzip9": 14496,
       "brotli11": 14477
-    },
-    {
-      "file": "index.180x180.png.import",
-      "raw": 953,
-      "gzip9": 450,
-      "brotli11": 402
     },
     {
       "file": "index.512x512.png",
@@ -32,22 +20,10 @@
       "brotli11": 51412
     },
     {
-      "file": "index.512x512.png.import",
-      "raw": 952,
-      "gzip9": 452,
-      "brotli11": 403
-    },
-    {
       "file": "index.apple-touch-icon.png",
       "raw": 14473,
       "gzip9": 14496,
       "brotli11": 14477
-    },
-    {
-      "file": "index.apple-touch-icon.png.import",
-      "raw": 979,
-      "gzip9": 459,
-      "brotli11": 402
     },
     {
       "file": "index.audio.position.worklet.js",
@@ -72,12 +48,6 @@
       "raw": 5713,
       "gzip9": 5736,
       "brotli11": 5717
-    },
-    {
-      "file": "index.icon.png.import",
-      "raw": 943,
-      "gzip9": 447,
-      "brotli11": 395
     },
     {
       "file": "index.js",
@@ -110,12 +80,6 @@
       "brotli11": 19366
     },
     {
-      "file": "index.png.import",
-      "raw": 929,
-      "gzip9": 446,
-      "brotli11": 400
-    },
-    {
       "file": "index.service.worker.js",
       "raw": 5843,
       "gzip9": 2150,
@@ -129,8 +93,8 @@
     }
   ],
   "total": {
-    "raw": 40177409,
-    "gzip9": 10582569,
-    "brotli11": 7318897
+    "raw": 40171701,
+    "gzip9": 10579863,
+    "brotli11": 7316492
   }
 }
