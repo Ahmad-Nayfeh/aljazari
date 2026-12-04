@@ -539,7 +539,7 @@ Official documentation and registries (read today):
 Found through web search today (secondary):
 - PixiJS v8 Graphics guide and performance tips: https://pixijs.com/8.x/guides/components/scene-objects/graphics , https://pixijs.com/8.x/guides/concepts/performance-tips
 - Trusted Web Activity: https://developer.chrome.com/docs/android/trusted-web-activity/quick-start , https://developer.chrome.com/docs/android/trusted-web-activity/whats-new , https://developer.android.com/develop/ui/views/layout/webapps/guide-trusted-web-activities-version2
-- SwiftShader fallback removal: https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/swiftshader.md , https://groups.google.com/a/chromium.org/g/blink-dev/c/yhFguWS_3pM , https://developer.chrome.com/blog/supercharge-web-ai-testing
+- SwiftShader fallback removal: https://chromium.googlesource.com/chromium/src.git/+/lkgr-ios-internal/docs/gpu/swiftshader.md , https://groups.google.com/a/chromium.org/g/blink-dev/c/yhFguWS_3pM , https://developer.chrome.com/blog/supercharge-web-ai-testing
 - Godot determinism (third party): https://www.gdquest.com/library/glossary/deterministic_simulation , https://godot.rapier.rs/docs/documentation/determinism , https://forum.godotengine.org/t/gdscript-determinism/108246
 - Rapier determinism guide: https://rapier.rs/docs/user_guides/templates/determinism/ and https://www.rapier.rs/docs/user_guides/rust/determinism
 - PixiJS v8 launch / migration / 8.16.0: https://pixijs.com/blog/pixi-v8-launches , https://pixijs.com/8.x/guides/migrations/v8 , https://pixijs.com/blog/8.16.0
