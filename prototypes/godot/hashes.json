@@ -1,0 +1,137 @@
+{
+  "spec": {
+    "total_steps": 100000,
+    "hash_every": 10000,
+    "hash": "FNV-1a 64 over 32 little-endian bytes of [V1,V2,theta,omega]"
+  },
+  "godot_linux_headless": {
+    "engine": "Godot 4.7.2-stable (official) linux.x86_64 editor binary, --headless --script",
+    "runs": 9,
+    "processes": 3,
+    "all_runs_identical": true,
+    "ms_per_run": [
+      97,
+      93,
+      90,
+      100,
+      89,
+      90,
+      91,
+      95,
+      91
+    ],
+    "hashes": [
+      {
+        "hash": "f36c45517a3773e7",
+        "step": 10000
+      },
+      {
+        "hash": "72f7f1e8369800ca",
+        "step": 20000
+      },
+      {
+        "hash": "1b87e682e35463a3",
+        "step": 30000
+      },
+      {
+        "hash": "00f0b62c059c0619",
+        "step": 40000
+      },
+      {
+        "hash": "c0132c42e01deb93",
+        "step": 50000
+      },
+      {
+        "hash": "9cdb5f62f6aebfd9",
+        "step": 60000
+      },
+      {
+        "hash": "debcd0eb16b31ce3",
+        "step": 70000
+      },
+      {
+        "hash": "502b60051f6c43e6",
+        "step": 80000
+      },
+      {
+        "hash": "61927573bc026308",
+        "step": 90000
+      },
+      {
+        "hash": "bdb1b4b4ccc8adfa",
+        "step": 100000
+      }
+    ]
+  },
+  "godot_web_chromium": {
+    "engine": "Godot 4.7.2-stable (official) web export (wasm, nothreads) in headless Chromium 158.0.8127.88",
+    "runs": 6,
+    "page_loads": 2,
+    "all_runs_identical": true,
+    "ms_per_run": [
+      108,
+      99,
+      97,
+      113,
+      118,
+      130
+    ],
+    "hashes": [
+      {
+        "hash": "f36c45517a3773e7",
+        "step": 10000
+      },
+      {
+        "hash": "72f7f1e8369800ca",
+        "step": 20000
+      },
+      {
+        "hash": "1b87e682e35463a3",
+        "step": 30000
+      },
+      {
+        "hash": "00f0b62c059c0619",
+        "step": 40000
+      },
+      {
+        "hash": "c0132c42e01deb93",
+        "step": 50000
+      },
+      {
+        "hash": "9cdb5f62f6aebfd9",
+        "step": 60000
+      },
+      {
+        "hash": "debcd0eb16b31ce3",
+        "step": 70000
+      },
+      {
+        "hash": "502b60051f6c43e6",
+        "step": 80000
+      },
+      {
+        "hash": "61927573bc026308",
+        "step": 90000
+      },
+      {
+        "hash": "bdb1b4b4ccc8adfa",
+        "step": 100000
+      }
+    ]
+  },
+  "linux_equals_web": true,
+  "comparison_with_web_stack": {
+    "reference_present": true,
+    "reference_engines": [
+      "node: node v22.23.5 (V8 12.4.254.21-node.57) x64",
+      "chromium: chromium 158.0.8127.88 (Playwright headless)",
+      "firefox: undefined",
+      "webkit: undefined"
+    ],
+    "hashes_equal": true,
+    "checkpoints_equal": true,
+    "checkpoint_decimal_strings_equal": true,
+    "derived_constants_equal": true,
+    "gdscript_literal_parse_matches_js": true
+  }
+}

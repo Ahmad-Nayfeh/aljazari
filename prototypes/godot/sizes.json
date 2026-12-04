@@ -1,0 +1,136 @@
+{
+  "dir": "build/web",
+  "files": [
+    {
+      "file": "index.144x144.png",
+      "raw": 10417,
+      "gzip9": 10440,
+      "brotli11": 10421
+    },
+    {
+      "file": "index.144x144.png.import",
+      "raw": 952,
+      "gzip9": 452,
+      "brotli11": 403
+    },
+    {
+      "file": "index.180x180.png",
+      "raw": 14473,
+      "gzip9": 14496,
+      "brotli11": 14477
+    },
+    {
+      "file": "index.180x180.png.import",
+      "raw": 953,
+      "gzip9": 450,
+      "brotli11": 402
+    },
+    {
+      "file": "index.512x512.png",
+      "raw": 52393,
+      "gzip9": 51481,
+      "brotli11": 51412
+    },
+    {
+      "file": "index.512x512.png.import",
+      "raw": 952,
+      "gzip9": 452,
+      "brotli11": 403
+    },
+    {
+      "file": "index.apple-touch-icon.png",
+      "raw": 14473,
+      "gzip9": 14496,
+      "brotli11": 14477
+    },
+    {
+      "file": "index.apple-touch-icon.png.import",
+      "raw": 979,
+      "gzip9": 459,
+      "brotli11": 402
+    },
+    {
+      "file": "index.audio.position.worklet.js",
+      "raw": 2973,
+      "gzip9": 1168,
+      "brotli11": 895
+    },
+    {
+      "file": "index.audio.worklet.js",
+      "raw": 7298,
+      "gzip9": 2195,
+      "brotli11": 1820
+    },
+    {
+      "file": "index.html",
+      "raw": 5559,
+      "gzip9": 2268,
+      "brotli11": 1751
+    },
+    {
+      "file": "index.icon.png",
+      "raw": 5713,
+      "gzip9": 5736,
+      "brotli11": 5717
+    },
+    {
+      "file": "index.icon.png.import",
+      "raw": 943,
+      "gzip9": 447,
+      "brotli11": 395
+    },
+    {
+      "file": "index.js",
+      "raw": 279815,
+      "gzip9": 68917,
+      "brotli11": 59854
+    },
+    {
+      "file": "index.manifest.json",
+      "raw": 356,
+      "gzip9": 239,
+      "brotli11": 184
+    },
+    {
+      "file": "index.offline.html",
+      "raw": 971,
+      "gzip9": 587,
+      "brotli11": 377
+    },
+    {
+      "file": "index.pck",
+      "raw": 235220,
+      "gzip9": 232421,
+      "brotli11": 231358
+    },
+    {
+      "file": "index.png",
+      "raw": 21443,
+      "gzip9": 19459,
+      "brotli11": 19366
+    },
+    {
+      "file": "index.png.import",
+      "raw": 929,
+      "gzip9": 446,
+      "brotli11": 400
+    },
+    {
+      "file": "index.service.worker.js",
+      "raw": 5843,
+      "gzip9": 2150,
+      "brotli11": 1784
+    },
+    {
+      "file": "index.wasm",
+      "raw": 39514754,
+      "gzip9": 10153810,
+      "brotli11": 6902599
+    }
+  ],
+  "total": {
+    "raw": 40177409,
+    "gzip9": 10582569,
+    "brotli11": 7318897
+  }
+}

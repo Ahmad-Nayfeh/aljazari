@@ -14,6 +14,6 @@ await page.waitForTimeout(wait);
 await page.screenshot({ path: `screens/full${suf}.png` });
 await page.screenshot({ path: `screens/labels${suf}.png`, clip: { x: 150, y: 20, width: 265, height: 210 } });
 await page.screenshot({ path: `screens/title${suf}.png`, clip: { x: 40, y: 24, width: 335, height: 80 } });
-await page.screenshot({ path: `screens/labels_small${suf}.png`, clip: { x: 20, y: 360, width: 395, height: 250 } });
+await page.screenshot({ path: `screens/labels_small${suf}.png`, clip: { x: 215, y: 350, width: 200, height: 470 } });
 console.log(await page.evaluate(() => { const c = document.querySelector('canvas'); return JSON.stringify({ w: c.width, h: c.height, dpr: devicePixelRatio, title: document.title, step: window.__firstFrameStep, ff: window.__firstFrame }); }));
 await browser.close();
