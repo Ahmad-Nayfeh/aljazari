@@ -1,6 +1,6 @@
 {
   "scene-start": {
-    "firstFrameMs": 350,
+    "firstFrameMs": 347,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",
@@ -17,7 +17,7 @@
     "errors": []
   },
   "scene-step1900": {
-    "firstFrameMs": 271,
+    "firstFrameMs": 324,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",
@@ -34,7 +34,7 @@
     "errors": []
   },
   "scene-step7000": {
-    "firstFrameMs": 277,
+    "firstFrameMs": 316,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",
@@ -51,7 +51,7 @@
     "errors": []
   },
   "scene-font-fail-guarded": {
-    "firstFrameMs": 260,
+    "firstFrameMs": 327,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",
@@ -71,7 +71,7 @@
     ]
   },
   "scene-font-slow-guarded": {
-    "firstFrameMs": 1792,
+    "firstFrameMs": 1823,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",
@@ -88,7 +88,7 @@
     "errors": []
   },
   "scene-font-slow-noguard": {
-    "firstFrameMs": 309,
+    "firstFrameMs": 325,
     "info": {
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
       "vendor": "Google Inc. (Google)",

@@ -3,7 +3,7 @@
 > Always-current handover file. A new session reads this first, then `DECISIONS.md`, then `PLAN.md` (once it exists).
 
 ## Current phase
-**Phase 1 — Research, round 1** (started 2026-12-04). Nothing is built yet. No technology is chosen yet.
+**Phase 1 — Research.** Round 1 is complete and analysed (`research/ROUND_1.md`). Round 2 and the two technology prototypes (`prototypes/web`, `prototypes/godot`) are in progress.
 
 ## Done
 - Repository initialised on branch `claude/stoic-fermi-b8mr3d` (the only branch this session may push to).
