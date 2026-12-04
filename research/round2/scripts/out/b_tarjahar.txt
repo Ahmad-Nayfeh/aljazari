@@ -1,0 +1,40 @@
+R(cm) shell deck fit | m_eff(g)  D0(mm) h_start->h_end (mm)  V_end(mL)  d(1800 s) Cd=0.61 | Merritt | Reh range
+   8    273   82  40 |    471    48.4   47.9 ->  24.1         602    0.968 | 0.939 | 646-910
+   9    346  100  40 |    561    49.3   48.6 ->  22.5         966    1.244 | 1.216 | 808-1187
+  10    427  119  40 |    661    50.3   49.5 ->  21.4        1433    1.533 | 1.505 | 974-1483
+  11    517  140  40 |    772    51.4   50.6 ->  20.5        2016    1.833 | 1.807 | 1147-1800
+  12    615  162  40 |    892    52.7   51.7 ->  19.9        2727    2.146 | 2.122 | 1326-2137
+  13    722  186  40 |   1023    53.9   52.9 ->  19.4        3578    2.472 | 2.450 | 1512-2495
+
+reference: R=11 cm, m_bowl=697 g, +ball 90 g -string 15 g -> m=772 g, d=1.807 mm, T=1800.0 s
+ t(s)  draft D(mm)  inside z(mm)  head h(mm)  rim above water(mm)  Q(mL/s)
+    0     51.4         0.9        50.6          58.6           1.582
+  240     62.4        32.1        30.4          47.6           1.237
+  480     71.3        45.1        26.2          38.7           1.153
+  720     79.2        55.2        24.0          30.8           1.106
+  960     86.6        63.9        22.6          23.4           1.075
+ 1200     93.5        71.8        21.7          16.5           1.054
+ 1440    100.2        79.1        21.1           9.8           1.039
+ 1680    106.8        86.1        20.7           3.2           1.029
+ 1800    110.0        89.5        20.5           0.0           1.026
+bowl (and riding ball) descends 58.6 mm in the half hour; descent in first/last 4 min: 11.0 / 6.5 mm
+
+effects on T (same hole, Merritt):
+  no riding ball, no string                m=   697 g  T= 1958.5 s (+8.8 %)
+  ball 90 g, no counterweight              m=   787 g  T= 1770.5 s (-1.6 %)
+  ball + 5-dirham counterweight (TEXT)     m=   772 g  T= 1800.0 s (-0.0 %)
+  +10 g chain weight carried               m=   782 g  T= 1780.3 s (-1.1 %)
+  +30 g chain weight carried               m=   802 g  T= 1741.8 s (-3.2 %)
+  +100 g (serpent hanging on chain)        m=   872 g  T= 1615.4 s (-10.3 %)
+  wall buoyancy (shell*(1-1/8.5))          m=   711 g  T= 1927.0 s (+7.1 %)
+sensitivities dlnT/dlnx (Merritt | const):
+  d: -1.955 | -2.000
+  m: -0.852 | -0.874
+  R: +5.077 | +5.121
+dry-start check: h_cap(1.81 mm)=16.4 mm vs start head 50.6 mm, end head 20.5 mm
+same bowl as a 24-min ghati: d=2.025 mm
+
+== deck air / whistle
+cover radius 9.3 cm: trapped air 687 mL -> buoyancy 6.74 N; submerged weight of bowl+ball 6.66 N
+air volume that would float the full bowl: 679 mL -> bowl hangs until the whistle bleeds the air
+hanging with rim 4 cm under: dp 392 -> 147 Pa, jet 26 -> 16 m/s; whistle lasts 6.7 s (windway 3 mm); with 2 mm: 15.2 s; 4 mm: 3.8 s

@@ -1,0 +1,59 @@
+== Merritt (1967) curve as fitted by Wu, Burton & Schoenau 2002: Cd=0.61(1+1.07e^-0.126s-2.07e^-0.246s), s=sqrt(Re), Re=(Q/a)d/nu
+ Re      Cd     | Reh=Re/Cd
+     1  0.1981  |       5.0
+     4  0.3453  |      11.6
+    10  0.4682  |      21.4
+    25  0.5885  |      42.5
+    50  0.6560  |      76.2
+   100  0.6873  |     145.5
+   121  0.6889  |     175.6
+   200  0.6809  |     293.7
+   300  0.6658  |     450.6
+   500  0.6438  |     776.6
+   700  0.6314  |    1108.7
+  1000  0.6216  |    1608.7
+  1500  0.6149  |    2439.6
+  2000  0.6123  |    3266.3
+  3000  0.6107  |    4912.8
+  5000  0.6101  |    8195.5
+ 10000  0.6100  |   16393.4
+laminar slope dCd/dsqrt(Re) at 0 = 0.2284  (Wu Table 1: delta=0.23; Merritt quotes ~0.2)
+maximum Cd = 0.6889 at sqrt(Re)=11.07 (Re=123)
+
+== game fit Cd = 0.61*x*(x^2+a*x+b)/(x^3+c*x^2+d*x+e), x=sqrt(Reh), Reh=d*sqrt(2 g h)/nu
+a,b,c,d,e = 5.0277 156.2724 6.7789 22.0127 862.9016  max abs error 0.0035 over Reh 20..1e5
+rounded: [5.03, 156.27, 6.78, 22.01, 862.9]  max abs error 0.0035
+ Reh     Cd_Merritt  Cd_game   Cd_Lich(l/d=2)  Cd_Lich(l/d=4)
+    50   0.6111     0.6096    0.2912          0.1901
+   100   0.6745     0.6773    0.4284          0.3067
+   200   0.6884     0.6881    0.5605          0.4425
+   300   0.6803     0.6775    0.6248          0.5191
+   500   0.6616     0.6584    0.6879          0.6027
+   700   0.6479     0.6461    0.7192          0.6475
+  1000   0.6347     0.6349    0.7446          0.6860
+  1500   0.6232     0.6249    0.7660          0.7197
+  2000   0.6176     0.6195    0.7774          0.7383
+  3000   0.6129     0.6141    0.7899          0.7592
+  5000   0.6106     0.6098    0.8015          0.7793
+ 10000   0.6100     0.6072    0.8081          0.7906
+ 30000   0.6100     0.6066    0.8092          0.7918
+
+== capillary heads h=4 sigma/(rho g d) (dry start, upper bound); Bond number of tube; Bretherton limit
+d=0.5 mm  h_cap=59.4 mm
+d=0.8 mm  h_cap=37.1 mm
+d=1.0 mm  h_cap=29.7 mm
+d=1.2 mm  h_cap=24.7 mm
+d=1.5 mm  h_cap=19.8 mm
+d=2.0 mm  h_cap=14.8 mm
+d=3.0 mm  h_cap=9.9 mm
+Bretherton: bubble cannot rise in a vertical water-filled tube if rho g r^2/sigma < 0.842 -> d < 5.00 mm
+
+== Li et al. 2023 cylindrical Saxon bowls: M(g) R r D H (mm), t_theory(ideal) t_exp (s); our model and implied Cd
+M=  25.3 g 2r=   8 mm L/d=0.40: t_ideal(ours)=  1.54 s (paper 1.55); t_exp=1.95; implied Cd=0.79; (paper ratio 0.79); Reh~4334
+M=  36.8 g 2r=  10 mm L/d=0.34: t_ideal(ours)=  1.68 s (paper 1.63); t_exp=2.04; implied Cd=0.82; (paper ratio 0.80); Reh~5338
+M=  59.9 g 2r=  12 mm L/d=0.31: t_ideal(ours)=  2.17 s (paper 2.01); t_exp=2.51; implied Cd=0.87; (paper ratio 0.80); Reh~6501
+M=  94.9 g 2r=  14 mm L/d=0.30: t_ideal(ours)=  2.50 s (paper 2.41); t_exp=3.62; implied Cd=0.69; (paper ratio 0.67); Reh~8077
+M= 140.9 g 2r=  18 mm L/d=0.25: t_ideal(ours)=  2.41 s (paper 2.32); t_exp=2.61; implied Cd=0.92; (paper ratio 0.89); Reh~10787
+M= 140.8 g 2r=  20 mm L/d=0.23: t_ideal(ours)=  1.95 s (paper 1.9); t_exp=2.16; implied Cd=0.90; (paper ratio 0.88); Reh~11981
+M= 222.9 g 2r=  16 mm L/d=0.31: t_ideal(ours)=  5.23 s (paper 4.87); t_exp=6.99; implied Cd=0.75; (paper ratio 0.70); Reh~9966
+M= 223.1 g 2r=   8 mm L/d=0.61: t_ideal(ours)= 20.88 s (paper 19.27); t_exp=25.47; implied Cd=0.82; (paper ratio 0.76); Reh~4985
