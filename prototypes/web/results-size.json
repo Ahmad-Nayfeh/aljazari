@@ -1,0 +1,70 @@
+{
+  "dir": "dist",
+  "rows": [
+    {
+      "file": "assets/amiri-arabic-400-normal-D0NIBXga.woff2",
+      "raw": 108560,
+      "gzip9": 108234,
+      "brotli11": 108055
+    },
+    {
+      "file": "assets/amiri-arabic-700-normal-D8FrblyB.woff2",
+      "raw": 99968,
+      "gzip9": 99474,
+      "brotli11": 99323
+    },
+    {
+      "file": "assets/browserAll-DlTm120N.js",
+      "raw": 43478,
+      "gzip9": 11098,
+      "brotli11": 9840
+    },
+    {
+      "file": "assets/index-B7mgFl_j.js",
+      "raw": 449415,
+      "gzip9": 132367,
+      "brotli11": 109772
+    },
+    {
+      "file": "assets/webworkerAll-DGh-yWS9.js",
+      "raw": 28,
+      "gzip9": 48,
+      "brotli11": 32
+    },
+    {
+      "file": "icon.svg",
+      "raw": 363,
+      "gzip9": 232,
+      "brotli11": 204
+    },
+    {
+      "file": "index.html",
+      "raw": 1113,
+      "gzip9": 683,
+      "brotli11": 467
+    },
+    {
+      "file": "manifest.webmanifest",
+      "raw": 311,
+      "gzip9": 244,
+      "brotli11": 195
+    },
+    {
+      "file": "sw.js",
+      "raw": 1476,
+      "gzip9": 815,
+      "brotli11": 706
+    },
+    {
+      "file": "workbox-2fbc6a65.js",
+      "raw": 15026,
+      "gzip9": 5168,
+      "brotli11": 4669
+    }
+  ],
+  "total": {
+    "raw": 719738,
+    "gzip9": 358363,
+    "brotli11": 333263
+  }
+}

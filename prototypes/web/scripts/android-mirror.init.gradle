@@ -1,0 +1,17 @@
+// Gradle init script: Maven Central answered HTTP 429 from this container, so every repository
+// that points at Maven Central is redirected to Google's mirror. Use: gradle -I ../scripts/android-mirror.init.gradle ...
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def redirect = { repos ->
+  repos.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).configureEach { r ->
+    def u = r.url.toString()
+    if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = uri(MIRROR) }
+  }
+}
+beforeSettings { s ->
+  redirect(s.pluginManagement.repositories)
+  redirect(s.dependencyResolutionManagement.repositories)
+}
+allprojects { p ->
+  redirect(p.buildscript.repositories)
+  redirect(p.repositories)
+}

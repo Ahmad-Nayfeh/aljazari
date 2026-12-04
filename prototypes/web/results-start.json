@@ -1,0 +1,67 @@
+{
+  "conditions": "Playwright Chromium headless, viewport 415x923 DPR 2.6, CPU throttle 4x, network 10 Mbit/s / 40 ms (cold), offline (warm); brotli-11 precompressed; sub-path /aljazari/",
+  "reps": 5,
+  "cold_median_ms": 1154,
+  "cold_min_ms": 1100.5,
+  "cold_max_ms": 1268.1,
+  "warm_offline_median_ms": 732.5,
+  "warm_min_ms": 642.1,
+  "warm_max_ms": 818.9,
+  "detail": [
+    {
+      "rep": 1,
+      "cold_ms": 1154,
+      "responseEnd_ms": 47.4,
+      "bytes_before_first_frame": 334718,
+      "bytes_incl_precache": 334718,
+      "warm_offline_ms": 816.5,
+      "sw_controlled": true,
+      "server_requests_during_offline_reload": 0,
+      "sim_running_after_reload": true
+    },
+    {
+      "rep": 2,
+      "cold_ms": 1147.6,
+      "responseEnd_ms": 47.9,
+      "bytes_before_first_frame": 334718,
+      "bytes_incl_precache": 334718,
+      "warm_offline_ms": 732.5,
+      "sw_controlled": true,
+      "server_requests_during_offline_reload": 0,
+      "sim_running_after_reload": true
+    },
+    {
+      "rep": 3,
+      "cold_ms": 1268.1,
+      "responseEnd_ms": 44.7,
+      "bytes_before_first_frame": 334718,
+      "bytes_incl_precache": 334718,
+      "warm_offline_ms": 652,
+      "sw_controlled": true,
+      "server_requests_during_offline_reload": 0,
+      "sim_running_after_reload": true
+    },
+    {
+      "rep": 4,
+      "cold_ms": 1100.5,
+      "responseEnd_ms": 51.4,
+      "bytes_before_first_frame": 334718,
+      "bytes_incl_precache": 334718,
+      "warm_offline_ms": 818.9,
+      "sw_controlled": true,
+      "server_requests_during_offline_reload": 0,
+      "sim_running_after_reload": true
+    },
+    {
+      "rep": 5,
+      "cold_ms": 1242.6,
+      "responseEnd_ms": 61.6,
+      "bytes_before_first_frame": 334718,
+      "bytes_incl_precache": 334718,
+      "warm_offline_ms": 642.1,
+      "sw_controlled": true,
+      "server_requests_during_offline_reload": 0,
+      "sim_running_after_reload": true
+    }
+  ]
+}

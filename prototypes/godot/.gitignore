@@ -1,0 +1,10 @@
+.godot/
+build/
+*.apk
+*.apk.idsig
+*.aab
+*.wasm
+*.pck
+*.keystore
+*.jks
+node_modules/

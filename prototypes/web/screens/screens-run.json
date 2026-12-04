@@ -1,0 +1,107 @@
+{
+  "scene-start": {
+    "firstFrameMs": 350,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "loaded"
+    },
+    "fontAttr": "loaded",
+    "errors": []
+  },
+  "scene-step1900": {
+    "firstFrameMs": 271,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "loaded"
+    },
+    "fontAttr": "loaded",
+    "errors": []
+  },
+  "scene-step7000": {
+    "firstFrameMs": 277,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "loaded"
+    },
+    "fontAttr": "loaded",
+    "errors": []
+  },
+  "scene-font-fail-guarded": {
+    "firstFrameMs": 260,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "fallback"
+    },
+    "fontAttr": "fallback",
+    "errors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "scene-font-slow-guarded": {
+    "firstFrameMs": 1792,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "loaded"
+    },
+    "fontAttr": "loaded",
+    "errors": []
+  },
+  "scene-font-slow-noguard": {
+    "firstFrameMs": 309,
+    "info": {
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": [
+        1079,
+        2400
+      ],
+      "dpr": 2.5999999046325684,
+      "shapes": 164,
+      "font": "unguarded"
+    },
+    "fontAttr": "unguarded",
+    "errors": []
+  }
+}

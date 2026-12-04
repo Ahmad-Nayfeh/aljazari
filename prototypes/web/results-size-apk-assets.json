@@ -1,0 +1,52 @@
+{
+  "dir": "dist-apk",
+  "rows": [
+    {
+      "file": "assets/amiri-arabic-400-normal-D0NIBXga.woff2",
+      "raw": 108560,
+      "gzip9": 108234,
+      "brotli11": 108055
+    },
+    {
+      "file": "assets/amiri-arabic-700-normal-D8FrblyB.woff2",
+      "raw": 99968,
+      "gzip9": 99474,
+      "brotli11": 99323
+    },
+    {
+      "file": "assets/browserAll-DgefeqhG.js",
+      "raw": 43478,
+      "gzip9": 11097,
+      "brotli11": 9841
+    },
+    {
+      "file": "assets/index-DeUjuNbO.js",
+      "raw": 449267,
+      "gzip9": 132293,
+      "brotli11": 109666
+    },
+    {
+      "file": "assets/webworkerAll-BFfmEQz4.js",
+      "raw": 28,
+      "gzip9": 48,
+      "brotli11": 32
+    },
+    {
+      "file": "icon.svg",
+      "raw": 363,
+      "gzip9": 232,
+      "brotli11": 204
+    },
+    {
+      "file": "index.html",
+      "raw": 1062,
+      "gzip9": 664,
+      "brotli11": 455
+    }
+  ],
+  "total": {
+    "raw": 702726,
+    "gzip9": 352042,
+    "brotli11": 327576
+  }
+}
