@@ -8,7 +8,7 @@ const BASE = process.env.URL || 'http://127.0.0.1:8792/index.html';
 const mode = process.argv[2];
 const median = a => { const s = [...a].sort((x, y) => x - y); const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.ceil(p / 100 * s.length) - 1)]; };
-const stats = a => ({ n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3), p50: +pct(a, 50).toFixed(3), p95: +pct(a, 95).toFixed(3), p99: +pct(a, 99).toFixed(3), max: +Math.max(...a).toFixed(3), over16_7: a.filter(x => x > 16.7).length, over33: a.filter(x => x > 33.4).length });
+const stats = a => ({ n: a.length, mean: +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3), p50: +pct(a, 50).toFixed(3), p95: +pct(a, 95).toFixed(3), p99: +pct(a, 99).toFixed(3), max: +Math.max(...a).toFixed(3), over16_7: a.filter(x => x > 16.7).length, over20: a.filter(x => x > 20).length, over33: a.filter(x => x > 33.4).length });
 
 async function open(browser, { vw = 415, vh = 923, dpr = 2.6, cpu = 4, net = false } = {}) {
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: dpr, locale: 'ar' });
@@ -28,7 +28,7 @@ if (mode === 'cold') {
   const runs = [];
   for (let i = 0; i < 5; i++) {
     const browser = await chromium.launch();
-    const { page } = await open(browser, { net: true });
+    const { page } = await open(browser, { net: !process.env.NONET });
     await page.goto(BASE, { waitUntil: 'commit' });
     const r = await firstFrame(page);
     r.transferred = r.res.reduce((a, x) => a + (x.xfer || 0), 0);
@@ -36,7 +36,8 @@ if (mode === 'cold') {
     await browser.close();
   }
   const out = { mode, conditions: 'fresh browser per run; CDP net 10 Mbit/s down+up, 40 ms latency; CPU throttle 4x; viewport 415x923 DPR 2.6; brotli-11 precompressed', first_frame_ms: runs.map(r => +r.t.toFixed(1)), median_ms: +median(runs.map(r => r.t)).toFixed(1), sim_step_at_first_frame: runs.map(r => r.step), transferred_bytes: runs.map(r => r.transferred), resources_run0: runs[0].res };
-  fs.writeFileSync('results/cold.json', JSON.stringify(out, null, 2)); console.log(JSON.stringify({ median_ms: out.median_ms, runs: out.first_frame_ms }));
+  if (process.env.NONET) out.conditions = out.conditions.replace('CDP net 10 Mbit/s down+up, 40 ms latency', 'NO network throttle (localhost)');
+  fs.writeFileSync(process.env.NONET ? 'results/cold_nonet.json' : 'results/cold.json', JSON.stringify(out, null, 2)); console.log(JSON.stringify({ median_ms: out.median_ms, runs: out.first_frame_ms }));
 }
 
 if (mode === 'warm') {
@@ -72,7 +73,14 @@ if (mode === 'frames') {
   const cpu = +(process.env.CPU || 4);
   const browser = await chromium.launch();
   const { page } = await open(browser, variant === 'tiny' ? { vw: 64, vh: 64, dpr: 1, cpu } : { cpu });
-  await page.addInitScript(() => { window.__raf = []; let last = 0; const f = t => { if (window.__rec && last) window.__raf.push(t - last); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await page.addInitScript(() => {
+    window.__raf = []; window.__cb = [];
+    const orig = window.requestAnimationFrame.bind(window);
+    // Wrap rAF: the duration of the engine's rAF callback = CPU time of one whole Godot main-loop iteration on the main thread
+    // (sim + scripts + canvas culling/batching + GL command submission; GPU-process rasterisation is not included).
+    window.requestAnimationFrame = cb => orig(t => { const a = performance.now(); cb(t); if (window.__rec) window.__cb.push(performance.now() - a); });
+    let last = 0; const f = t => { if (window.__rec && last) window.__raf.push(t - last); last = t; orig(f); }; orig(f);
+  });
   await page.goto(BASE);
   await firstFrame(page);
   await page.waitForTimeout(2000);
@@ -80,14 +88,14 @@ if (mode === 'frames') {
   await page.evaluate(() => { window.__dumpReq = true; }); await page.waitForFunction(() => window.__godotStats, null, { timeout: 30000 });
   const n0 = await page.evaluate(() => { const n = window.__godotStats.delta_ms.length; window.__godotStats = null; return n; });
   await page.waitForTimeout(secs * 1000);
-  const raf = await page.evaluate(() => { window.__rec = false; return window.__raf; });
+  const { raf, cb } = await page.evaluate(() => { window.__rec = false; return { raf: window.__raf, cb: window.__cb }; });
   await page.evaluate(() => { window.__dumpReq = true; }); await page.waitForFunction(() => window.__godotStats, null, { timeout: 30000 });
   const g = await page.evaluate(() => window.__godotStats);
   const gl = await page.evaluate(() => { const c = document.createElement('canvas'); const x = c.getContext('webgl2'); const e = x.getExtension('WEBGL_debug_renderer_info'); return { renderer: e ? x.getParameter(e.UNMASKED_RENDERER_WEBGL) : x.getParameter(x.RENDERER), vendor: e ? x.getParameter(e.UNMASKED_VENDOR_WEBGL) : x.getParameter(x.VENDOR), version: x.getParameter(x.VERSION), ua: navigator.userAgent, canvas: [document.querySelector('canvas').width, document.querySelector('canvas').height] }; });
   const sl = k => g[k].slice(n0);
-  const out = { mode, variant, cpu_throttle: cpu, seconds: secs, webgl: gl, raf_delta_ms: stats(raf), fps_mean: +(1000 / (raf.reduce((a, b) => a + b, 0) / raf.length)).toFixed(2),
-    godot: { frames: sl('delta_ms').length, process_delta_ms: stats(sl('delta_ms')), time_process_monitor_ms: stats(sl('process_ms')), time_physics_process_monitor_ms: stats(sl('physics_ms')), sim_ms_per_frame: stats(sl('sim_ms')), render_cpu_setup_ms: stats(sl('setup_ms')), draw_calls: g.draw_calls, objects: g.objects, video_adapter: g.video_adapter, video_vendor: g.video_vendor, api_version: g.api_version, window_size: g.window_size, sim_step: g.sim_step } };
-  fs.writeFileSync(`results/frames_${variant}${cpu === 4 ? '' : '_cpu' + cpu}.json`, JSON.stringify(out, null, 2)); console.log(JSON.stringify(out, null, 1));
+  const out = { mode, variant, cpu_throttle: cpu, seconds: secs, webgl: gl, raf_delta_ms: stats(raf), main_loop_callback_ms: stats(cb), fps_mean: +(1000 / (raf.reduce((a, b) => a + b, 0) / raf.length)).toFixed(2),
+    godot: { frames: sl('delta_ms').length, process_delta_ms: stats(sl('delta_ms')), time_process_monitor_1s_max_ms: stats(sl('process_ms')), time_physics_process_monitor_1s_max_ms: stats(sl('physics_ms')), sim_ms_per_frame: stats(sl('sim_ms')), gdscript_ms_per_frame: stats(sl('script_ms')), render_cpu_setup_ms: stats(sl('setup_ms')), draw_calls: g.draw_calls, objects: g.objects, video_adapter: g.video_adapter, video_vendor: g.video_vendor, api_version: g.api_version, window_size: g.window_size, sim_step: g.sim_step } };
+  fs.writeFileSync(`results/frames_${variant}${cpu === 4 ? '' : '_cpu' + cpu}.json`, JSON.stringify(out, null, 2)); fs.writeFileSync(`results/frames_${variant}${cpu === 4 ? '' : '_cpu' + cpu}_raw.json`, JSON.stringify({ raf, cb })); console.log(JSON.stringify(out));
   await browser.close();
 }
 

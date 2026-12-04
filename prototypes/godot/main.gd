@@ -42,6 +42,8 @@ var st_process := PackedFloat32Array()
 var st_physics := PackedFloat32Array()
 var st_sim := PackedFloat32Array()
 var st_setup := PackedFloat32Array()
+var st_script := PackedFloat32Array()
+var script_usec_this_frame := 0
 var recording := false
 var poll_acc := 0.0
 
@@ -145,11 +147,15 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	var tp0 := Time.get_ticks_usec()
 	t_vis += delta
 	frame_no += 1
 	_update_readout()
 	machine.queue_redraw()
 	if recording:
+		# sim + _process + previous frame's _draw_machine (GDScript time only)
+		st_script.append(float(script_usec_this_frame + sim_usec_this_frame + int(Time.get_ticks_usec() - tp0)) / 1000.0)
+		script_usec_this_frame = 0
 		st_delta.append(delta * 1000.0)
 		st_process.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
 		st_physics.append(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
@@ -161,7 +167,7 @@ func _process(delta: float) -> void:
 			if int(JavaScriptBridge.eval("window.__dumpReq ? 1 : 0", true)) == 1:
 				var d := {
 					"delta_ms": Array(st_delta), "process_ms": Array(st_process), "physics_ms": Array(st_physics),
-					"sim_ms": Array(st_sim), "setup_ms": Array(st_setup), "sim_step": sim.step_index,
+					"sim_ms": Array(st_sim), "script_ms": Array(st_script), "setup_ms": Array(st_setup), "sim_step": sim.step_index,
 					"draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 					"objects": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
 					"video_adapter": RenderingServer.get_video_adapter_name(),
@@ -203,6 +209,7 @@ func _water(x0: float, x1: float, base_y: float, level_px: float, amp: float) ->
 
 
 func _draw_machine() -> void:
+	var td0 := Time.get_ticks_usec()
 	var m := machine
 	var a := Engine.get_physics_interpolation_fraction()
 	var h1 := sim.h1(a)
@@ -269,3 +276,4 @@ func _draw_machine() -> void:
 	m.draw_rect(Rect2(FLOAT_X - 20, f_bot - f_h, 40, f_h), GOLD)
 	m.draw_rect(Rect2(FLOAT_X - 20, f_bot - f_h, 40, f_h), INK, false, 1.6, true)
 	m.draw_line(Vector2(FLOAT_X - 20, f_bot - f_h * 0.5), Vector2(FLOAT_X + 20, f_bot - f_h * 0.5), INK, 1.0, true)
+	script_usec_this_frame += Time.get_ticks_usec() - td0
