@@ -1,0 +1,28 @@
+{
+  "name": "aljazari",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:apk": "tsc --noEmit && vite build --mode apk --outDir dist-apk",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource-variable/noto-naskh-arabic": "^5.2.0",
+    "pixi.js": "^8.23.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "*",
+    "workbox-window": "^7.4.1"
+  }
+}
