@@ -24,11 +24,12 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   const primary = h('button.btn.primary', { onclick: onPrimary }, t(L.primary));
   const speedBtns = SPEEDS.map((v) => h('button.seg', { onclick: () => setSpeed(v), 'aria-pressed': 'false' }, num(v) + '×'));
   const skipBtn = h('button.btn.small', { onclick: onSkip, title: t('skip'), 'aria-label': t('skip') }, '⏭');
-  const chipsBox = h('div.tuning');
+  const dense = L.controls.length >= 3;
+  const chipsBox = h(dense ? 'div.tuning.dense' : 'div.tuning');
   const sheet = h('div.sheet', { hidden: true });
   const card = h('div.card', { hidden: true });
   const slot = h('div.slot');
-  const el = h('section.level', null,
+  const el = h(dense ? 'section.level.dense' : 'section.level', null,
     h('header.head', null,
       h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'),
       h('h1', null, h('span.lvno', null, num(Number(id.split('.')[1]))), ' ', t('l' + id)),
@@ -57,9 +58,11 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       }
       const box = h('div.ctl', null, h('label', null, t(ctl.label) + ' — ' + t(ctl.unit)), row);
       if (ctl.fresh) {
-        const fresh = h('button.btn.small', { onclick: () => choose(k, ctl.options[0], true) }, t(ctl.fresh));
+        const fresh = h('button.btn.small', { onclick: () => choose(k, ctl.options[0], true), title: ctl.hint ? t(ctl.hint) : '' }, t(ctl.fresh));
         fresh.disabled = running || c[k] === ctl.options[0];
-        box.append(h('div.ctlfoot', null, h('small', null, ctl.hint ? t(ctl.hint) : ''), fresh));
+        // with many controls there is no room for the hint line: the button joins the row of chips
+        if (dense) row.append(fresh);
+        else box.append(h('div.ctlfoot', null, h('small', null, ctl.hint ? t(ctl.hint) : ''), fresh));
       }
       chipsBox.append(box);
     });

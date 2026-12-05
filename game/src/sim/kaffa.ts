@@ -17,6 +17,8 @@ export interface KaffaParams {
   pivot: number;
   /** counterweight on the servant's arm (kg); 0 = no servant in this level */
   counter: number;
+  /** how many glasses are wanted: after each but the last, the glass is taken and the servant pushed back */
+  guests?: number;
 }
 /** The vessel (all reconstructed; the text gives the charge, not the vessel's measures). */
 export const KAFFA = {
@@ -37,6 +39,7 @@ export const SERVANT = {
   slope: 0.0523, rolling: 0.02, // sin of the channel's slope; rolling resistance
   catchR: 0.03, // the glass leaves the pipe's stream after this travel (m)
   travel: 0.22, // she stops against the door frame (m)
+  tTake: 25, // a guest takes the glass, drinks and pushes her back (s)
 };
 const CAP = 0.5 * KAFFA.L * KAFFA.H * KAFFA.w;
 
@@ -104,6 +107,9 @@ export class KaffaSim {
   /** flows this step, for drawing and sound (m3/s) */
   qDrip = 0; qPour = 0; qPipe = 0;
   private vTip: number;
+  private away = 0;
+  /** glasses carried out so far */
+  served = 0;
   constructor(p: KaffaParams) {
     this.p = p;
     this.s[0] = p.tankDepth;
@@ -188,7 +194,12 @@ export class KaffaSim {
       if (s[9] === 1 && s[7] < SERVANT.travel) {
         s[8] += G * (SERVANT.slope - SERVANT.rolling) * DT;
         s[7] += s[8] * DT;
-        if (s[7] >= SERVANT.travel) { s[7] = SERVANT.travel; s[8] = 0; this.emit('out', s[6] * 1e6); }
+        if (s[7] >= SERVANT.travel) { s[7] = SERVANT.travel; s[8] = 0; this.away = 0; this.served++; this.emit('out', s[6] * 1e6); }
+      }
+      // a guest takes the glass, drinks, sets it back empty and pushes the servant in behind her doors
+      if (s[9] === 1 && s[7] >= SERVANT.travel && this.served < (p.guests ?? 1)) {
+        this.away += DT;
+        if (this.away >= SERVANT.tTake) { s[6] = 0; s[7] = 0; s[8] = 0; s[9] = 0; this.emit('return'); }
       }
     }
     this.steps++;

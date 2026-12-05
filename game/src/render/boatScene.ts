@@ -37,6 +37,8 @@ export class BoatScene {
   private font: string;
   /** set by the level: which hole diameter (m) to draw */
   hole = 0.001;
+  /** lead ballast laid on the floor (kg): drawn as ingots, one per 100 g */
+  cargo = 0;
 
   constructor(font: string) {
     this.font = font;
@@ -122,6 +124,11 @@ export class BoatScene {
   private drawSailor(): void {
     const g = this.sailor, s = this.s;
     g.clear();
+    // lead ingots on the floor, aft of the sailor
+    for (let k = 0; k < Math.round(this.cargo * 10); k++) {
+      const bx = this.boatLen * s * 0.2 + k * 0.03 * s, bw = 0.024 * s, bh = 0.01 * s;
+      g.rect(bx, -bh, bw, bh).fill(0x5f6470).stroke({ color: C.ink, width: 1 });
+    }
     const hem = SAILOR.hem * s, sh = SAILOR.shoulders * s, head = SAILOR.head * s;
     const wHem = 0.03 * s, wSh = 0.017 * s; // half widths
     // legs
@@ -177,6 +184,8 @@ export class BoatScene {
 
   /** forget ripples and bubbles (new run) */
   reset(): void {
+    this.drawHull();
+    this.drawSailor();
     this.bubbles.length = 0;
     this.lastEvents = 0;
     this.bob = 0;
@@ -189,6 +198,7 @@ export class BoatScene {
     if (sim.p.length !== this.boatLen || sim.p.side !== this.side) {
       this.boatLen = sim.p.length; this.side = sim.p.side;
       this.drawHull();
+      this.drawSailor();
     }
     // react to new events with ripples (decoration only)
     for (; this.lastEvents < sim.events.length; this.lastEvents++) {

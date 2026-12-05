@@ -76,4 +76,13 @@ describe('whistling boat (VI.5)', () => {
     expect(run()).toBe(h);
     expect(h).toMatchInlineSnapshot(`"6b9c4cb6ec518f6e"`);
   });
+  it('B-cargo: lead ballast shortens the time in proportion to the freeboard volume it takes away', () => {
+    const time = (cargo: number): number => { const s = new BoatSim({ ...BOAT_HULL, mass: BOAT_HULL.mass + cargo, hole: 0.001, tubDepth: 0.13, wet: true }); s.launch(); return s.runUntil('founder', 2e6)!.t; };
+    const room = (cargo: number): number => BOAT_HULL.length * BOAT_HULL.width * BOAT_HULL.side - (BOAT_HULL.mass + cargo) / RHO;
+    const t0 = time(0), t3 = time(0.3);
+    // the head across the hole is (mass / rho A), so flow goes as sqrt(mass); time = room / flow
+    const predicted = (room(0.3) / room(0)) / Math.sqrt((BOAT_HULL.mass + 0.3) / BOAT_HULL.mass);
+    expect(Math.abs(t3 / t0 - predicted)).toBeLessThan(0.01);
+    expect(Math.abs(t3 - 40 * 60)).toBeLessThan(60);
+  });
 });

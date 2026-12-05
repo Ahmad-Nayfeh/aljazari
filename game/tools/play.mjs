@@ -17,8 +17,8 @@ if (chip !== '-') for (const c of chip.split(',')) await p.click(`.chip:text-is(
 await p.click('.controls .btn:not(.primary)'); // skip to the event
 const t0 = Date.now();
 const again = setInterval(() => { p.click('.controls .btn:not(.primary)').catch(() => undefined); }, 2500);
-if (when === 'card') await p.waitForSelector('.card:not([hidden])', { timeout: 60000 });
-else if (when === 'end') await p.waitForFunction(() => { const x = document.querySelector('.result')?.textContent; return x && !x.includes('⏭'); }, null, { timeout: 60000 });
+if (when === 'card') await p.waitForSelector('.card:not([hidden])', { timeout: 400000 });
+else if (when === 'end') await p.waitForFunction(() => { const x = document.querySelector('.result')?.textContent; return x && !x.includes('⏭'); }, null, { timeout: 400000 });
 else await p.waitForTimeout(+when);
 clearInterval(again);
 console.log('wall s:', ((Date.now() - t0) / 1000).toFixed(1), '| time:', await p.textContent('.readouts b'), '| result:', await p.textContent('.result'));

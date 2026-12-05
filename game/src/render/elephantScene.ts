@@ -1,5 +1,6 @@
 // Machine 3 drawn as one page: the elephant with a window cut in its side to show the tank and the bowl,
-// the scribe and his scale, the castle with bird and falcon, one serpent on its axle, the vase and the mahout.
+// the scribe and his scale, the castle with its bird, hour dial and Balance, two falcons, two serpents on their axles,
+// two vases and the mahout. The left-hand set mirrors the right-hand one about the castle's centre line.
 import { Container, Graphics, Text } from 'pixi.js';
 import { CLOCK, ClockPhase, type ElephantSim } from '../sim/elephant.ts';
 import { arc, bez, rect, shape, stroke, type Pt } from './ink.ts';
@@ -7,8 +8,9 @@ import { C } from './palette.ts';
 
 const WATER = 0x2c5b82;
 const TANK = { x0: 0.53, x1: 0.87, bot: 0.29, top: 0.63, level: 0.56 }, BOWL_X = 0.70;
-const AXLE = { x: 0.80, y: 1.10 }, FLOOR_Y = 0.82, VASE = { x: 0.95, y: 0.74 }, SCRIBE = { x: 0.585, y: 0.855 };
-const BEAK = { x: 0.993, y: 1.375 }, BIRD = { x: 0.71, y: 1.745 }, MAHOUT = { x: 1.10, y: 0.80 };
+const AXLE = { x: 0.86, y: 1.10 }, FLOOR_Y = 0.82, VASE = { x: 1.01, y: 0.74 }, SCRIBE = { x: 0.585, y: 0.855 };
+const BEAK = { x: 1.053, y: 1.375 }, BIRD = { x: 0.71, y: 1.745 }, MAHOUT = { x: 1.16, y: 0.80 };
+const MID = 0.71, BAL = { x: 0.71, y: 1.505 }, DIAL = { x: 0.71, y: 1.612, r: 0.092 };
 
 export class ElephantScene {
   readonly root = new Container();
@@ -18,6 +20,7 @@ export class ElephantScene {
   private back = new Graphics();
   private dyn = new Graphics();
   private serpent = new Graphics();
+  private serpentL = new Graphics();
   private front = new Graphics();
   private labels = new Container();
   private s = 300; private ox = 0; private oy = 0; private x0 = 0; private y0 = 0;
@@ -26,10 +29,12 @@ export class ElephantScene {
   private font: string;
   view: 'low' | 'all' = 'all';
   tail = 0.04;
+  /** lead ball of the Balance (kg): drawn larger when heavier */
+  lead = 0.015;
 
   constructor(font: string) {
     this.font = font;
-    this.inner.addChild(this.back, this.dyn, this.serpent, this.front, this.labels);
+    this.inner.addChild(this.back, this.dyn, this.serpentL, this.serpent, this.front, this.labels);
     this.root.addChild(this.inner, this.clipG, this.frameG);
   }
   private X(m: number): number { return this.ox + (m - this.x0) * this.s; }
@@ -63,9 +68,10 @@ export class ElephantScene {
     };
     L('ا', TANK.x0 - 0.045, 0.45, true);
     L('ب', SCRIBE.x - 0.13, 0.93, true);
-    L('ج', AXLE.x - 0.17, 1.2, all);
-    L('د', 1.1, 1.5, all);
-    L('ه', 1.08, 1.0, all);
+    L('ج', AXLE.x + 0.06, 1.1, all);
+    L('د', 1.13, 1.5, all);
+    L('ه', 1.03, 0.9, all);
+    L('و', MID, 1.405, all);
   }
   reset(): void { this.seen = 0; this.ring = this.spin = this.sing = this.strike = 9; this.drawSerpent(); }
 
@@ -102,7 +108,7 @@ export class ElephantScene {
     g.roundRect(this.X(TANK.x0 - 0.02), this.Y(TANK.top + 0.005), (TANK.x1 - TANK.x0 + 0.04) * s, (TANK.top - TANK.bot + 0.03) * s, 6).fill(C.paperLight).stroke({ color: C.ink, width: 1.4 });
     ink([P(TANK.x0 - 0.008, TANK.top - 0.02), P(TANK.x0 - 0.008, TANK.bot - 0.008), P(TANK.x1 + 0.008, TANK.bot - 0.008), P(TANK.x1 + 0.008, TANK.top - 0.02), P(TANK.x1, TANK.top - 0.02), P(TANK.x1, TANK.bot), P(TANK.x0, TANK.bot), P(TANK.x0, TANK.top - 0.02)], C.gold, 322, 1.2);
     // platform
-    ink(rect(this.X(0.4), this.Y(FLOOR_Y + 0.028), 0.63 * s, 0.028 * s), C.orange, 330, 1.4);
+    ink(rect(this.X(0.35), this.Y(FLOOR_Y + 0.028), 0.72 * s, 0.028 * s), C.orange, 330, 1.4);
     if (this.view === 'all') {
       // pillars, castle, dome
       for (const px of [0.445, 0.975]) { ink(rect(this.X(px - 0.016), this.Y(1.42), 0.032 * s, (1.42 - FLOOR_Y - 0.028) * s), C.gold, 331 + px, 1.2); ink(rect(this.X(px - 0.028), this.Y(1.42), 0.056 * s, 0.022 * s), C.goldShade, 333 + px, 1); }
@@ -111,13 +117,21 @@ export class ElephantScene {
       stroke(g, [P(0.39, 1.6), P(1.04, 1.6)], 0.014 * s, C.goldLight, 340);
       ink([...arc(this.X(0.71), this.Y(1.61), 0.13 * s, 0.12 * s, Math.PI, Math.PI * 2, 14)], C.lapis, 341, 1.4);
       // falcon's head under the castle's corner
-      ink([P(0.95, 1.44), P(1.0, 1.44), P(1.012, 1.41), P(BEAK.x + 0.012, BEAK.y + 0.012), P(BEAK.x, BEAK.y - 0.012), P(0.965, 1.4)], C.brown, 342, 1.2);
-      g.circle(this.X(0.985), this.Y(1.422), 0.006 * s).fill(C.goldLight).stroke({ color: C.ink, width: 0.8 });
-      // vase with the cymbal inside
-      ink([P(VASE.x - 0.035, VASE.y + 0.07), P(VASE.x - 0.05, VASE.y), P(VASE.x - 0.03, VASE.y - 0.07), P(VASE.x + 0.03, VASE.y - 0.07), P(VASE.x + 0.05, VASE.y), P(VASE.x + 0.035, VASE.y + 0.07)], C.verdigris, 343, 1.3);
-      stroke(g, [P(VASE.x - 0.03, VASE.y - 0.03), P(VASE.x + 0.03, VASE.y - 0.03)], 2.2, C.goldLight, 344);
-      // axle post of the serpent
-      ink(rect(this.X(AXLE.x - 0.012), this.Y(AXLE.y), 0.024 * s, (AXLE.y - FLOOR_Y - 0.028) * s), C.goldShade, 345, 1.1);
+      for (const sd of [1, -1]) {
+        const Q = (x: number, y: number): Pt => P(MID + sd * (x - MID), y);
+        ink([Q(1.01, 1.44), Q(1.06, 1.44), Q(1.072, 1.41), Q(BEAK.x + 0.012, BEAK.y + 0.012), Q(BEAK.x, BEAK.y - 0.012), Q(1.025, 1.4)], C.brown, 342 + sd, 1.2);
+        g.circle(Q(1.045, 1.422)[0], Q(1.045, 1.422)[1], 0.006 * s).fill(C.goldLight).stroke({ color: C.ink, width: 0.8 });
+        // vase with the cymbal inside
+        ink([Q(VASE.x - 0.035, VASE.y + 0.07), Q(VASE.x - 0.05, VASE.y), Q(VASE.x - 0.03, VASE.y - 0.07), Q(VASE.x + 0.03, VASE.y - 0.07), Q(VASE.x + 0.05, VASE.y), Q(VASE.x + 0.035, VASE.y + 0.07)], C.verdigris, 343 + sd, 1.3);
+        stroke(g, [Q(VASE.x - 0.03, VASE.y - 0.03), Q(VASE.x + 0.03, VASE.y - 0.03)], 2.2, C.goldLight, 344 + sd);
+        // axle post of the serpent
+        const ax = Q(AXLE.x, AXLE.y);
+        ink(rect(ax[0] - 0.012 * s, ax[1], 0.024 * s, (AXLE.y - FLOOR_Y - 0.028) * s), C.goldShade, 345 + sd, 1.1);
+      }
+      // the hour dial on the dome: fifteen holes (their filling is drawn each frame)
+      stroke(g, arc(this.X(DIAL.x), this.Y(DIAL.y), (DIAL.r + 0.016) * s, (DIAL.r + 0.016) * s * 0.92, Math.PI, Math.PI * 2, 18), 1, C.goldLight, 346);
+      // the Balance behind an opening in the castle wall
+      g.roundRect(this.X(BAL.x - 0.085), this.Y(BAL.y + 0.055), 0.17 * s, 0.1 * s, 4).fill(C.paperLight).stroke({ color: C.ink, width: 1.2 });
     }
     // scribe: seated, with his scale of 7.5 divisions before him
     const sx = SCRIBE.x, sy = SCRIBE.y;
@@ -140,7 +154,11 @@ export class ElephantScene {
   }
 
   private drawSerpent(): void {
-    const g = this.serpent, s = this.s;
+    this.drawOneSerpent(this.serpent, 1);
+    this.drawOneSerpent(this.serpentL, -1);
+  }
+  private drawOneSerpent(g: Graphics, sd: number): void {
+    const s = this.s;
     g.clear();
     if (this.view !== 'all') return;
     // local frame at the axle, at rest (head up to the right, 50 deg); y up is negative px
@@ -159,7 +177,8 @@ export class ElephantScene {
     g.circle(tw[0], tw[1], tr).fill(C.goldShade).stroke({ color: C.ink, width: 1.2 });
     g.circle(0, 0, 0.012 * s).fill(C.ink);
     g.circle(0, 0, 0.005 * s).fill(C.goldLight);
-    g.position.set(this.X(AXLE.x), this.Y(AXLE.y));
+    g.position.set(this.X(MID + sd * (AXLE.x - MID)), this.Y(AXLE.y));
+    g.scale.x = sd;
   }
 
   update(sim: ElephantSim, dt: number): void {
@@ -208,8 +227,14 @@ export class ElephantScene {
     const rim = rot(Math.PI);
     g.moveTo(rot(0)[0], rot(0)[1]).lineTo(X(SCRIBE.x + 0.17), Y(FLOOR_Y)).stroke({ color: C.ink, width: 0.8, alpha: 0.7 });
     if (all) {
-      const ax = X(AXLE.x - 0.02), ay = Y(AXLE.y - 0.02), slackness = ph === ClockPhase.Float ? 10 : (1 - lift) * 3;
-      g.moveTo(rim[0], rim[1]).quadraticCurveTo((rim[0] + ax) / 2 - slackness, (rim[1] + ay) / 2 + slackness, ax, ay).stroke({ color: C.ink, width: 1.1 });
+      const side = st[11];
+      for (const sd of [1, -1]) {
+        // the chain of the working serpent hauls; the other hangs slack
+        const ax = X(MID + sd * (AXLE.x - 0.02 - MID)), ay = Y(AXLE.y - 0.02), slackness = ph === ClockPhase.Float || sd !== side ? 10 : (1 - lift) * 3;
+        g.moveTo(rim[0], rim[1]).quadraticCurveTo((rim[0] + ax) / 2 - slackness * sd, (rim[1] + ay) / 2 + slackness, ax, ay).stroke({ color: C.ink, width: 1.1 });
+      }
+      // centre chain up through the floor to the ball release in the castle
+      g.moveTo(cxp, cyp - R * s * 0.2).lineTo(X(MID - 0.005), Y(1.42)).stroke({ color: C.ink, width: 0.8, alpha: 0.6 });
     }
     // the scribe's pen
     const pcx = SCRIBE.x + 0.17, pcy = SCRIBE.y + 0.005, pa = Math.PI - (sim.pen / 7.5) * Math.PI;
@@ -219,15 +244,30 @@ export class ElephantScene {
     const f = this.front;
     f.clear();
     if (!all) return;
-    this.serpent.rotation = st[5];
+    const side = st[11], mx = (x: number): number => X(MID + side * (x - MID));
+    this.serpent.rotation = side === 1 ? st[5] : 0;
+    this.serpentL.rotation = side === -1 ? -st[5] : 0;
+    // hour dial: one hole whitens for each full hour (two balls)
+    for (let i = 0; i < 15; i++) {
+      const a = Math.PI - ((i + 0.5) / 15) * Math.PI, full = st[9] >= 2 * (i + 1), half = !full && st[9] >= 2 * i + 1;
+      f.circle(X(DIAL.x + DIAL.r * Math.cos(a)), Y(DIAL.y + DIAL.r * 0.92 * Math.sin(a)), Math.max(1.6, 0.0075 * s)).fill(full ? C.paperLight : half ? C.goldLight : C.ink).stroke({ color: C.ink, width: 0.7 });
+    }
+    // the Balance: a V-shaped channel on an axle, leaning to the side the next ball will take; the lead ball lies at its low end
+    const lean = st[12] * 0.32, bc = Math.cos(lean), bs = Math.sin(lean), bw = 0.06;
+    const B = (u: number, v: number): Pt => [X(BAL.x + u * bc + v * bs), Y(BAL.y - u * bs + v * bc)];
+    stroke(f, [B(-bw, 0.018), B(0, 0), B(bw, 0.018)], 2.4, C.goldShade, 393);
+    stroke(f, [B(-bw, 0.018), B(0, 0), B(bw, 0.018)], 0.9, C.ink, 394);
+    const lb = B(st[12] * (bw - 0.012), -0.012);
+    f.circle(lb[0], lb[1], Math.max(2, (0.004 + 0.022 * Math.sqrt(this.lead)) * s)).fill(0x5f6470).stroke({ color: C.ink, width: 0.9 });
+    f.circle(B(0, 0)[0], B(0, 0)[1], 2).fill(C.ink);
     // the ball
     let bx = -1, by = 0;
-    if (ph === ClockPhase.BallFalling) { const u = st[4] / CLOCK.tFall; bx = 0.9 + (BEAK.x - 0.9) * Math.min(1, u * 1.6); by = u < 0.6 ? 1.5 - 0.1 * (u / 0.6) : BEAK.y + 0.025 - (u - 0.6) * 0.14; }
+    if (ph === ClockPhase.BallFalling) { const u = st[4] / CLOCK.tFall; bx = MID + 0.06 + (BEAK.x - MID - 0.06) * Math.min(1, u * 1.6); by = u < 0.6 ? 1.5 - 0.1 * (u / 0.6) : BEAK.y + 0.025 - (u - 0.6) * 0.14; }
     else if (st[7] === 1) { const a = CLOCK.rest - st[5]; bx = AXLE.x + (CLOCK.arm + 0.005) * Math.cos(a); by = AXLE.y + (CLOCK.arm + 0.005) * Math.sin(a); }
     else if (st[10] >= 0) { const u = st[10] / CLOCK.tVase, a = CLOCK.rest - CLOCK.ballOut; bx = AXLE.x + CLOCK.arm * Math.cos(a) + (VASE.x - AXLE.x - CLOCK.arm * Math.cos(a)) * u; by = AXLE.y + CLOCK.arm * Math.sin(a) - (AXLE.y + CLOCK.arm * Math.sin(a) - VASE.y) * u * u; }
-    if (bx > 0) f.circle(X(bx), Y(by), Math.max(3, 0.016 * s)).fill(C.goldLight).stroke({ color: C.ink, width: 1.1 });
+    if (bx > 0) f.circle(mx(bx), Y(by), Math.max(3, 0.016 * s)).fill(C.goldLight).stroke({ color: C.ink, width: 1.1 });
     // cymbal rings
-    if (this.ring < 0.9) for (let k = 0; k < 3; k++) { const rr = (0.03 + this.ring * 0.12 + k * 0.025) * s; f.arc(X(VASE.x), Y(VASE.y), rr, Math.PI * 1.15, Math.PI * 1.85).stroke({ color: C.vermilion, width: 1.3, alpha: Math.max(0, 1 - this.ring / 0.9) }); f.moveTo(0, 0); }
+    if (this.ring < 0.9) for (let k = 0; k < 3; k++) { const rr = (0.03 + this.ring * 0.12 + k * 0.025) * s; f.arc(mx(VASE.x), Y(VASE.y), rr, Math.PI * 1.15, Math.PI * 1.85).stroke({ color: C.vermilion, width: 1.3, alpha: Math.max(0, 1 - this.ring / 0.9) }); f.moveTo(0, 0); }
     // mahout's arm and mallet: strikes when the cymbal sounds
     const up = this.strike < 0.35 ? this.strike / 0.35 : 1, ang = 2.2 - 1.3 * (1 - up) * (this.strike < 0.35 ? 1 : 0) - (this.strike < 0.35 ? 0 : 0);
     const hx = MAHOUT.x - 0.02 + 0.1 * Math.cos(ang), hy = MAHOUT.y + 0.09 + 0.1 * Math.sin(ang);

@@ -73,4 +73,16 @@ describe('tipping bucket (I.2) and wine servant (II.10)', () => {
     expect(a).toBe(b);
     expect(a).toMatchInlineSnapshot(`"f58a69b041511e24"`);
   });
+  it('K10 four servings: the servant is pushed back after each glass; the commission design keeps every glass within 30 s and full', () => {
+    const s = new KaffaSim({ tankArea: 0.024, tankDepth: 0.08, deadHead: 0.35, drip: 0.0007, pivot: 0.03, counter: 0.7, guests: 4 });
+    while (s.served < 4 && s.t < 2400) s.step();
+    const outs = s.events.filter((e) => e.kind === 'out');
+    expect(outs.length).toBe(4);
+    expect(s.events.filter((e) => e.kind === 'return').length).toBe(3);
+    outs.forEach((e, i) => { expect(Math.abs(e.t - (i + 1) * 450)).toBeLessThan(30); expect(e.value).toBeGreaterThan(280); });
+    // water is conserved: what left the tank is in the bucket, the trough, the glasses or on the floor
+    const left = (0.08 - s.s[0]) * 0.024, glasses = outs.reduce((a, e) => a + (e.value ?? 0) * 1e-6, 0);
+    expect(Math.abs(left - (s.s[1] + s.s[5] + glasses + s.s[10]))).toBeLessThan(2e-6);
+    expect(s.s[10] * 1e6).toBeLessThan(60);
+  });
 });

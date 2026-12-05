@@ -54,9 +54,25 @@ describe('Elephant Clock (I.4)', () => {
     expect(strokes.length).toBe(4);
     strokes.forEach((e, i) => expect(Math.abs(e.t - (i + 1) * 1800)).toBeLessThan(60));
   });
+  it('E8 the Balance: a 15 g lead ball (5 dirhams in the text) holds its side and is turned by each ball; too light forgets, too heavy never turns', () => {
+    const sides = (leadG: number): string => { const s = new ElephantSim({ hole: 0.0022, tail: 0.04, lead: leadG / 1000 }); while (s.events.filter((e) => e.kind === 'release').length < 3 && s.t < 6000) s.step(); return s.events.filter((e) => e.kind === 'release').map((e) => e.value).join(','); };
+    // hand rules: holds if m g a_L > levelling moment; turns if ball moment + levelling > m g a_L
+    expect(0.015 * G * CLOCK.leadArm).toBeGreaterThan(CLOCK.levelling);
+    expect(CLOCK.ball * G * CLOCK.ballArm + CLOCK.levelling).toBeGreaterThan(0.015 * G * CLOCK.leadArm);
+    expect(sides(15)).toBe('1,-1,1');
+    expect(sides(5)).toBe('1,1,1');
+    expect(sides(150)).toBe('1,1,1');
+  });
+  it('E9 centre chain: too short and the bowl hangs before it founders; too long and no ball is released', () => {
+    const end = (slackCm: number): string => { const s = new ElephantSim({ hole: 0.0022, tail: 0.04, chainSlack: slackCm / 100 }); while (s.phase !== 4 && s.events.filter((e) => e.kind === 'afloat').length < 1 && s.t < 4000) s.step(); return s.events.map((e) => e.kind).join(' '); };
+    // hand: the bowl sinks R - d0 = 71 mm while filling, then 150 mm to the floor; the release needs 20 mm of pull
+    expect(end(4)).toBe('hang');
+    expect(end(12)).toContain('afloat');
+    expect(end(26)).toBe('founder noRelease');
+  });
   it('E7 deterministic: same hash twice, equal to the recorded one', () => {
     const a = hashState(serpent(40).s), b = hashState(serpent(40).s);
     expect(a).toBe(b);
-    expect(a).toMatchInlineSnapshot(`"e674ccc7c46589e1"`);
+    expect(a).toMatchInlineSnapshot(`"fe6049ecbd420d81"`);
   });
 });

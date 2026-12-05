@@ -81,6 +81,12 @@ export const sfx = {
   founder: (): void => { burst(2600, 180, 0.9, 0.30); tone(95, 0.6, 0.22, 'sine', 0.5); setTimeout(() => sfx.bubble(), 250); setTimeout(() => sfx.bubble(), 520); },
   bubble: (): void => tone(500 + Math.random() * 300, 0.09, 0.07, 'sine', 2.1),
   gurgle: (): void => { for (let i = 0; i < 5; i++) setTimeout(() => sfx.bubble(), i * 90); },
+  /** the bucket tips: a slosh of water into the trough */
+  pour: (): void => { burst(1400, 500, 0.7, 0.22); tone(180, 0.3, 0.08, 'sine', 0.7); setTimeout(() => sfx.bubble(), 300); },
+  /** the servant rolls out and her doors swing open: a wooden knock, then a second */
+  doors: (): void => { burst(700, 220, 0.12, 0.2); tone(160, 0.12, 0.12, 'triangle', 0.6); setTimeout(() => { burst(600, 200, 0.1, 0.16); tone(130, 0.1, 0.1, 'triangle', 0.6); }, 160); },
+  /** a glass set back on the hand, and the servant pushed home */
+  clink: (): void => { tone(2100, 0.25, 0.06); tone(3150, 0.18, 0.03); setTimeout(() => burst(500, 200, 0.1, 0.1), 220); },
   /** a struck brass bowl: three inharmonic partials */
   bell: (): void => { tone(523, 2.2, 0.10); tone(523 * 2.76, 1.4, 0.05); tone(523 * 5.4, 0.8, 0.025); },
 };
