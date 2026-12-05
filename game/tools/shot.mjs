@@ -7,7 +7,7 @@ try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g')
 const { chromium } = pw;
 const [query = '', out = 'shot.png', wait = '1500', w = '415', h = '923'] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 });
+const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DSF || 1) });
 const errs = [];
 p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 p.on('pageerror', (e) => errs.push(String(e)));

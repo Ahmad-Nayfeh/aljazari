@@ -20,7 +20,12 @@ export class Surface {
       if (j >= 0 && j < this.n) this.v[j] += amp * (1 - Math.abs(i) / (width + 1));
     }
   }
-  update(dt: number): void {
+  update(dtAll: number): void {
+    // sub-step: the spring row is only stable for small steps, and frames can be long
+    const sub = Math.max(1, Math.ceil(dtAll / 0.008));
+    for (let q = 0; q < sub; q++) this.stepOnce(dtAll / sub);
+  }
+  private stepOnce(dt: number): void {
     const k = 90, damp = 2.2, spread = 55;
     const n = this.n, h = this.h, v = this.v;
     for (let i = 0; i < n; i++) {

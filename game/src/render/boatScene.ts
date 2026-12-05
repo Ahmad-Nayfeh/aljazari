@@ -6,7 +6,7 @@ import { arc, bez, hash, rect, shape, stroke, type Pt } from './ink.ts';
 import { C } from './palette.ts';
 import { Surface, paintWater } from './water.ts';
 
-const TUB_W = 0.62; // inner width (m) - reconstructed
+const TUB_W = 0.50; // inner width (m) - reconstructed
 const TUB_H = 0.24; // inner height (m)
 const WALL = 0.013;
 const COPPER = 0xb5743c;
@@ -166,7 +166,7 @@ export class BoatScene {
   private drawLabels(): void {
     this.labels.removeChildren();
     const mk = (ch: string): Text => {
-      const t = new Text({ text: ch, style: { fontFamily: this.font, fontSize: Math.max(13, this.s * 0.03), fill: C.vermilion } });
+      const t = new Text({ text: ch, style: { fontFamily: this.font, fontSize: Math.max(18, this.s * 0.036), fontWeight: '700', fill: C.vermilion, stroke: { color: 0xebdbb9, width: 3, join: 'round' } } });
       t.anchor.set(0.5);
       this.labels.addChild(t);
       return t;
@@ -268,8 +268,8 @@ export class BoatScene {
 
     // letters, as al-Jazari letters his drawings
     const lab = this.lab;
-    lab.a?.position.set(bx + L / 2 + 16, by - H * 0.5);
-    lab.b?.position.set(bx - L * 0.2, by + 15);
+    lab.a?.position.set(bx + L * 0.32, by - H - 13);
+    lab.b?.position.set(bx - L * 0.2, by - H * 0.45);
     lab.j?.position.set(bx - wHem - 20, by - SAILOR.shoulders * s + 0.03 * s);
     lab.d?.position.set(bx + 16, headY - 2);
   }
