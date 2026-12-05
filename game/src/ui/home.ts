@@ -1,18 +1,24 @@
 import { sfx, setSound, unlock } from '../audio/audio.ts';
 import { num, t } from '../i18n.ts';
 import { BOAT_LEVELS } from '../levels/boatLevels.ts';
+import { KAFFA_LEVELS } from '../levels/m2.ts';
 import { applyDocument, save, state } from '../store.ts';
 import { h, type Screen } from './dom.ts';
 
 export function homeScreen(go: (to: string) => void): Screen {
-  const levels = BOAT_LEVELS.map((l, i) => {
-    const open = i === 0 || state.done.includes(BOAT_LEVELS[i - 1].id);
-    const done = state.done.includes(l.id);
-    const b = h('button.lv', { onclick: () => { unlock(); sfx.tick(); go('level:' + l.id); }, title: open ? '' : t('locked') },
-      h('span.lvno', null, num(i + 1)), h('span.lvname', null, t('l' + l.id)), h('span.lvmark', { 'aria-label': done ? t('done') : '' }, done ? '◆' : open ? '◇' : '·'));
-    b.disabled = !open;
-    return b;
-  });
+  const all = [...BOAT_LEVELS.map((l) => l.id), ...KAFFA_LEVELS];
+  const machine = (m: string, ids: string[]): HTMLElement => h('div.machine', null,
+    h('h2', null, t(m)), h('p.sub', null, t(m + 'sub')),
+    h('div.lvs', null, ...ids.map((id, i) => {
+      const k = all.indexOf(id);
+      const open = k === 0 || state.done.includes(all[k - 1]);
+      const done = state.done.includes(id);
+      const b = h('button.lv', { onclick: () => { unlock(); sfx.tick(); go('level:' + id); }, title: open ? '' : t('locked') },
+        h('span.lvno', null, num(i + 1)), h('span.lvname', null, t('l' + id)), h('span.lvmark', { 'aria-label': done ? t('done') : '' }, done ? '◆' : open ? '◇' : '·'));
+      b.disabled = !open;
+      return b;
+    })),
+    h('button.btn.small', { onclick: () => go('library:' + m) }, t('library')));
   const soon = (m: string): HTMLElement => h('div.machine.soon', null, h('h2', null, t(m)), h('p.sub', null, t(m + 'sub')), h('p.note', null, t('soon')));
   const el = h('section.home', null,
     h('header.title', null,
@@ -21,11 +27,7 @@ export function homeScreen(go: (to: string) => void): Screen {
       h('p.epigraph', null, t('epigraph')),
       h('p.fullname', null, t('fullName')),
       h('p.bookline', null, t('bookLine'))),
-    h('div.machine', null,
-      h('h2', null, t('m1')), h('p.sub', null, t('m1sub')),
-      h('div.lvs', null, ...levels),
-      h('button.btn.small', { onclick: () => go('library:m1') }, t('library'))),
-    soon('m2'), soon('m3'),
+    machine('m1', BOAT_LEVELS.map((l) => l.id)), machine('m2', KAFFA_LEVELS), soon('m3'),
     h('footer', null, h('button.btn', { onclick: () => go('settings') }, t('settings')), h('p.privacy', null, t('privacy'))));
   return { el };
 }
@@ -49,18 +51,19 @@ export function settingsScreen(go: (to: string) => void): Screen {
   return { el };
 }
 
-export function libraryScreen(go: (to: string) => void): Screen {
+export function libraryScreen(m: string, go: (to: string) => void): Screen {
+  const two = m === 'm2';
   const quote = (k: string, src: string): HTMLElement => {
     const saved = state.lang; state.lang = 'ar'; const ar = t(k); state.lang = saved;
     return h('figure.q', null, h('blockquote', { lang: 'ar', dir: 'rtl' }, ar), state.lang !== 'ar' ? h('p.trans', null, t(k)) : null, h('figcaption', null, t(src)));
   };
   const el = h('section.library', null,
-    h('header.head', null, h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'), h('h1', null, t('m1')), h('span')),
-    h('p.sub', null, t('m1sub')),
-    h('h2', null, t('libH1')), h('p', null, t('libP1')),
-    quote('q8b', 'quoteSrcMs'), quote('q8', 'quoteSrcEd'),
-    h('h2', null, t('libH2')), h('p', null, t('libP2')),
-    h('h2', null, t('libH3')), h('p', null, t('libP3')),
-    h('p.note', null, t('libMs')));
+    h('header.head', null, h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'), h('h1', null, t(m)), h('span')),
+    h('p.sub', null, t(m + 'sub')),
+    h('h2', null, t('libH1')), h('p', null, t(two ? 'lib2P1' : 'libP1')),
+    ...(two ? [quote('q1', 'quoteSrcMs24')] : [quote('q8b', 'quoteSrcMs'), quote('q8', 'quoteSrcEd')]),
+    h('h2', null, t('libH2')), h('p', null, t(two ? 'lib2P2' : 'libP2')),
+    h('h2', null, t('libH3')), h('p', null, t(two ? 'lib2P3' : 'libP3')),
+    h('p.note', null, t(two ? 'lib2Ms' : 'libMs')));
   return { el };
 }

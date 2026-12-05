@@ -27,6 +27,24 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | Quotation «وفي العمل بالطرجهار كلفة…» | al-Hassan's edition 1979 p. 502 | shown, flagged "edition reading" | **not yet checked against a manuscript** |
 | Earlier research used a 22.5 × 15 cm hull (`research/ROUND_2.md`) | — | replaced by 37.5 × 10 cm after re-reading the length | corrected |
 
+## Machine 2 — the tipping bucket (I.2 §2) and the wine servant (II.10)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A vessel like half a boat on an off-centre axle that tips at "one more drop", empties and returns | text | same | from the text |
+| The servant comes out every eighth of an hour with a glass; charge one hundred dirhams | text | 7.5 min, 300 mL (dirham taken as about 3 g) | from the text, with our conversion |
+| A hook holds her until the glass is heavy; she rolls down sloping channels; her other hand opens the doors | text | same | from the text |
+| Vessel 12 × 6 × 10 cm, 250 g, tail weight below the axle, axle holes 26–34 mm | not in the text | as listed | **our reconstruction** |
+| Tank 240 cm² × 8–10 cm, drip orifice 2 cm below its floor, drip holes 0.7–1.2 mm | not in the text | as listed | **our reconstruction**; tank depth chosen so a 1.0 mm hole gives 7.5 min |
+| Levels 2.1 and 2.3 use a 2.4 mm drip (about one charge a minute) | — | — | **game convenience**, so the player need not wait; said here, not hidden |
+| Trough, 8 mm pipe with 10 cm drop | not in the text | as listed | **our reconstruction** |
+| Glass 80 g, 330 mL; lever arms 6 cm and 3 cm; counterweights 150–900 g | not in the text | as listed | **our reconstruction** |
+| Channel slope 3°, rolling resistance 0.02, travel 22 cm | not in the text | as listed | **our reconstruction** |
+| One door leaf, drawn edge-on | text: two doors | simplified drawing | simplification |
+| The drinker takes the glass and pushes her back | text | not shown | omitted for now |
+| Unequal intervals as the tank drains | not remarked in the text as far as we read; follows from the orifice law | level 2.2 | **our physics**, presented as a discovery, not as al-Jazari's statement |
+| Her dress, kerchief and colours | no image used | green dress, red kerchief | **our invention** |
+| Quotation «وحيث وقع لي عمل هذه الكفّة…» | Berlin f. 24v, read by us; reading *istaʿantu* (Berlin, Topkapı) against *istaghnaytu* (Oxford, followed by Hill) | shown with the variant noted | from the manuscript |
+
 ## Wording rules used in the game
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.
 - Dates as 602 AH / 1206 CE. Name: بديع الزمان أبو العزّ إسماعيل بن الرزّاز الجزري.

@@ -1,6 +1,7 @@
 // Settings and progress, kept in localStorage only. Nothing leaves the device.
 export type Lang = 'ar' | 'en';
-export interface Run { hole: number; depth: number; founder: number | null; whistle: number; flooded: boolean }
+/** one notebook line: the chosen control values, the time of the main event (s), and the level's own results */
+export interface Run { c: number[]; t: number | null; r: number[] }
 export interface State {
   lang: Lang;
   digits: 'arab' | 'latn';
@@ -11,7 +12,7 @@ export interface State {
   done: string[];
   runs: Record<string, Run[]>;
 }
-const KEY = 'aljazari.v1';
+const KEY = 'aljazari.v2';
 const def = (): State => {
   const nav = (navigator.language || 'ar').toLowerCase();
   const lang: Lang = nav.startsWith('ar') || !nav.startsWith('en') ? 'ar' : 'en';

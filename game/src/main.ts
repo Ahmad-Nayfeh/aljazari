@@ -10,6 +10,16 @@ import { applyDocument, state } from './store.ts';
 import type { Screen } from './ui/dom.ts';
 import { homeScreen, libraryScreen, settingsScreen } from './ui/home.ts';
 import { levelScreen } from './ui/level.ts';
+import { boatLevel } from './levels/m1.ts';
+import { KAFFA_LEVELS, kaffaLevel } from './levels/m2.ts';
+import { BOAT_LEVELS } from './levels/boatLevels.ts';
+
+const ORDER: Record<string, string[]> = { m1: BOAT_LEVELS.map((l) => l.id), m2: KAFFA_LEVELS };
+function openLevel(id: string, st: Stage): Screen {
+  const m = 'm' + id.split('.')[0], ids = ORDER[m] ?? [];
+  const next = ids[ids.indexOf(id) + 1] ?? null;
+  return m === 'm2' ? levelScreen(kaffaLevel(id, st.kaffa), next, m, go) : levelScreen(boatLevel(id, st.boat), next, m, go);
+}
 
 applyDocument();
 setSound(state.sound);
@@ -26,8 +36,8 @@ function go(to: string): void {
   const [name, arg] = to.split(':');
   if (name === 'level' && !stage) { void stageReady.then(() => { if (want === to) go(to); }); return; }
   cur?.dispose?.();
-  if (stage) stage.scene.root.visible = name === 'level';
-  cur = name === 'level' ? levelScreen(arg, stage!.scene, go) : name === 'settings' ? settingsScreen(go) : name === 'library' ? libraryScreen(go) : homeScreen(go);
+  stage?.show(name === 'level' ? 'm' + arg.split('.')[0] : '');
+  cur = name === 'level' ? openLevel(arg, stage!) : name === 'settings' ? settingsScreen(go) : name === 'library' ? libraryScreen(arg ?? 'm1', go) : homeScreen(go);
   ui.replaceChildren(cur.el);
   ui.scrollTop = 0;
   history.replaceState(null, '', '#' + to);
