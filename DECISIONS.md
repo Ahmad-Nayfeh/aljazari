@@ -24,4 +24,4 @@ One serpent and one falcon instead of two, no diverter level, no hours dial, no 
 `public/apps/aljazari/app/` plus an app page (`content/apps/details/aljazari.ts`) on branch `claude/stoic-fermi-b8mr3d` of the site repo. Nothing is live until the owner merges it. The page offers the browser game only; the APK is not linked there because it has never been run on a device.
 
 ## 13. Release signing key (2026-12-05)
-Generated outside the repository (never committed) and handed to the owner as files. Whoever holds it can publish updates; if it is lost, an update must be installed as a new app. The APK is published as a GitHub **pre-release** because it is untested on a real phone.
+Generated outside the repository (never committed) and handed to the owner as files. Whoever holds it can publish updates; if it is lost, an update must be installed as a new app. A GitHub release could not be created from the build session (not permitted for this session type), so the APK was handed to the owner as a file. When it is published it should be marked a pre-release until it has run on a real phone.

@@ -18,9 +18,10 @@ Working mode: serial, in the main session, economical with usage (`DECISIONS.md`
 - Playwright is a global install in the container; Chromium needs `--use-angle=swiftshader`.
 
 ## Next
-1. Machine 1 polish: Commission level redesign (see `PROGRESS.md`), scene uses the empty space above the tub better, human-ear review of sound, Lighthouse run.
-2. Release of what exists: copy `game/dist` into the site repo branch at `public/apps/aljazari/app/` with an app page; signed APK (key outside the repo) and GitHub Release.
-3. Later machines or levels (diverter, commissions): pattern to follow: a simulation in `game/src/sim/`, a scene in `game/src/render/`, level definitions in `game/src/levels/mN.ts` implementing `LevelDef` (`game/src/ui/levelDef.ts`); the level screen is machine-independent.
+1. Owner: try the APK on a phone; merge the site branch if the web game is wanted live; create the GitHub release (the build session could not).
+2. Polish: commission levels, Machine 2's own sounds, the Elephant Clock's second serpent and diverter, a verified quotation for Machine 3, Lighthouse performance on a real device.
+3. Rebuilding the APK: `cd game && npm run build:apk && npx cap sync android && cd android && ANDROID_HOME=/opt/android-sdk gradle --no-daemon -I ../../prototypes/web/scripts/android-mirror.init.gradle assembleRelease`, then `zipalign` and `apksigner` with the owner's key. Bump `versionCode` in `android/app/build.gradle`.
+4. Later machines or levels: a simulation in `game/src/sim/`, a scene in `game/src/render/`, level definitions in `game/src/levels/mN.ts` implementing `LevelDef` (`game/src/ui/levelDef.ts`); the level screen is machine-independent.
 
 ## Open problems
 - No phone or emulator: real-device frame rate and the APK running on Android cannot be verified here.
