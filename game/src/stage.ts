@@ -1,0 +1,31 @@
+// The drawn page (WebGL). Loaded after the first screen is on display, so the home screen appears at once.
+import 'pixi.js/graphics';
+import 'pixi.js/text';
+import { Container, WebGLRenderer } from 'pixi.js';
+import { BoatScene } from './render/boatScene.ts';
+import { Page } from './render/page.ts';
+import { state } from './store.ts';
+
+const pause = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
+
+export interface Stage {
+  scene: BoatScene;
+  resize(): void;
+  render(): void;
+}
+export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
+  await Promise.all([document.fonts.load('400 20px Amiri', 'ابجد'), document.fonts.load('700 20px Amiri', 'ابجد')]).catch(() => undefined);
+  const renderer = new WebGLRenderer();
+  const dpr = state.lowQuality ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+  await renderer.init({ canvas, width: innerWidth, height: innerHeight, resolution: dpr, autoDensity: true, antialias: !state.lowQuality, backgroundColor: 0xe3cfa8 });
+  await pause();
+  const stage = new Container();
+  const page = new Page();
+  await pause();
+  const scene = new BoatScene('Amiri');
+  scene.root.visible = false;
+  stage.addChild(page.root, scene.root);
+  const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
+  resize();
+  return { scene, resize, render: () => renderer.render(stage) };
+}

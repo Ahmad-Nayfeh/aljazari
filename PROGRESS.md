@@ -25,10 +25,10 @@ Updated 2026-12-05. One machine is complete at a time; the next starts only when
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), 0.9 MB precache |
+| PWA build | builds (`npm run build`), 0.9 MB precache; home screen loads from a 13 KB script, the drawing engine loads after first paint |
 | Copy into site repo `public/apps/aljazari/app/` | not done |
 | Signed Android APK + GitHub Release | not done (toolchain proven in `research/TECH_PROTOTYPES.md`) |
-| Lighthouse ≥ 90 | not measured yet |
+| Lighthouse (mobile, 2026-12-05) | accessibility **100**; performance **72**, gate of 90 **not met here**: first paint 0.8 s is good, but starting WebGL blocks the main thread and this container has only software rendering, so the number must be re-measured on a real device |
 
 ## Unfinished, honestly
 - Machines 2 and 3, and everything listed as deferred in `PLAN.md` §10.
