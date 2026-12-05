@@ -1,6 +1,6 @@
 # VALIDATION — the simulation against hand calculations
 
-Run: `cd game && npm test` (35 checks, about 2 s). Play-through of the levels in a real browser: `node tools/play.mjs <level> <chip> <out.png>`. Built-app checks: `node tools/check.mjs`.
+Run: `cd game && npm test` (39 checks, about 2 s). Play-through of the levels in a real browser: `node tools/play.mjs <level> <chip> <out.png>`. Built-app checks: `node tools/check.mjs`.
 
 ## Rules that keep it honest
 - Fixed step 1/120 s; the same inputs always give the same state hash (recorded in `tests/boat.test.ts`).
@@ -35,6 +35,7 @@ Run: `cd game && npm test` (35 checks, about 2 s). Play-through of the levels in
 | K7 | Rolling | time down the channel = √(2d / (g(sin θ − c_rr))) |
 | K8 | Conservation | wine leaving the tank = bucket + trough + glass + spilt, to 1e-9 m³ |
 | K9 | Determinism | same hash twice, equal to the recorded one |
+| K10 | Four servings with the servant pushed back; water conserved between tank, bucket, trough, glasses and floor | four glasses > 280 mL, each within 30 s of k × 450 s; balance closes to 2 mL; under 60 mL wasted |
 
 ## Checks, Machine 3 (`tests/elephant.test.ts`)
 | # | What | Hand calculation |
@@ -46,6 +47,8 @@ Run: `cd game && npm test` (35 checks, about 2 s). Play-through of the levels in
 | E5 | Serpent | outcome for 5, 10, 40, 120, 200 g matches three hand rules: tips if ball torque > tail torque + friction; lifts if ball work − chain work − friction work − tail work > 0; returns if tail torque at the lower stop > friction |
 | E6 | Whole loop | four strokes, each within 60 s of n × 30 min, bowl refloats by itself |
 | E7 | Determinism | same hash twice, equal to the recorded one |
+| E8 | The Balance: holds if lead·g·4 cm > 0.004 N·m; turned if ball·g·5 cm + 0.004 > lead·g·4 cm | 15 g alternates (1,−1,1); 5 g and 150 g send every ball the same way |
+| E9 | Centre chain: bowl travel 71 mm while filling, 150 mm more to the floor, release needs 20 mm of pull | 4 cm slack: the bowl hangs; 12 cm: full cycle; 26 cm: no ball released |
 
 ## Results through the real interface (2026-12-05)
 | Level | Input | Result |
@@ -68,3 +71,9 @@ Run: `cd game && npm test` (35 checks, about 2 s). Play-through of the levels in
 - Machine 2: water in the bucket is treated as level at every instant (no sloshing); the pipe is a short tube with a fixed coefficient 0.6; the hook has no friction; the trolley has no inertia of wheels.
 - Machine 3: the chain load is a constant torque over the lift, not a computed tilt of the bowl; the ball's fall and its roll to the cymbal are fixed times, not dynamics; the serpent's numbers have wide uncertainty (`research/ROUND_3.md`).
 - Surface ripples and bubbles are decoration and take no part in the simulation.
+
+## Added 2026-12-05 (second pass)
+- Boat with ballast: time ratio for 300 g of lead against none equals (free volume ratio) / sqrt(mass ratio) within 1 % (`tests/boat.test.ts`, B-cargo).
+- Through the real interface: 1.4 (1.0 mm, 13 cm, 300 g) → 40:34, whistle 5.8 s; 2.4 (0.7 mm, 35 cm, 30 mm, 700 g) → four glasses, worst 13 s, 41 mL wasted; 3.3 (15 g) → right, left, right, left; 3.4 (2.2 mm, 40 g, 15 g) → last stroke 18 s off; 3.5 (2.2 mm, 40 g, 15 g, trim 2 g) → twelve strokes, worst 4 s off.
+- Lighthouse, mobile, home page: performance 100, accessibility 100 (software rendering; WebGL starts at first touch).
+- Still not validated: any real device, Firefox, Safari, a human player.

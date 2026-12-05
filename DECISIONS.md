@@ -25,3 +25,15 @@ One serpent and one falcon instead of two, no diverter level, no hours dial, no 
 
 ## 13. Release signing key (2026-12-05)
 Generated outside the repository (never committed) and handed to the owner as files. Whoever holds it can publish updates; if it is lost, an update must be installed as a new app. A GitHub release could not be created from the build session (not permitted for this session type), so the APK was handed to the owner as a file. When it is published it should be marked a pre-release until it has run on a real phone.
+
+## 14. Second pass: finish what was reduced (2026-12-05)
+The owner objected to the reductions of #11. Reversed: Machine 3 now has both serpents and falcons, the Balance, the hour dial and five levels; each machine has a commission level. The commission levels differ from the plan where the plan's idea was impossible or tedious: Machine 1 is a 40-minute round with ballast (a two-hour dry launch cannot start with this hull); Machine 3 is twelve strokes within 20 s (29 half-hours would take about five minutes of waiting even at full speed).
+
+## 15. The drawing engine starts at first touch (2026-12-05)
+WebGL start-up was blocking the main thread at load (Lighthouse performance 70). It now starts at the first touch or key, or when a level opens; until then a plain ruled frame in CSS stands in for the drawn page. Cost: the first level opens a fraction of a second later.
+
+## 16. Source licence: all rights reserved, for now (2026-12-05)
+`LICENSE` states it. Chosen because it is the one choice that can be loosened later without harm; an open licence cannot be taken back.
+
+## 17. APK offered on the site, browser version stays primary (2026-12-05)
+A GitHub release cannot be created from the build session, so the signed APK (0.2.0) and `latest.json` sit in the site repo under `public/apps/aljazari/`. The page says plainly that the APK has not been tried on a real phone.

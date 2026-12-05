@@ -27,41 +27,43 @@ Updated 2026-12-05 (third update). One machine is complete at a time; the next s
 | Level 2.1 «قطرة أخرى» (tip at 300 ± 15 mL by moving the axle) | done; solution 30 mm → 301 mL; 34 mm brims over without tipping |
 | Level 2.2 «ثُمن ساعة» (first tip at 7:30 ± 10 s; then the second arrives late) | done; solution 1.0 mm → 7:31, second interval 29 s longer |
 | Level 2.3 «الكُلّاب» (counterweight so she leaves with ≥ 280 mL) | done; solution 700 g → 288 mL; lighter spills, 900 g never releases |
-| Commission level ("four servings, none later than 9 minutes") | **not built** |
+| Level 2.4, commission «مجلس الشراب» (four glasses, each within 30 s of its eighth of an hour, under 60 mL wasted; drip hole, tank height, axle and counterweight all free) | done; only 0.7 mm + 35 cm + 30 mm + 700 g passes (worst glass 13 s off, 41 mL wasted) |
 | Drawing: tank, bucket, trough, servant on trolley, door | done, procedural; plainer than Machine 1 (no splash, no ripples in the trough) |
-| Sound | reuses Machine 1's water and click sounds; no sound of its own for the tip yet |
+| Sound | own sounds for the tip (slosh), the doors, and the glass set back; water and clicks shared with Machine 1 |
 | Library page with the kaffa quotation (read from Berlin f. 24v) and the Oxford variant | done |
-| After she comes out, nobody takes the glass and pushes her back | **not built**: each run is one serving |
+| After she comes out, the glass is taken and she is pushed back | done in level 2.4 (a fixed 25 s; no guest is drawn) |
 
-## Machine 3 — فنكان الفيل, the Elephant Clock (book I.4) — playable, reduced
+## Machine 3 — فنكان الفيل, the Elephant Clock (book I.4) — playable
 
 | Part | State |
 |---|---|
-| Simulation: hemispherical bowl with falling head, scribe's pen, ball release, serpent as a balance with chain load, tail and pivot friction, refloating | done, 7 automated checks pass (E1–E7) |
+| Simulation: hemispherical bowl with falling head, scribe's pen, ball release, serpent as a balance with chain load, tail and pivot friction, refloating | done, 9 automated checks pass (E1–E9), with the Balance (bistable channel with lead ball) and the centre chain |
 | Level 3.1 «الطرجهار» (bowl sinks at 30 min ± 30 s) | done; solution 2.2 mm → 30:01 |
 | Level 3.2 «كالميزان» (serpent's tail weight) | done; 40 g works; 5–10 g never returns, 120 g stalls, 200 g never tips |
-| Level 3.3 «الفيل» (hole and tail together; four strokes in two hours) | done; 2.2 mm + 40 g → last stroke 18 s from true |
-| The diverter level of the plan («يمنة ويسرة»: two falcons, two serpents, alternate sides) | **not built**; the game has one serpent and says so in the library |
-| Commission level (29 half-hours) | **not built** |
-| Drawing: elephant with a window on the tank, scribe and scale, castle, bird, falcon, serpent, vase, mahout | done, procedural, new (no manuscript copied) |
-| Hours dial, the riding ball in the bowl, the second serpent | **not drawn** |
+| Level 3.3 «يمنةً ويسرة» (lead ball of the Balance; four balls must go right, left, right, left) | done; 15 g works (the text's five dirhams); 3–6 g has no memory, 150–250 g is never turned |
+| Level 3.4 «الفيل» (hole, tail and lead ball; four strokes in two hours, alternating) | done; 2.2 mm + 40 g + 15 g → last stroke 18 s from true |
+| Level 3.5, commission «نهارٌ كامل» (twelve strokes in six hours, each within 20 s; adds a trimming weight in the bowl) | done; needs the 2 g trim (worst stroke 4 s off); without it stroke 5 is 24 s late because each rescue costs about 5.7 s |
+| Drawing: elephant with a window on the tank, scribe and scale, castle, bird, two falcons, two serpents, two vases, mahout, the Balance seen through an opening in the castle wall, hour dial of fifteen holes on the dome | done, procedural, new (no manuscript copied) |
+| The riding ball in the bowl, the spiral magazine of balls, the figure pointing to the hours | **not drawn** |
 | Sound | bird's whistle, cymbal bell, clicks; reused from Machine 1's set |
-| Library page | done; **no quotation** (none verified for this machine yet) |
+| Library page | done; the quotation for I.4 is shown after level 3.4 as an **edition reading** (al-Hassan p. 117), not checked against a manuscript |
 
 ## Release
 | Item | State |
 |---|---|
 | PWA build | builds (`npm run build`), 0.9 MB precache; home screen loads from a 13 KB script, the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | done on the site repo's work branch; the site builds, the game runs and reloads offline under `/apps/aljazari/app/` (checked locally); **not live until merged** |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.1.0, 4.1 MB, signature v2+v3 verified. **Never installed or run on a device** |
+| Copy into site repo `public/apps/aljazari/app/` + app page | done on the site repo's work branch, with a pull request open for the owner to merge; the site builds, the game runs and reloads offline under `/apps/aljazari/app/` (checked locally); **not live until merged** |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.2.0 (versionCode 200), 4.1 MB, signature v2+v3 verified, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, 2026-12-05) | accessibility **100**; performance **72**, gate of 90 **not met here**: first paint 0.8 s is good, but starting WebGL blocks the main thread and this container has only software rendering, so the number must be re-measured on a real device |
+| Lighthouse (mobile, home page, 2026-12-05, all three machines in the build) | performance **100**, accessibility **100** (first paint 0.8 s, blocking time 40 ms). The drawing engine (WebGL) now starts at the first touch or when a level opens, not at load; before that the score was 70. The measurement is in software rendering; a real phone is still unmeasured |
 
 ## Unfinished, honestly
-- Everything listed as deferred in `PLAN.md` §10, and the Elephant Clock's diverter (second serpent and falcon), hours dial and a verified quotation.
-- Commission levels of all three machines; Machine 2's own sounds and the servant's return.
-- Machine 1 Commission level. With this hull a dry launch of two hours is impossible (the hole would be too narrow to start), so the level needs a redesign, not just numbers.
-- No test on a real phone: frame rate, GPU cost, touch feel and sound on a device are unverified. Firefox and Safari are untested.
-- No human playtest.
-- Quotation q8 is an edition reading not yet checked against a manuscript (flagged in the game).
-- No licence chosen for the source code (the owner's decision).
+- Three machines out of the book's fifty. Everything listed as deferred in `PLAN.md` §10 is still deferred.
+- No test on a real phone or emulator: the APK has never been installed; frame rate, GPU cost, touch feel and sound on a device are unverified.
+- Firefox and Safari are untested: the build container has only Chromium.
+- No human playtest. Whether the commission levels are fun or tedious is unjudged.
+- GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
+- Quotations: q8 (boat), I.4 (elephant) and II.10 (servant) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
+- Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
+- Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

@@ -27,6 +27,8 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | Quotation «وفي العمل بالطرجهار كلفة…» | al-Hassan's edition 1979 p. 502 | shown, flagged "edition reading" | **not yet checked against a manuscript** |
 | Earlier research used a 22.5 × 15 cm hull (`research/ROUND_2.md`) | — | replaced by 37.5 × 10 cm after re-reading the length | corrected |
 
+| Level 1.4: lead ingots of 100–300 g laid in the boat; a round of 40 minutes | not in the text | as listed | **our invention** for the commission level |
+
 ## Machine 2 — the tipping bucket (I.2 §2) and the wine servant (II.10)
 | Item | Source | Value in the game | Status |
 |---|---|---|---|
@@ -45,6 +47,9 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | Her dress, kerchief and colours | no image used | green dress, red kerchief | **our invention** |
 | Quotation «وحيث وقع لي عمل هذه الكفّة…» | Berlin f. 24v, read by us; reading *istaʿantu* (Berlin, Topkapı) against *istaghnaytu* (Oxford, followed by Hill) | shown with the variant noted | from the manuscript |
 
+| Level 2.4: tank height above the onyx 5–45 cm; the glass is taken and the servant pushed back 25 s after she comes out | not in the text | as listed | **our reconstruction** |
+| Quotation after level 2.4 (II.10: the doors open on the servant after an eighth of an hour) | al-Hassan's edition, p. 306 | shown with its source | **edition reading**, not checked against a manuscript; translation ours |
+
 ## Machine 3 — the Elephant Clock (I.4)
 | Item | Source | Value in the game | Status |
 |---|---|---|---|
@@ -52,13 +57,16 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | A string from the bowl turns the scribe, whose pen marks 7½ divisions per half hour | text | same | from the text |
 | On sinking: the bird whistles, one ball is released, falcon → serpent's mouth → vase and cymbal; the mahout strikes; the serpent's chain raises and empties the bowl; the serpent returns | text | same sequence | from the text |
 | Ball of 30 dirhams | text | 90 g | from the text, with our conversion |
-| Two falcons and two serpents used alternately; a bistable channel that sends balls left and right | text | **one** falcon, **one** serpent, no diverter | **simplification**, stated in the library |
-| Hours dial on the castle; the riding ball inside the bowl | text | not drawn (the riding ball's weight is in the numbers) | omitted |
+| Two falcons and two serpents used alternately; the Balance, a channel on an axle made bistable by a lead ball of 5 dirhams, sends balls right and left | text | both serpents and falcons; the Balance with lead balls of 3–250 g to choose from; 15 g (5 dirhams) is the one that works | from the text; the lever arms (4 cm, 5 cm) and the channel's levelling moment (0.004 N·m), which decide which weights fail, are **our reconstruction** |
+| Three chains from the bowl: two to the serpents, one in the centre to the ball release | text | drawn; the centre chain's length is modelled in the simulation (too short: the bowl hangs; too long: no ball) but is not a control in any level | from the text; numbers ours |
+| Hours dial of 15 holes; a figure pointing to the hours; spiral magazine of balls; the riding ball inside the bowl | text | dial drawn **on the dome** (one hole whitens per two balls); the figure, the magazine and the riding ball are not drawn | simplified |
+| A small trimming weight laid in the bowl (0–5 g, level 3.5) | not in the text | as listed | **our invention** for the commission level: it stands for the final regulation any such clock needs, since each rescue of the bowl costs about 5.7 s |
+| The Balance is seen through an opening in the castle wall | — | as drawn | **our invention**, so that the player can see it |
 | Bowl radius 11 cm, 385 g; hole 1.6–2.6 mm | not in the text in these terms | as listed | **our reconstruction**, mass chosen so 2.2 mm gives 30 min |
 | Serpent: arm 30 cm, tail arm 15 cm, 110° swing, 20° of slack chain, chain torque 0.143 N·m, pivot friction 0.008 N·m, tail weights 5–200 g | not in the text | as listed | **our reconstruction**; the text says only that the serpent is balanced "like a balance". The friction that makes a too-light tail fail is our assumption |
 | Times of the ball's fall (1.2 s) and roll (0.5 s) | — | fixed | **game simplification** |
 | The elephant faces right; colours; the scribe's and mahout's dress | — | as drawn | **our invention**; no folio was copied |
-| No quotation shown for this machine | — | — | none has been checked against a manuscript yet |
+| Quotation after level 3.4 | al-Hassan's edition, p. 117 | shown with its source | **edition reading**, not checked against a manuscript; translation ours |
 
 ## Wording rules used in the game
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.

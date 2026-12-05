@@ -2,7 +2,7 @@
 
 لعبة ألغاز ميكانيكية تعيد فيها بناء آلات بديع الزمان الجزري (٦٠٢هـ / ١٢٠٦م) بفيزياء حقيقية: تضبط ثقبًا أو عمقًا، ثم ترى الماء يفعل ما تقوله الحسابات.
 
-- **الموجود الآن:** ثلاث آلات، لكلٍّ منها ثلاث مراحل: الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل (مبسّطة: ثعبانٌ واحد). الحالة الصادقة في `PROGRESS.md`.
+- **الموجود الآن:** ثلاث آلات من خمسين في الكتاب، بثلاث عشرة مرحلة، ولكل آلة مرحلة «تكليف» تصمّمها بنفسك: الزورق الصافر، والكفّة وجارية الشراب، وساعة الفيل (بثعبانيها وبازييها وميزانها وقرص ساعاتها). الحالة الصادقة في `PROGRESS.md`.
 - مجانية تمامًا: لا خادم، لا حسابات، لا إعلانات، لا تتبّع. تعمل بلا اتصال بعد أول زيارة.
 - العربية أولًا (من اليمين إلى اليسار)، والإنجليزية كاملة.
 - ما هو من نصّ الجزري وما هو تقديرٌ منّا: `HISTORY_NOTES.md`. التحقق من الفيزياء: `VALIDATION.md`. المصادر والتراخيص: `SOURCES.md`.
@@ -22,7 +22,7 @@ npm run build    # نسخة الويب في game/dist
 
 A mechanical puzzle game in which you rebuild the machines of Badīʿ al-Zamān al-Jazarī (602 AH / 1206 CE) with real physics: you set a hole or a depth, then watch the water do what the calculation says.
 
-- **What exists now:** three machines with three levels each: the Whistling Boat, the Tipping Bucket with the wine servant, and the Elephant Clock (reduced: one serpent). The honest state is in `PROGRESS.md`.
+- **What exists now:** three machines out of the book's fifty, thirteen levels, with a free-design commission level for each: the Whistling Boat, the Tipping Bucket with the wine servant, and the Elephant Clock (both serpents and falcons, the Balance, the hour dial). The honest state is in `PROGRESS.md`.
 - Completely free: no server, no accounts, no ads, no tracking. Works offline after the first visit.
 - Arabic first (right to left), with complete English.
 - What comes from al-Jazari's text and what is our reconstruction: `HISTORY_NOTES.md`. Physics checks: `VALIDATION.md`. Sources and licences: `SOURCES.md`.
@@ -38,3 +38,5 @@ npm run build    # web build in game/dist
 
 ## Documents
 `PLAN.md` (design), `DECISIONS.md` (choices made without the owner), `STATE.md` (where the work stands), `research/` (rounds, convergence, plan review, technology measurements).
+
+Licence: see `LICENSE` (all rights reserved for now; third-party parts keep their own licences, listed in `SOURCES.md`).
