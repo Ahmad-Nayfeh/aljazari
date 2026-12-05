@@ -124,3 +124,7 @@ blockquote { margin: 0; font-family: var(--disp); font-size: 1.3rem; line-height
 .tuning.dense .chips { gap: 4px; align-items: center; }
 .tuning.dense .chip { min-width: 40px; min-height: 34px; font-size: .95rem; }
 .tuning.dense .chips .btn.small { min-height: 34px; padding: 0 8px; font-size: .78rem; margin-inline-start: auto; }
+
+/* until the drawn page starts (first touch), a plain ruled frame stands in for it */
+body:not(.staged) #ui::before { content: ''; position: fixed; inset: 7px; border: 1.5px solid var(--ink); outline: 1px solid var(--ink2); outline-offset: -5px; pointer-events: none; }
+body:not(.staged) { background: radial-gradient(120% 90% at 50% 40%, #ecdcb9 0%, #e3cfa8 60%, #d8c092 100%); }

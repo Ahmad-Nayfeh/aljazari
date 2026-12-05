@@ -33,10 +33,18 @@ let cur: Screen | null = null;
 let dirty = true;
 let want = '';
 
+/** The drawn page (WebGL) is costly to start, so it starts when first needed: at the first touch or key, or when a level opens. */
+let stageReady: Promise<void> | null = null;
+function wantStage(): Promise<void> {
+  stageReady ??= import('./stage.ts')
+    .then((m) => m.makeStage(canvas))
+    .then((s) => { stage = s; document.body.classList.add('staged'); stage.show(want.startsWith('level:') ? 'm' + want.split(':')[1].split('.')[0] : ''); lay(); });
+  return stageReady;
+}
 function go(to: string): void {
   want = to;
   const [name, arg] = to.split(':');
-  if (name === 'level' && !stage) { void stageReady.then(() => { if (want === to) go(to); }); return; }
+  if (name === 'level' && !stage) { void wantStage().then(() => { if (want === to) go(to); }); return; }
   cur?.dispose?.();
   stage?.show(name === 'level' ? 'm' + arg.split('.')[0] : '');
   cur = name === 'level' ? openLevel(arg, stage!) : name === 'settings' ? settingsScreen(go) : name === 'library' ? libraryScreen(arg ?? 'm1', go) : homeScreen(go);
@@ -53,13 +61,8 @@ function lay(): void {
 addEventListener('resize', lay);
 
 const first = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : 'home';
-if (!first.startsWith('level')) go(first);
-// the drawn page comes after the first paint
-const stageReady: Promise<void> = new Promise<void>((r) => setTimeout(r, 30))
-  .then(() => import('./stage.ts'))
-  .then((m) => m.makeStage(canvas))
-  .then((s) => { stage = s; lay(); });
-if (first.startsWith('level')) go(first);
+go(first);
+for (const ev of ['pointerdown', 'keydown'] as const) addEventListener(ev, () => void wantStage(), { once: true, passive: true });
 void document.fonts.ready.then(lay);
 
 let last = performance.now();
