@@ -2,11 +2,12 @@ import { sfx, setSound, unlock } from '../audio/audio.ts';
 import { num, t } from '../i18n.ts';
 import { BOAT_LEVELS } from '../levels/boatLevels.ts';
 import { KAFFA_LEVELS } from '../levels/m2.ts';
+import { CLOCK_LEVELS } from '../levels/m3.ts';
 import { applyDocument, save, state } from '../store.ts';
 import { h, type Screen } from './dom.ts';
 
 export function homeScreen(go: (to: string) => void): Screen {
-  const all = [...BOAT_LEVELS.map((l) => l.id), ...KAFFA_LEVELS];
+  const all = [...BOAT_LEVELS.map((l) => l.id), ...KAFFA_LEVELS, ...CLOCK_LEVELS];
   const machine = (m: string, ids: string[]): HTMLElement => h('div.machine', null,
     h('h2', null, t(m)), h('p.sub', null, t(m + 'sub')),
     h('div.lvs', null, ...ids.map((id, i) => {
@@ -19,7 +20,6 @@ export function homeScreen(go: (to: string) => void): Screen {
       return b;
     })),
     h('button.btn.small', { onclick: () => go('library:' + m) }, t('library')));
-  const soon = (m: string): HTMLElement => h('div.machine.soon', null, h('h2', null, t(m)), h('p.sub', null, t(m + 'sub')), h('p.note', null, t('soon')));
   const el = h('section.home', null,
     h('header.title', null,
       h('h1', null, t('title')),
@@ -27,7 +27,7 @@ export function homeScreen(go: (to: string) => void): Screen {
       h('p.epigraph', null, t('epigraph')),
       h('p.fullname', null, t('fullName')),
       h('p.bookline', null, t('bookLine'))),
-    machine('m1', BOAT_LEVELS.map((l) => l.id)), machine('m2', KAFFA_LEVELS), soon('m3'),
+    machine('m1', BOAT_LEVELS.map((l) => l.id)), machine('m2', KAFFA_LEVELS), machine('m3', CLOCK_LEVELS),
     h('footer', null, h('button.btn', { onclick: () => go('settings') }, t('settings')), h('p.privacy', null, t('privacy'))));
   return { el };
 }
@@ -52,7 +52,7 @@ export function settingsScreen(go: (to: string) => void): Screen {
 }
 
 export function libraryScreen(m: string, go: (to: string) => void): Screen {
-  const two = m === 'm2';
+  const k = m === 'm2' ? '2' : m === 'm3' ? '3' : '';
   const quote = (k: string, src: string): HTMLElement => {
     const saved = state.lang; state.lang = 'ar'; const ar = t(k); state.lang = saved;
     return h('figure.q', null, h('blockquote', { lang: 'ar', dir: 'rtl' }, ar), state.lang !== 'ar' ? h('p.trans', null, t(k)) : null, h('figcaption', null, t(src)));
@@ -60,10 +60,10 @@ export function libraryScreen(m: string, go: (to: string) => void): Screen {
   const el = h('section.library', null,
     h('header.head', null, h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'), h('h1', null, t(m)), h('span')),
     h('p.sub', null, t(m + 'sub')),
-    h('h2', null, t('libH1')), h('p', null, t(two ? 'lib2P1' : 'libP1')),
-    ...(two ? [quote('q1', 'quoteSrcMs24')] : [quote('q8b', 'quoteSrcMs'), quote('q8', 'quoteSrcEd')]),
-    h('h2', null, t('libH2')), h('p', null, t(two ? 'lib2P2' : 'libP2')),
-    h('h2', null, t('libH3')), h('p', null, t(two ? 'lib2P3' : 'libP3')),
-    h('p.note', null, t(two ? 'lib2Ms' : 'libMs')));
+    h('h2', null, t('libH1')), h('p', null, t('lib' + k + 'P1')),
+    ...(k === '2' ? [quote('q1', 'quoteSrcMs24')] : k === '3' ? [] : [quote('q8b', 'quoteSrcMs'), quote('q8', 'quoteSrcEd')]),
+    h('h2', null, t('libH2')), h('p', null, t('lib' + k + 'P2')),
+    h('h2', null, t('libH3')), h('p', null, t('lib' + k + 'P3')),
+    h('p.note', null, t('lib' + k + 'Ms')));
   return { el };
 }

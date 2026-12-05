@@ -45,6 +45,21 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | Her dress, kerchief and colours | no image used | green dress, red kerchief | **our invention** |
 | Quotation «وحيث وقع لي عمل هذه الكفّة…» | Berlin f. 24v, read by us; reading *istaʿantu* (Berlin, Topkapı) against *istaghnaytu* (Oxford, followed by Hill) | shown with the variant noted | from the manuscript |
 
+## Machine 3 — the Elephant Clock (I.4)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| Pierced bowl (ṭarjahār) in a tank inside the elephant, sinking in half an equal hour | text | same | from the text |
+| A string from the bowl turns the scribe, whose pen marks 7½ divisions per half hour | text | same | from the text |
+| On sinking: the bird whistles, one ball is released, falcon → serpent's mouth → vase and cymbal; the mahout strikes; the serpent's chain raises and empties the bowl; the serpent returns | text | same sequence | from the text |
+| Ball of 30 dirhams | text | 90 g | from the text, with our conversion |
+| Two falcons and two serpents used alternately; a bistable channel that sends balls left and right | text | **one** falcon, **one** serpent, no diverter | **simplification**, stated in the library |
+| Hours dial on the castle; the riding ball inside the bowl | text | not drawn (the riding ball's weight is in the numbers) | omitted |
+| Bowl radius 11 cm, 385 g; hole 1.6–2.6 mm | not in the text in these terms | as listed | **our reconstruction**, mass chosen so 2.2 mm gives 30 min |
+| Serpent: arm 30 cm, tail arm 15 cm, 110° swing, 20° of slack chain, chain torque 0.143 N·m, pivot friction 0.008 N·m, tail weights 5–200 g | not in the text | as listed | **our reconstruction**; the text says only that the serpent is balanced "like a balance". The friction that makes a too-light tail fail is our assumption |
+| Times of the ball's fall (1.2 s) and roll (0.5 s) | — | fixed | **game simplification** |
+| The elephant faces right; colours; the scribe's and mahout's dress | — | as drawn | **our invention**; no folio was copied |
+| No quotation shown for this machine | — | — | none has been checked against a manuscript yet |
+
 ## Wording rules used in the game
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.
 - Dates as 602 AH / 1206 CE. Name: بديع الزمان أبو العزّ إسماعيل بن الرزّاز الجزري.

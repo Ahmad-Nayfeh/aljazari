@@ -112,3 +112,4 @@ blockquote { margin: 0; font-family: var(--disp); font-size: 1.3rem; line-height
 .library .sub { text-align: center; }
 .q { margin: 4px 8px; padding: 8px 12px; border-inline-start: 3px solid var(--gold); background: rgba(235, 219, 185, .6); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.cardin > .res:first-child { border-top: 0; padding-top: 0; }

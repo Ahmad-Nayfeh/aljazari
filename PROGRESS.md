@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-05 (second update). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-05 (third update). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -33,7 +33,20 @@ Updated 2026-12-05 (second update). One machine is complete at a time; the next 
 | Library page with the kaffa quotation (read from Berlin f. 24v) and the Oxford variant | done |
 | After she comes out, nobody takes the glass and pushes her back | **not built**: each run is one serving |
 
-## Machine 3 — فنكان الفيل (Elephant Clock) — not started
+## Machine 3 — فنكان الفيل, the Elephant Clock (book I.4) — playable, reduced
+
+| Part | State |
+|---|---|
+| Simulation: hemispherical bowl with falling head, scribe's pen, ball release, serpent as a balance with chain load, tail and pivot friction, refloating | done, 7 automated checks pass (E1–E7) |
+| Level 3.1 «الطرجهار» (bowl sinks at 30 min ± 30 s) | done; solution 2.2 mm → 30:01 |
+| Level 3.2 «كالميزان» (serpent's tail weight) | done; 40 g works; 5–10 g never returns, 120 g stalls, 200 g never tips |
+| Level 3.3 «الفيل» (hole and tail together; four strokes in two hours) | done; 2.2 mm + 40 g → last stroke 18 s from true |
+| The diverter level of the plan («يمنة ويسرة»: two falcons, two serpents, alternate sides) | **not built**; the game has one serpent and says so in the library |
+| Commission level (29 half-hours) | **not built** |
+| Drawing: elephant with a window on the tank, scribe and scale, castle, bird, falcon, serpent, vase, mahout | done, procedural, new (no manuscript copied) |
+| Hours dial, the riding ball in the bowl, the second serpent | **not drawn** |
+| Sound | bird's whistle, cymbal bell, clicks; reused from Machine 1's set |
+| Library page | done; **no quotation** (none verified for this machine yet) |
 
 ## Release
 | Item | State |
@@ -44,8 +57,8 @@ Updated 2026-12-05 (second update). One machine is complete at a time; the next 
 | Lighthouse (mobile, 2026-12-05) | accessibility **100**; performance **72**, gate of 90 **not met here**: first paint 0.8 s is good, but starting WebGL blocks the main thread and this container has only software rendering, so the number must be re-measured on a real device |
 
 ## Unfinished, honestly
-- Machine 3 (the Elephant Clock), and everything listed as deferred in `PLAN.md` §10.
-- Commission levels of machines 1 and 2; Machine 2's own sounds and the servant's return.
+- Everything listed as deferred in `PLAN.md` §10, and the Elephant Clock's diverter (second serpent and falcon), hours dial and a verified quotation.
+- Commission levels of all three machines; Machine 2's own sounds and the servant's return.
 - Machine 1 Commission level. With this hull a dry launch of two hours is impossible (the hole would be too narrow to start), so the level needs a redesign, not just numbers.
 - No test on a real phone: frame rate, GPU cost, touch feel and sound on a device are unverified. Firefox and Safari are untested.
 - No human playtest.

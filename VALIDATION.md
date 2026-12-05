@@ -1,6 +1,6 @@
 # VALIDATION — the simulation against hand calculations
 
-Run: `cd game && npm test` (27 checks, about 1.5 s). Play-through of the levels in a real browser: `node tools/play.mjs <level> <chip> <out.png>`. Built-app checks: `node tools/check.mjs`.
+Run: `cd game && npm test` (35 checks, about 2 s). Play-through of the levels in a real browser: `node tools/play.mjs <level> <chip> <out.png>`. Built-app checks: `node tools/check.mjs`.
 
 ## Rules that keep it honest
 - Fixed step 1/120 s; the same inputs always give the same state hash (recorded in `tests/boat.test.ts`).
@@ -36,6 +36,17 @@ Run: `cd game && npm test` (27 checks, about 1.5 s). Play-through of the levels 
 | K8 | Conservation | wine leaving the tank = bucket + trough + glass + spilt, to 1e-9 m³ |
 | K9 | Determinism | same hash twice, equal to the recorded one |
 
+## Checks, Machine 3 (`tests/elephant.test.ts`)
+| # | What | Hand calculation |
+|---|---|---|
+| E1 | Empty draft of the bowl | spherical cap π D²(3R − D)/3 displaces M/ρ |
+| E2 | Sink time | equals an independent quadrature of dV / Q(head) (4000 slices) within 0.5 % |
+| E3 | Reference design | 2.2 mm hole → 1800 ± 30 s |
+| E4 | Falling head | pen is half-way before 45 % of the time |
+| E5 | Serpent | outcome for 5, 10, 40, 120, 200 g matches three hand rules: tips if ball torque > tail torque + friction; lifts if ball work − chain work − friction work − tail work > 0; returns if tail torque at the lower stop > friction |
+| E6 | Whole loop | four strokes, each within 60 s of n × 30 min, bowl refloats by itself |
+| E7 | Determinism | same hash twice, equal to the recorded one |
+
 ## Results through the real interface (2026-12-05)
 | Level | Input | Result |
 |---|---|---|
@@ -47,8 +58,13 @@ Run: `cd game && npm test` (27 checks, about 1.5 s). Play-through of the levels 
 | 2.2 | drip 1.0 mm | 7:31, second interval 29 s longer, passes; 0.9 mm → 9:14, late |
 | 2.3 | 150 / 300 / 500 / 700 / 900 g | leaves empty / 90 mL / 189 mL / 288 mL passes / never leaves |
 
+| 3.1 | 2.2 mm | sinks at 30:01, passes |
+| 3.2 | 5 / 40 / 120 / 200 g | never returns / works / stalls / never tips |
+| 3.3 | 2.2 mm + 40 g | four strokes, last 18 s from true, passes; 2.6 mm → 21:39, early; 5 g → stays head-down |
+
 ## Not validated
 - No comparison with a physical model. The numbers are textbook hydraulics, not an experiment.
 - The whistle is an air-flow threshold (jet speed), not an acoustic model.
 - Machine 2: water in the bucket is treated as level at every instant (no sloshing); the pipe is a short tube with a fixed coefficient 0.6; the hook has no friction; the trolley has no inertia of wheels.
+- Machine 3: the chain load is a constant torque over the lift, not a computed tilt of the bowl; the ball's fall and its roll to the cymbal are fixed times, not dynamics; the serpent's numbers have wide uncertainty (`research/ROUND_3.md`).
 - Surface ripples and bubbles are decoration and take no part in the simulation.

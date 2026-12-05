@@ -13,11 +13,13 @@ import { levelScreen } from './ui/level.ts';
 import { boatLevel } from './levels/m1.ts';
 import { KAFFA_LEVELS, kaffaLevel } from './levels/m2.ts';
 import { BOAT_LEVELS } from './levels/boatLevels.ts';
+import { CLOCK_LEVELS, clockLevel } from './levels/m3.ts';
 
-const ORDER: Record<string, string[]> = { m1: BOAT_LEVELS.map((l) => l.id), m2: KAFFA_LEVELS };
+const ORDER: Record<string, string[]> = { m1: BOAT_LEVELS.map((l) => l.id), m2: KAFFA_LEVELS, m3: CLOCK_LEVELS };
 function openLevel(id: string, st: Stage): Screen {
   const m = 'm' + id.split('.')[0], ids = ORDER[m] ?? [];
   const next = ids[ids.indexOf(id) + 1] ?? null;
+  if (m === 'm3') return levelScreen(clockLevel(id, st.elephant), next, m, go);
   return m === 'm2' ? levelScreen(kaffaLevel(id, st.kaffa), next, m, go) : levelScreen(boatLevel(id, st.boat), next, m, go);
 }
 
