@@ -60,6 +60,7 @@ async function main(): Promise<void> {
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  if (import.meta.env.DEV) Object.assign(window, { __go: go });
+  // offline after the first visit (the APK build carries its files and needs no service worker)
+  if (!__NO_SW__ && !import.meta.env.DEV && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => undefined);
 }
 void main();

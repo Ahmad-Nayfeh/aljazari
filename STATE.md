@@ -3,23 +3,27 @@
 > Always-current handover file. A new session reads this first, then `DECISIONS.md`, then `PLAN.md` (once it exists).
 
 ## Current phase
-**Phase 3 — Build, vertical slice (Machine 1, the whistling boat).** Research converged for a three-machine first release (`research/CONVERGENCE.md`); technology chosen by measurement (`research/TECH_PROTOTYPES.md`); plan written and reviewed (`PLAN.md`, `research/PLAN_REVIEW.md`).
+**Phase 3 — Build. Machine 1 (the whistling boat) is playable end to end (levels 1.1–1.3); polishing and release steps remain.** See `PROGRESS.md` for the table of what is done and what is not.
 
 Working mode: serial, in the main session, economical with usage (`DECISIONS.md` #7).
 
 ## Done
-- Research rounds 1–3 and their analyses; convergence statement.
-- Two technology prototypes measured; web stack chosen (TypeScript, Vite, PixiJS 8, Capacitor 8).
-- Android SDK at `/opt/android-sdk` in the container (must be reinstalled in a new container; see `prototypes/web/RESULTS.md` for the Maven mirror workaround).
-- `PLAN.md` v2 and hostile review.
+- Research rounds 1–3, convergence, technology measurements, `PLAN.md` v2 and hostile review.
+- `game/`: deterministic simulation core + 17 validation checks; render kit (paper, ink, water); boat scene; app shell with home, level screen (timeline, notebook, speeds, skip), settings, library; synthesised audio; AR/EN; PWA build with offline check.
+- Docs: `PROGRESS.md`, `HISTORY_NOTES.md`, `VALIDATION.md`, `SOURCES.md`, `README.md`.
+
+## How to work on it
+- `cd game && npm install && npm run dev -- --port 5199`
+- Screenshot: `node tools/shot.mjs '#level:1.2' out.png`; play a level through the UI: `node tools/play.mjs 1.2 1.0 out.png card`; built-app checks (offline, frame time): `npm run build && node tools/check.mjs`.
+- Playwright is a global install in the container; Chromium needs `--use-angle=swiftshader`.
 
 ## Next
-1. Game project skeleton under `game/`, simulation core with validation tests.
-2. Machine 1 complete (levels 1.1–1.3, art, sound, timeline, notebook, library page, AR/EN, offline). Review against the standard; iterate.
-3. Machine 2, then Machine 3 (see `PLAN.md` §3, §9).
-4. Release tasks (`PLAN.md` §9 step 5).
+1. Machine 1 polish: Commission level redesign (see `PROGRESS.md`), scene uses the empty space above the tub better, human-ear review of sound, Lighthouse run.
+2. Release of what exists: copy `game/dist` into the site repo branch at `public/apps/aljazari/app/` with an app page; signed APK (key outside the repo) and GitHub Release.
+3. Machine 2 (tipping bucket + wine servant), then Machine 3 (Elephant Clock): `PLAN.md` §3, §9.
 
 ## Open problems
 - No phone or emulator: real-device frame rate and the APK running on Android cannot be verified here.
-- Six of eight reward quotations still need checking against the Berlin manuscript images.
+- Quotation q8 (and the quotations for machines 2–3) still need checking against the Berlin manuscript images.
+- No source-code licence chosen (owner's decision).
 - Usage budget is limited; if it runs out, release fewer complete machines rather than unfinished ones.
