@@ -52,8 +52,9 @@ Updated 2026-12-05 (third update). One machine is complete at a time; the next s
 | Item | State |
 |---|---|
 | PWA build | builds (`npm run build`), 0.9 MB precache; home screen loads from a 13 KB script, the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` | not done |
-| Signed Android APK + GitHub Release | not done (toolchain proven in `research/TECH_PROTOTYPES.md`) |
+| Copy into site repo `public/apps/aljazari/app/` + app page | done on the site repo's work branch; the site builds, the game runs and reloads offline under `/apps/aljazari/app/` (checked locally); **not live until merged** |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.1.0, 4.1 MB, signature v2+v3 verified. **Never installed or run on a device** |
+| GitHub Release | pre-release `v0.1.0` with the APK (see the repository's Releases) |
 | Lighthouse (mobile, 2026-12-05) | accessibility **100**; performance **72**, gate of 90 **not met here**: first paint 0.8 s is good, but starting WebGL blocks the main thread and this container has only software rendering, so the number must be re-measured on a real device |
 
 ## Unfinished, honestly

@@ -74,3 +74,6 @@ requestAnimationFrame(frame);
 
 // offline after the first visit (the APK build carries its files and needs no service worker)
 if (!__NO_SW__ && !import.meta.env.DEV && 'serviceWorker' in navigator) addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => undefined); });
+
+// Android app: the system back button returns to the home screen, and leaves the app from there
+if (__NO_SW__) void import('@capacitor/app').then(({ App }) => App.addListener('backButton', () => { if (want !== 'home') go('home'); else void App.exitApp(); })).catch(() => undefined);
