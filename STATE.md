@@ -3,23 +3,23 @@
 > Always-current handover file. A new session reads this first, then `DECISIONS.md`, then `PLAN.md` (once it exists).
 
 ## Current phase
-**Phase 1 — Research.** Round 1 is complete and analysed (`research/ROUND_1.md`). Round 2 and the two technology prototypes (`prototypes/web`, `prototypes/godot`) are in progress.
+**Phase 3 — Build, vertical slice (Machine 1, the whistling boat).** Research converged for a three-machine first release (`research/CONVERGENCE.md`); technology chosen by measurement (`research/TECH_PROTOTYPES.md`); plan written and reviewed (`PLAN.md`, `research/PLAN_REVIEW.md`).
+
+Working mode: serial, in the main session, economical with usage (`DECISIONS.md` #7).
 
 ## Done
-- Repository initialised on branch `claude/stoic-fermi-b8mr3d` (the only branch this session may push to).
-- Environment checked: Node 22, npm 10, Python 3.13, Java + Gradle present; no Android SDK yet (dl.google.com reachable); Chromium + Playwright pre-installed; downloads from github.com releases are blocked by the proxy.
-- Deployment target understood: the site repo `ahmad-nayfeh/ahmadnayfeh.com` is a static Next.js export on GitHub Pages; browser apps live in `public/apps/<app>/app/`, downloads in `public/apps/<app>/`, page content in `content/apps/`.
-
-## In progress
-- Round 1 research, five tracks, each writing to `research/round1/`:
-  A history & manuscripts · B physics models · C puzzle/game design · D art, audio & licences · E technology survey.
+- Research rounds 1–3 and their analyses; convergence statement.
+- Two technology prototypes measured; web stack chosen (TypeScript, Vite, PixiJS 8, Capacitor 8).
+- Android SDK at `/opt/android-sdk` in the container (must be reinstalled in a new container; see `prototypes/web/RESULTS.md` for the Maven mirror workaround).
+- `PLAN.md` v2 and hostile review.
 
 ## Next
-1. Read the five round-1 reports, write `research/ROUND_1.md` (findings, what changed, contradictions, new questions).
-2. Plan and run round 2 from that analysis (second independent sources, gaps). Repeat until the five convergence criteria hold → `research/CONVERGENCE.md`.
-3. Build the two technology prototypes and measure → `research/TECH_PROTOTYPES.md`.
-4. `PLAN.md` → hostile review → `research/PLAN_REVIEW.md`.
-5. Vertical slice (one machine, fully polished), then the next machines one at a time.
+1. Game project skeleton under `game/`, simulation core with validation tests.
+2. Machine 1 complete (levels 1.1–1.3, art, sound, timeline, notebook, library page, AR/EN, offline). Review against the standard; iterate.
+3. Machine 2, then Machine 3 (see `PLAN.md` §3, §9).
+4. Release tasks (`PLAN.md` §9 step 5).
 
 ## Open problems
-- None yet beyond the research questions themselves.
+- No phone or emulator: real-device frame rate and the APK running on Android cannot be verified here.
+- Six of eight reward quotations still need checking against the Berlin manuscript images.
+- Usage budget is limited; if it runs out, release fewer complete machines rather than unfinished ones.
