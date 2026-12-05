@@ -86,6 +86,12 @@ export class BoatSim {
   get fillVolume(): number {
     return this.area * this.p.side - this.p.mass / RHO;
   }
+  /** seconds of simulated time until the rim goes under, at the present inflow (Infinity if no flow) */
+  timeToFounder(): number {
+    if (this.phase !== BoatPhase.Filling || this.s[7] === 1) return Infinity;
+    const q = orificeFlow(this.head, this.p.hole, this.p.cdConst ?? 0);
+    return q > 0 ? (this.fillVolume - this.s[0]) / q : Infinity;
+  }
   private emit(kind: string, value?: number): void {
     this.events.push({ t: this.t, kind, value });
   }

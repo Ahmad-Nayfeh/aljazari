@@ -1,0 +1,86 @@
+// All sound is synthesised here with WebAudio: no samples, so nothing to license.
+import { state } from '../store.ts';
+
+let ctx: AudioContext | null = null;
+let master: GainNode;
+let noiseBuf: AudioBuffer;
+let trickleGain: GainNode;
+let whistleOsc: OscillatorNode, whistleGain: GainNode, breathGain: GainNode, breathFilter: BiquadFilterNode, vib: OscillatorNode;
+
+export function unlock(): void {
+  if (ctx) { if (ctx.state === 'suspended') void ctx.resume(); return; }
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  if (!AC) return;
+  ctx = new AC();
+  master = ctx.createGain();
+  master.gain.value = state.sound ? 0.8 : 0;
+  master.connect(ctx.destination);
+  noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  let seed = 12345;
+  for (let i = 0; i < d.length; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; d[i] = (seed / 4294967296) * 2 - 1; }
+  // trickle: band-passed noise
+  const n = ctx.createBufferSource();
+  n.buffer = noiseBuf; n.loop = true;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.8;
+  trickleGain = ctx.createGain(); trickleGain.gain.value = 0;
+  n.connect(bp).connect(trickleGain).connect(master);
+  n.start();
+  // whistle: a pure tone with a little breath and vibrato
+  whistleOsc = ctx.createOscillator(); whistleOsc.type = 'sine'; whistleOsc.frequency.value = 1700;
+  vib = ctx.createOscillator(); vib.frequency.value = 5.5;
+  const vibGain = ctx.createGain(); vibGain.gain.value = 9;
+  vib.connect(vibGain).connect(whistleOsc.frequency);
+  whistleGain = ctx.createGain(); whistleGain.gain.value = 0;
+  whistleOsc.connect(whistleGain).connect(master);
+  const n2 = ctx.createBufferSource(); n2.buffer = noiseBuf; n2.loop = true;
+  breathFilter = ctx.createBiquadFilter(); breathFilter.type = 'bandpass'; breathFilter.frequency.value = 1700; breathFilter.Q.value = 6;
+  breathGain = ctx.createGain(); breathGain.gain.value = 0;
+  n2.connect(breathFilter).connect(breathGain).connect(master);
+  whistleOsc.start(); vib.start(); n2.start();
+}
+export function setSound(on: boolean): void {
+  if (ctx) master.gain.setTargetAtTime(on ? 0.8 : 0, ctx.currentTime, 0.05);
+}
+/** continuous sounds, driven every frame from the simulation: inflow (0..1) and whistle jet speed (m/s) */
+export function drive(flow: number, jet: number): void {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  trickleGain.gain.setTargetAtTime(Math.min(0.05, flow * 0.05), now, 0.15);
+  const g = jet > 0 ? Math.min(1, (jet - 8) / 18) : 0;
+  const f = 1250 + jet * 22; // a harder blow sounds sharper
+  whistleOsc.frequency.setTargetAtTime(f, now, 0.04);
+  breathFilter.frequency.setTargetAtTime(f, now, 0.04);
+  whistleGain.gain.setTargetAtTime(g * 0.16, now, 0.05);
+  breathGain.gain.setTargetAtTime(g * 0.10, now, 0.05);
+}
+function burst(freq0: number, freq1: number, dur: number, gain: number, type: BiquadFilterType = 'lowpass'): void {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const n = ctx.createBufferSource(); n.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter(); f.type = type;
+  f.frequency.setValueAtTime(freq0, now); f.frequency.exponentialRampToValueAtTime(freq1, now + dur);
+  const g = ctx.createGain(); g.gain.setValueAtTime(gain, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  n.connect(f).connect(g).connect(master);
+  n.start(now, Math.random()); n.stop(now + dur + 0.05);
+}
+function tone(freq: number, dur: number, gain: number, type: OscillatorType = 'sine', slide = 1): void {
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const o = ctx.createOscillator(); o.type = type;
+  o.frequency.setValueAtTime(freq, now); o.frequency.exponentialRampToValueAtTime(freq * slide, now + dur);
+  const g = ctx.createGain(); g.gain.setValueAtTime(gain, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+  o.connect(g).connect(master);
+  o.start(now); o.stop(now + dur + 0.05);
+}
+export const sfx = {
+  tick: (): void => tone(880, 0.05, 0.05, 'triangle'),
+  ream: (): void => { burst(5200, 2600, 0.22, 0.07, 'bandpass'); tone(420, 0.08, 0.03, 'square', 0.8); },
+  launch: (): void => { burst(900, 250, 0.35, 0.16); tone(140, 0.25, 0.10, 'sine', 0.6); },
+  founder: (): void => { burst(2600, 180, 0.9, 0.30); tone(95, 0.6, 0.22, 'sine', 0.5); setTimeout(() => sfx.bubble(), 250); setTimeout(() => sfx.bubble(), 520); },
+  bubble: (): void => tone(500 + Math.random() * 300, 0.09, 0.07, 'sine', 2.1),
+  gurgle: (): void => { for (let i = 0; i < 5; i++) setTimeout(() => sfx.bubble(), i * 90); },
+  /** a struck brass bowl: three inharmonic partials */
+  bell: (): void => { tone(523, 2.2, 0.10); tone(523 * 2.76, 1.4, 0.05); tone(523 * 5.4, 0.8, 0.025); },
+};
