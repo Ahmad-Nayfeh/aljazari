@@ -1,0 +1,42 @@
+== II.10 design: tip at 300 mL, inflow 300 mL / 450 s
+vessel L=12 H=6 w=10 cm (capacity 360 mL), pivot x_p=30 mm y_p=10 mm, m_b=250 g, COM x_b=22.18 mm
+restoring moment m_b*(x_p-x_b) = 195.45 g*cm*... = 19.17 mN m; V_tip=300.0 mL; water level 54.8 mm; water centroid 36.5 mm from the rear wall
+closed form check: y=H*sqrt(V/cap)=54.8 mm; x_w=L*y/(3H)=36.5 mm
+torque at V_tip-1 mL: -0.243 mN m; at V_tip+1 mL: +0.243 mN m; one 0.05 mL drop changes torque by 12.2 uN m
+snap action: torque (mN m) at V_tip+1 mL vs tilt angle (static water, no pouring):
+      0deg:  +0.24     2deg:  +8.68     5deg: +22.22    10deg: +39.83    15deg: +53.51    20deg: +65.65
+sensitivities of V_tip:
+  dlnV/dln(restoring moment) = +0.263
+  dlnV/dln(x_p) at fixed x_b = +2.220  (1 mm of pivot shift = +22.2 mL)
+  dlnV/dln(x_p) with COM moving with the pivot (x_p-x_b fixed) = +1.211
+  10 g rider moved 10 mm along the tail changes V_tip by +4.0 mL
+player parametrisation: pivot position x_p (coarse) and rider-weight moment mu = m_b (x_p - x_b) (fine):
+  x_p=25 mm: V_tip(mL) for mu=1.0,1.5,2.0,2.5,3.0 g m:   202   225   247   266   284
+  x_p=30 mm: V_tip(mL) for mu=1.0,1.5,2.0,2.5,3.0 g m:   258   281   302   321   339
+  x_p=35 mm: V_tip(mL) for mu=1.0,1.5,2.0,2.5,3.0 g m:   326   348   360   360   360
+dynamic run (Q=0.667 mL/s): [('tip', 450.214, 300.1)]
+
+== IV.1 bucket: 5 Baghdadi ratl in one hour
+  Baghdadi 406 g (UNCERTAIN): V=2.03 L, Q=0.564 mL/s; bleed orifice under 6 cm head, Cd 0.63: d=1.03 mm; Weber rho v^2 d/sigma=16.6
+  Damascus 1.85 kg (Hill): V=9.25 L, Q=2.569 mL/s; bleed orifice under 6 cm head, Cd 0.63: d=2.19 mm; Weber rho v^2 d/sigma=35.4
+  geometric scaling of the II.10 vessel by 1.89: L=22.7 H=11.4 w=18.9 cm; restoring moment scales as s^4 = x12.8
+
+== successive bucket intervals from a draining prismatic reservoir (orifice law Q ~ sqrt(head))
+ dead head/tank depth | t_last/t_first | first, last interval if the mean is 1800 s (N=15, whole tank used)
+    0.00                7.61           916 s    6971 s
+    0.10                2.85          1190 s    3392 s
+    0.25                2.08          1320 s    2741 s
+    0.50                1.66          1436 s    2382 s
+    1.00                1.38          1549 s    2138 s
+    2.00                1.21          1644 s    1986 s
+    4.00                1.11          1711 s    1898 s
+   10.00                1.05          1761 s    1841 s
+ II.10 (mean 450 s), N=8 servings from one tank:
+   dead head  0.0 x depth: intervals 233 250 272 300 341 405 527 1273 s
+   dead head  0.5 x depth: intervals 363 380 399 422 449 483 525 580 s
+   dead head  2.0 x depth: intervals 413 422 432 442 453 466 479 493 s
+   dead head  5.0 x depth: intervals 433 437 442 447 452 457 463 469 s
+ approximate rule: t_last/t_first ~ sqrt((h_tank+h_dead)/h_dead) for small steps; to keep the spread under 10 % the orifice must sit ~4.8 tank-depths below the tank floor: 1.099
+ II.4 platform reservoir 3 sp square x 4.0 cm (depth RECONSTRUCTED): 22.5 L, bucket 1.50 L, mean drip 0.83 mL/s; with the orifice 25 cm below the floor: t_last/t_first = 1.072
+ II.4 platform reservoir 3 sp square x 8.0 cm (depth RECONSTRUCTED): 45.0 L, bucket 3.00 L, mean drip 1.67 mL/s; with the orifice 25 cm below the floor: t_last/t_first = 1.138
+ II.4 platform reservoir 3 sp square x 12.5 cm (depth RECONSTRUCTED): 70.3 L, bucket 4.69 L, mean drip 2.60 mL/s; with the orifice 25 cm below the floor: t_last/t_first = 1.208
