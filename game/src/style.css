@@ -139,3 +139,14 @@ blockquote { margin: 0; font-family: var(--disp); font-size: 1.3rem; line-height
 body:not(.staged) #ui::before { content: ''; position: fixed; inset: 7px; border: 1.5px solid var(--ink); outline: 1px solid var(--ink2); outline-offset: -5px; pointer-events: none; }
 body:not(.staged) { background: radial-gradient(120% 90% at 50% 40%, #ecdcb9 0%, #e3cfa8 60%, #d8c092 100%); }
 .level.dense .head h1 { font-size: 1.12rem; line-height: 1.25; }
+/* narrow and short screens: keep run, speeds and skip on one line, and give the drawing the room */
+@media (max-width: 380px) {
+  #ui { padding-left: 14px; padding-right: 14px; }
+  .controls { flex-wrap: nowrap; gap: 6px; }
+  .controls .primary { flex: 1 1 5em; padding-left: 8px; padding-right: 8px; }
+  .controls .segs button { padding-left: 9px; padding-right: 9px; }
+}
+@media (max-height: 760px) {
+  .result { min-height: 1.5em; }
+  .level.dense .result { min-height: 0; }
+}

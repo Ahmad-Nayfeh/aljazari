@@ -7,7 +7,7 @@ try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g')
 const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let bad = 0, n = 0;
 for (const lang of ['ar', 'en']) {
-  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  const p = await b.newPage({ viewport: { width: +(process.env.W || 390), height: +(process.env.H || 844) } });
   const errs = [];
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('pageerror', (e) => errs.push(String(e)));

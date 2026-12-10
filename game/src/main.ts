@@ -66,6 +66,13 @@ function lay(): void {
   dirty = true;
 }
 addEventListener('resize', lay);
+// on a short screen the level page scrolls: the drawing lives on a fixed canvas, so it is laid out again to follow its slot
+let scrolling = false;
+ui.addEventListener('scroll', () => {
+  if (scrolling) return;
+  scrolling = true;
+  requestAnimationFrame(() => { scrolling = false; cur?.layout?.(); dirty = true; });
+}, { passive: true });
 
 const first = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : 'home';
 go(first);
