@@ -13,6 +13,7 @@ p.on('pageerror', (e) => errs.push(String(e)));
 await p.addInitScript((l) => { if (!localStorage.getItem('aljazari.v2')) localStorage.setItem('aljazari.v2', JSON.stringify({ lang: l, digits: 'latn', sound: false })); }, lang);
 await p.goto('http://localhost:5199/#level:' + level);
 await p.waitForSelector('.level');
+await p.click('.brief .btn.primary');
 if (chip !== '-') for (const c of chip.split(',')) await p.click(`.chip:text-is("${c}")`);
 await p.click('.controls .btn:not(.primary)'); // skip to the event
 const t0 = Date.now();

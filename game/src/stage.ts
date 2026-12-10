@@ -4,6 +4,7 @@ import 'pixi.js/text';
 import { Container, WebGLRenderer } from 'pixi.js';
 import { BoatScene } from './render/boatScene.ts';
 import { ElephantScene } from './render/elephantScene.ts';
+import { FountainScene } from './render/fountainScene.ts';
 import { KaffaScene } from './render/kaffaScene.ts';
 import { Page } from './render/page.ts';
 import { state } from './store.ts';
@@ -14,6 +15,7 @@ export interface Stage {
   boat: BoatScene;
   kaffa: KaffaScene;
   elephant: ElephantScene;
+  fountain: FountainScene;
   /** show one machine's drawing, or none */
   show(m: string): void;
   resize(): void;
@@ -31,9 +33,11 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   const scene = new BoatScene('Amiri');
   const kaffa = new KaffaScene('Amiri');
   const elephant = new ElephantScene('Amiri');
-  scene.root.visible = false; kaffa.root.visible = false; elephant.root.visible = false;
-  stage.addChild(page.root, scene.root, kaffa.root, elephant.root);
+  const fountain = new FountainScene('Amiri');
+  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root };
+  stage.addChild(page.root);
+  for (const k in roots) { roots[k].visible = false; stage.addChild(roots[k]); }
   const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
   resize();
-  return { boat: scene, kaffa, elephant, show: (m) => { scene.root.visible = m === 'm1'; kaffa.root.visible = m === 'm2'; elephant.root.visible = m === 'm3'; }, resize, render: () => renderer.render(stage) };
+  return { boat: scene, kaffa, elephant, fountain, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => renderer.render(stage) };
 }

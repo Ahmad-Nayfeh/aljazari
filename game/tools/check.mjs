@@ -33,7 +33,8 @@ try {
     const raf = window.requestAnimationFrame.bind(window);
     window.requestAnimationFrame = (cb) => raf((t) => { const a = performance.now(); cb(t); d.push(performance.now() - a); });
   });
-  await p.click('.btn.primary');
+  await p.click('.brief .btn.primary');
+  await p.click('.controls .btn.primary');
   await p.waitForTimeout(6000);
   const ft = (await p.evaluate(() => window.__ft)).slice(10).sort((x, y) => x - y);
   const q = (f) => ft[Math.floor(ft.length * f)].toFixed(2);

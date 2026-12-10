@@ -34,8 +34,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'),
       h('h1', null, h('span.lvno', null, num(Number(id.split('.')[1]))), ' ', t('l' + id)),
       h('button.btn.small', { onclick: () => toggleNotebook(true) }, t('notebook'))),
-    h('p.commission', null, t('c' + id)),
-    h('p.goal', null, h('span.seal', null, '◆'), ' ', t('g' + id)),
+    h('button.goal', { onclick: () => showBrief(true), title: t('brief') }, h('span.seal', null, '◆'), ' ', t('g' + id), ' ', h('span.more', { 'aria-hidden': 'true' }, '…')),
     slot,
     h('p.legend', null, ...L.legend.map(([letter, key]) => h('span', null, h('i', null, letter), ' ' + t(key)))),
     h('div.panel', null,
@@ -142,6 +141,15 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   }
 
   // ---------- notebook ----------
+  /** the commission is read on a card of its own before the work begins, and again whenever the goal line is touched */
+  function showBrief(open: boolean): void {
+    if (open) sheet.replaceChildren(h('div.sheetin.brief', null,
+      h('h2', null, h('span.lvno', null, num(Number(id.split('.')[1]))), ' ', t('l' + id)),
+      h('p', null, t('c' + id)),
+      h('p.goalline', null, h('span.seal', null, '◆'), ' ', t('g' + id)),
+      h('button.btn.primary', { onclick: () => showBrief(false) }, t('begin'))));
+    sheet.hidden = !open;
+  }
   function toggleNotebook(open: boolean): void {
     unlock(); sfx.tick();
     if (!open) { sheet.hidden = true; return; }
@@ -209,6 +217,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   buildChips();
   setSpeed(1);
 
+  showBrief(true);
   return {
     el,
     layout(): void {

@@ -1,0 +1,14 @@
+// The machines in the order of the home page, with their levels and the quotations shown in their library pages.
+import { BOAT_LEVELS } from './boatLevels.ts';
+import { KAFFA_LEVELS } from './m2.ts';
+import { CLOCK_LEVELS } from './m3.ts';
+import { FOUNTAIN_LEVELS } from './m4.ts';
+
+export interface Machine { id: string; levels: string[]; quotes: [key: string, source: string][] }
+export const MACHINES: Machine[] = [
+  { id: 'm1', levels: BOAT_LEVELS.map((l) => l.id), quotes: [['q8b', 'quoteSrcMs'], ['q8', 'quoteSrcEd']] },
+  { id: 'm2', levels: KAFFA_LEVELS, quotes: [['q1', 'quoteSrcMs24'], ['q4', 'quoteSrcEd306']] },
+  { id: 'm3', levels: CLOCK_LEVELS, quotes: [['q2', 'quoteSrcEd117']] },
+  { id: 'm4', levels: FOUNTAIN_LEVELS, quotes: [['q6', 'quoteSrcEd394']] },
+];
+export const ALL_LEVELS: string[] = MACHINES.flatMap((m) => m.levels);
