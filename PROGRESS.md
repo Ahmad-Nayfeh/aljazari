@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-05 (third update). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -48,6 +48,54 @@ Updated 2026-12-05 (third update). One machine is complete at a time; the next s
 | Sound | bird's whistle, cymbal bell, clicks; reused from Machine 1's set |
 | Library page | done; the quotation for I.4 is shown after level 3.4 as an **edition reading** (al-Hassan p. 117), not checked against a manuscript |
 
+## Machine 4 — فوّارة الكفّتين, the fountain of the two tipping buckets (book IV.1) — playable
+
+| Part | State |
+|---|---|
+| Simulation: supply into a rocking pipe, two compartments with downpipes, standing head against nozzle size, six curved jets (ballistic), bleed through an onyx into a tipping bucket that kicks the pipe over | done, 7 automated checks pass (F1–F7) |
+| Level 4.1 «قضيبٌ منتصب» (rod ≥ 1.2 m, nothing runs over) | done; 8 mm → 1.29 m; 7 mm runs over, 12 mm gives 0.26 m |
+| Level 4.2 «ستة صوالجة» (arcs land 1.1–1.6 m out) | done; 3.5 mm passes; 3.0 mm throws water outside the pool |
+| Level 4.3 «التبدّل» (old shape dies within 30 s, nothing runs over) | done; 10 cm compartment → 26 s; 7 cm runs over, 28 cm takes 52 s |
+| Level 4.4 «ساعةٌ لكل شكل» (change at 60 ± 1 min) | done; 1.0 mm → 59:11, and the second hour is the same length |
+| Level 4.5, commission «بركة القصر» (stronger supply; nozzle, holes, compartment and onyx all free) | done; 10 mm + 4.5 mm + 14 cm + 0.8 mm passes |
+| Drawing: machinery house (enlarged), rocking pipe and funnel, buckets, compartments, downpipes, pool and jets to scale with a numbered rule | done, procedural |
+| Library page with the heading sentence of IV.1 | done; **edition reading** (al-Hassan p. 394) |
+
+## Machine 5 — المضخّة ذات الأسطوانتين, the two-cylinder pump (book V.5) — playable
+
+| Part | State |
+|---|---|
+| Simulation: slot-rod kinematics, two opposed cylinders, four flap valves that can be fitted either way, suction limit, riser filling, paddle wheel with thrust ∝ (stream − paddle speed)², gear, stall and end-of-stroke strike | done, 9 automated checks pass (P1–P9) |
+| Level 5.1 «الردّادات» (fit the two flaps; turned by hand) | done; one of four ways works; the other three fail differently (runs dry, locks, pumps backwards) |
+| Level 5.2 «الوتد في القرص» (dowel distance; ≥ 63 L in 5 min) | done; 8 cm → 65 L; 10 cm → 61 L; 12 cm strikes the cylinder end |
+| Level 5.3 «الدولاب والقرص» (gear in a slow stream; ≥ 29 L in 5 min) | done; 3 → 31 L; 1.5 and 2 stall; 4 → 27 L |
+| Level 5.4, commission «عشرون ذراعًا» (gear and dowel; ≥ 140 L in 10 min) | done; three answers: 1.5 + 6 cm, 2 + 8 cm, 3 + 10 cm |
+| Drawing: paddle wheel, shaft and gear edge-on, toothed disc and dowel, slotted lever, cylinders with pistons and flaps that open and shut, pipes, broken riser, channel | done, procedural, flattened as a manuscript would |
+| Library page with the heading of V.5 | done; **edition reading** (al-Hassan p. 458), exact wording of the ornamental heading uncertain, and said so |
+
+## Machine 6 — طاووس الوضوء, the peacock basin (book III.9) — playable
+
+| Part | State |
+|---|---|
+| Simulation: tail tank, ring valve, body tank, siphon in the neck with a priming rule, basin draining into the pedestal, two floats and their slaves | done, 7 automated checks pass (Q1–Q7) |
+| Level 6.1 «عطفة العنق» (pouring lasts 75–105 s and the body empties) | done; 6 mm → 1 min 34 s; 4 mm → 3 min 27 s; 8 mm → 54 s; 14 mm never primes |
+| Level 6.2 «الغلامان» (soap 15–25 s after the pouring begins; towel at its end) | done; floats at 6 cm and 24 cm |
+| Level 6.3, commission «طاووس الوليمة» (larger vessel; bore and both floats) | done; 8 mm + 7 cm + 23 cm (9 cm for the soap also passes, at 25 s) |
+| Drawing: pedestal with floats and rods, basin, hollow columns, castle with two doors and two slaves, peacock cut open (tail tray, ring and plug, body, siphon, bend marked) | done, procedural |
+| Library page with the sentence describing the peacock | done; **edition reading** (al-Hassan p. 374) |
+
+## Machine 7 — ساعة الكأس, the beaker water-clock (book I.5) — playable
+
+| Part | State |
+|---|---|
+| Simulation: outflow through an onyx below the floor, beaker of variable profile, hourly falls, float, pulley and pen | done, 7 automated checks pass (B1–B7) |
+| Level 7.1 «كأسٌ يفرغ» (straight-sided beaker empties at 14:30 ± 10 min) | done; 1.4 mm → 14:30; then the level shows the hours were unequal (5.4 cm against 1.7 cm) |
+| Level 7.2 «طَرْق الكأس» (equal hourly falls within 6 %) | done; floor 25 cm + middle 43 cm → 3.4–3.5 cm every hour |
+| Level 7.3 «بكرة الكاتب» (pen completes one round) | done; 16 cm; 14 cm overshoots to 16.5 h, 20 cm stops at 11.5 h |
+| Level 7.4, commission «ساعة السفر» (smaller beaker; floor, middle, onyx, pulley) | done; 19 cm + 32 cm + 0.8 mm + 14 cm → 14:27 |
+| Drawing: beaker cut open on its closed base, rule with the hour marks the water leaves, float, two pulleys, weight, scribe, the ring seen from above, strokes for the hourly falls | done, procedural |
+| Library page with the commissioning sentence | done; **edition reading** (al-Hassan p. 154), opening words supplied by the editor |
+
 ## Release
 | Item | State |
 |---|---|
@@ -58,12 +106,15 @@ Updated 2026-12-05 (third update). One machine is complete at a time; the next s
 | Lighthouse (mobile, home page, 2026-12-05, all three machines in the build) | performance **100**, accessibility **100** (first paint 0.8 s, blocking time 40 ms). The drawing engine (WebGL) now starts at the first touch or when a level opens, not at load; before that the score was 70. The measurement is in software rendering; a real phone is still unmeasured |
 
 ## Unfinished, honestly
-- Three machines out of the book's fifty. Everything listed as deferred in `PLAN.md` §10 is still deferred.
+- Seven machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5). The other forty-odd are not built; the large castle clock (I.1) and the musical automata are the most obvious absences.
+- Every size in Machines 4–7 that the text does not give is our estimate (`HISTORY_NOTES.md`); the target times and volumes of their levels are ours.
+- Machines 4–7 share the sounds of Machines 1–2 (water, slosh, knock, click); none has a sound of its own.
+- The peacock is drawn small on a phone because the whole tower is drawn to one scale.
 - No test on a real phone or emulator: the APK has never been installed; frame rate, GPU cost, touch feel and sound on a device are unverified.
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.
 - GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
-- Quotations: q8 (boat), I.4 (elephant) and II.10 (servant) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock) and I.5 (beaker) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
 - Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
 - Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
 - Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

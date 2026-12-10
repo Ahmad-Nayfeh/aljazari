@@ -68,6 +68,58 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | The elephant faces right; colours; the scribe's and mahout's dress | — | as drawn | **our invention**; no folio was copied |
 | Quotation after level 3.4 | al-Hassan's edition, p. 117 | shown with its source | **edition reading**, not checked against a manuscript; translation ours |
 
+## Machine 4 — the fountain of the two tipping buckets (IV.1)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A fountain in a pool that plays one shape for an equal hour, then changes to another | text | upright rod, then six curved jets, an hour each | from the text |
+| Machinery house above the pool; a rocking pipe with a funnel; two compartments; two tipping buckets fed through an onyx, each kicking the pipe over when it tips | text | same | from the text |
+| Fountain head about 6 spans above the pool; bucket of 5 Baghdadi ratls | text | 1.5 m; 2 L | from the text, with our conversions |
+| Al-Jazari's criticism of the Banū Mūsā fountains (they change too soon) | text (opening of Category IV) | told in the library page and in level 4.3 | from the text, in our words |
+| Height of the house (compartment floor 1.3 m above the nozzle), supply 0.25 L/s (0.4 in the commission), nozzle 6–12 mm, holes 2.5–5 mm, compartment 7–28 cm, onyx 0.7–1.2 mm, pool radius 1.6 m, jets 15° off the vertical | not in the text | as listed | **our reconstruction** |
+| The house is drawn about twice its size beside the pool | — | as drawn | **our choice**, as a manuscript enlarges the part that matters |
+| Quotation after level 4.4 | al-Hassan's edition, p. 394 | shown with its source | **edition reading**; translation ours |
+
+## Machine 5 — the pump with two cylinders (V.5)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A wheel in running water, a gear, a toothed disc with a dowel in a slotted lever pivoted at one end | text | same | from the text |
+| Two opposed cylinders: one draws while the other delivers; each with a suction pipe and a delivery pipe; the delivery pipes join in one riser | text | same | from the text |
+| Flap valves (raddāda) opening one way | text | same; in level 5.1 the player may fit them the wrong way | from the text; the wrong fittings are **ours**, for teaching |
+| Lift about 20 cubits, the length of the riser | text | 10 m | from the text, with our conversion |
+| Cylinder bore about a span; piston of two discs packed with hemp | text | 25 cm; drawn | from the text |
+| Stroke (dowel 4–12 cm, lever 60 cm, staples 30 cm), gear ratios 1.5–6, riser bore 5 cm, suction bore 7 cm, wheel radius 1 m, stream 1.0–1.2 m/s, slip 5 %, cylinders 1.5 m above the river | not in the text | as listed | **our reconstruction** |
+| Turning the disc by hand (level 5.1) | not in the text | as played | **our invention**, for teaching the valves |
+| The triangular mulberry box | text | not drawn; a plain timber frame carries the pivot | simplified |
+| The machine is drawn flattened: wheel from the side, its gear edge-on, the lever hanging from its pivot | — | as drawn | **our choice** |
+| "Earliest known description of a pump with a true suction pipe" | Donald Hill's assessment | quoted as his in the library page | attributed, not our claim |
+| Quotation after level 5.4 | al-Hassan's edition, p. 458 (the device's heading) | shown with its source | **edition reading**; the heading is in ornamental script and its exact wording is uncertain to us, and the game says so |
+
+## Machine 6 — the peacock basin (III.9)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| Basin on a hollow pedestal, four columns, a castle with two doors, a peacock on its roof with tail raised and beak aimed at the basin | text | same (two of the four columns are seen) | from the text |
+| Pedestal, columns and castle each about a span | text | 25–27 cm, 27 cm, 22 cm as drawn | from the text, loosely |
+| Two tanks in the peacock with a hole between them that admits the tip of the little finger, worked by a ring | text | 10 mm hole, ring and plug | from the text |
+| A siphon with its bend in the neck | text | same | from the text |
+| Two floats at different heights in the pedestal, with rods in hollow columns: first a slave with soap-powder (ushnān), later one with a towel | text | same | from the text |
+| Volumes (1.2 L tail, 1.3 L body; 1.7 L and 1.7 L in the commission), bend 16 cm above the body's floor, bore 4–14 mm, float heights, all times | not in the text | as listed | **our reconstruction** |
+| The rule that a siphon primes once the water stands half a bore above the bend, and otherwise only trickles | — | as modelled | **our simplification** of a real effect (a wide tube with a small inflow does not fill) |
+| The washing times asked for (75–105 s; soap after 15–25 s; towel at the end) | not in the text | as listed | **our invention** |
+| Quotation after level 6.1 | al-Hassan's edition, p. 374 | shown with its source | **edition reading**; translation ours |
+
+## Machine 7 — the beaker water-clock (I.5)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A beaker emptying through an onyx into a closed base of the same capacity in 14½ equal hours | text | same | from the text |
+| Mouth about 2 spans, floor about 1 span, height about 2 spans | text | 50 cm, 25 cm, 50 cm (the solution of level 7.2) | from the text |
+| The sides hammered by trial until the water falls by equal steps, checked against a rule of 14½ parts | text | the player chooses floor and middle diameters; the rule is drawn | from the text; the diameters offered are ours |
+| Float, chain, small and large pulley, weight of 10 dirhams, scribe on the large pulley's axle, ring of 217½ parts (15 per hour) | text | same; the ring is drawn with hour and half-hour marks only | from the text, ring simplified |
+| Onyx 3.3 cm below the floor; bore 0.7–1.8 mm; the wall's curve (d⁴ a parabola in height); pulley 12–20 cm | not in the text | as listed | **our reconstruction**. The spout depth was chosen so that the text's proportions (floor half the mouth) are the equal-step shape |
+| Level 7.1's straight-sided beaker | not in the text | as played | **our invention**, to show why the beaker is shaped |
+| The smaller beaker of the commission (44 cm deep, 37 cm mouth) | not in the text | as listed | **our invention** |
+| The counterweight's travel | — | drawn shortened | **drawing simplification** |
+| Quotation after level 7.4 | al-Hassan's edition, p. 154 | shown with its source | **edition reading**; opening words supplied by the editor; "free of chains" is read by us as the chains of the large clocks, and the library page says this is our reading |
+
 ## Wording rules used in the game
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.
 - Dates as 602 AH / 1206 CE. Name: بديع الزمان أبو العزّ إسماعيل بن الرزّاز الجزري.

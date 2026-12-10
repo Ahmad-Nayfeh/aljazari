@@ -77,3 +77,43 @@ Run: `cd game && npm test` (39 checks, about 2 s). Play-through of the levels in
 - Through the real interface: 1.4 (1.0 mm, 13 cm, 300 g) → 40:34, whistle 5.8 s; 2.4 (0.7 mm, 35 cm, 30 mm, 700 g) → four glasses, worst 13 s, 41 mL wasted; 3.3 (15 g) → right, left, right, left; 3.4 (2.2 mm, 40 g, 15 g) → last stroke 18 s off; 3.5 (2.2 mm, 40 g, 15 g, trim 2 g) → twelve strokes, worst 4 s off.
 - Lighthouse, mobile, home page: performance 100, accessibility 100 (software rendering; WebGL starts at first touch).
 - Still not validated: any real device, Firefox, Safari, a human player.
+
+## Checks, Machine 4 (`tests/fountain.test.ts`), added 2026-12-10
+F1 standing head settles at (Q / cd a)² / 2g (1.556 m by hand for 8 mm). F2 a narrower nozzle runs the compartment over, a wider one leaves the water in the pipe. F3 landing distance of a curved jet against the ballistic hand calculation. F4 water is conserved (supply = both shapes + standing water + buckets + waste). F5 the hour: two litres through the onyx under the funnel's head; the second hour equals the first. F6 the changeover: a small compartment runs over when the bucket empties into it, a large one keeps the old shape alive. F7 determinism (same hash).
+
+## Checks, Machine 5 (`tests/pump.test.ts`)
+P1 piston travel a·r/√(L² − r²) (4.036 cm for r = 8 cm). P2 by hand, two cylinders deliver two swept volumes a turn less slip (7.53 L; 71.9 L/min at 1 rad/s); the 19.6 L riser fills first (16 s). P3 one cylinder gives half. P4 the four ways of fitting the flaps: works, runs dry, locks, pumps backwards. P5 no suction above about 10 m. P6 a dowel too far out strikes the cylinder end. P7 a weak stream stalls a low gear; each stream has a best gear. P8 energy: water power delivered is below what the paddles take. P9 determinism.
+
+## Checks, Machine 6 (`tests/peacock.test.ts`)
+Q1 nothing leaves the beak until 0.3 L has come down from the tail. Q2 the siphon empties the body to its mouth; volume conserved to 1e-9 m³; 2.45 L stands 24.5 cm deep in the pedestal. Q3 siphon flow equals cd·a·√(2g(h + drop)). Q4 narrow bore pours long, wide short, too wide never primes. Q5 float height against the slave's time. Q6 the larger vessel needs different answers. Q7 determinism.
+
+## Checks, Machine 7 (`tests/beaker.test.ts`)
+B1 a straight vessel empties in (2A / cd·a·√2g)(√(H+e) − √e) = 14 h 30 min by hand. B2 its first hour falls about three times as far as its last. B3 twice the bore area, half the time. B4 the fourth-root shape falls by equal steps (under 3 %), and the text's proportions fit it. B5 the pen turns (fall) / (π × pulley diameter). B6 the commission's smaller beaker. B7 determinism.
+
+## Results through the real interface (2026-12-10)
+| Level | Input | Result |
+|---|---|---|
+| 4.1 | 8 mm / 7 mm / 12 mm | 1.29 m passes / runs over / 0.26 m |
+| 4.3 | 10 cm / 7 cm / 28 cm | dies in 26 s passes / runs over / 52 s |
+| 4.4 | 1.0 mm | changes at 59:11, second hour 59:11 |
+| 4.5 | 10 mm, 4.5 mm, 14 cm, 0.8 mm | rod 1.38 m, arcs 1.24 m, changeover 27 s, passes |
+| 5.1 | the four flap fittings | reaches the top in 16 s / dry / locked / backwards |
+| 5.2 | 4 / 8 / 10 / 12 cm | 42 L / 65 L passes / 61 L / strikes |
+| 5.3 | 1.5 / 3 / 4 | stalls with 9.2 m of water in the pipe / 31 L passes / 27 L |
+| 5.4 | 6 + 4 cm / 2 + 8 cm / 3 + 10 cm / 1.5 + 10 cm | 34 L / 146 L passes / 141 L passes / stalls |
+| 6.1 | 14 / 4 / 6 / 8 mm | weeps / 3 min 27 s / 1 min 34 s passes / 54 s |
+| 6.2 | 10+26 / 6+24 / 6+22 / 4+24 cm | soap late / passes / towel 13 s early / soap at 13 s |
+| 6.3 | 8 mm, 7 cm, 23 cm | 1 min 13 s, soap at 19 s, towel at the end, passes; 10 mm → 57 s, too short |
+| 7.1 | 1.8 / 1.4 mm | 8:46 / 14:30 passes (falls 5.4 cm and 1.7 cm) |
+| 7.2 | 50+50 / 25+43 cm | 3.4 against 1.0 cm / 3.4–3.5 cm passes |
+| 7.3 | 20 / 14 / 16 cm | pen at 11.5 h / 16.5 h / one round, passes |
+| 7.4 | 19, 32, 0.8, 14 | 14:27, equal hours, one round, passes |
+
+Also on 2026-12-10: `tools/smoke.mjs` opened all 29 levels in both languages (58 screens) and both started: no script error, no missing text, no page taller than a 390 × 844 screen. `tools/check.mjs` on the built app: cold start 140 ms, offline reload works, frame script time p95 6.7 ms at 4× CPU throttle. Lighthouse (mobile, home page): performance 100, accessibility 100.
+
+## Not validated, Machines 4–7
+- Machine 4: jets are ballistic with a fixed efficiency (0.85), no air drag or break-up; the changeover is a fixed kick, not a computed swing.
+- Machine 5: the water is rigid (no water hammer, no air vessel); the wheel is a single thrust coefficient; valves open and shut instantly; friction is one constant torque.
+- Machine 6: the priming rule (half a bore above the bend) is a threshold standing in for two-phase flow in the bend; surface tension is ignored.
+- Machine 7: the coefficient of discharge is constant (0.605) down to an empty beaker; a real small orifice changes with head and temperature.
+- None of the four has been compared with a physical model.

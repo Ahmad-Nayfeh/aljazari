@@ -37,3 +37,18 @@ WebGL start-up was blocking the main thread at load (Lighthouse performance 70).
 
 ## 17. APK offered on the site, browser version stays primary (2026-12-05)
 A GitHub release cannot be created from the build session, so the signed APK (0.2.0) and `latest.json` sit in the site repo under `public/apps/aljazari/`. The page says plainly that the APK has not been tried on a real phone.
+
+## 18. Four more machines, chosen for variety of principle (2026-12-10)
+The owner asked why a book of fifty devices gave only three machines, and then asked for the project to be carried on to a finished, high standard. Added, one at a time, each with its own simulation, tests, drawing, levels and library page: the fountain of the two tipping buckets (IV.1), the two-cylinder pump (V.5), the peacock basin (III.9) and the beaker clock (I.5). They were chosen so that each of the book's categories I–VI now has a machine and each machine teaches a different thing (standing head and jets; valves, suction and gearing; the siphon; the shape of an outflow vessel). The book is still far from covered, and the game says seven of fifty.
+
+## 19. Every machine is open from the start (2026-12-10)
+With three machines the levels unlocked in one line. With seven that would hide six machines from a new player. Now the first level of each machine is open, and within a machine each level opens the next.
+
+## 20. Each level opens with its commission on a card (2026-12-10)
+The commission text had grown long enough to push the drawing off small screens. It is now shown on a card when the level opens; the goal line stays on screen and reopens the card.
+
+## 21. Levels that cannot fail expensively are allowed (2026-12-10)
+Level 5.1 (the flap valves) has only four possible settings and a wrong one costs seconds. It is kept because each wrong fitting fails in its own instructive way (runs dry, locks, pumps backwards), which is the point of the level.
+
+## 22. Site release 0.3.0 merged by the build session (2026-12-10)
+The owner gave standing authority to merge the site's pull requests for this game. The site page keeps the browser version as the main offer and the APK as a download marked untested on a real phone.
