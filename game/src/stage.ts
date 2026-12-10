@@ -6,6 +6,7 @@ import { BoatScene } from './render/boatScene.ts';
 import { ElephantScene } from './render/elephantScene.ts';
 import { FountainScene } from './render/fountainScene.ts';
 import { KaffaScene } from './render/kaffaScene.ts';
+import { PeacockScene } from './render/peacockScene.ts';
 import { PumpScene } from './render/pumpScene.ts';
 import { Page } from './render/page.ts';
 import { state } from './store.ts';
@@ -18,6 +19,7 @@ export interface Stage {
   elephant: ElephantScene;
   fountain: FountainScene;
   pump: PumpScene;
+  peacock: PeacockScene;
   /** show one machine's drawing, or none */
   show(m: string): void;
   resize(): void;
@@ -37,10 +39,11 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   const elephant = new ElephantScene('Amiri');
   const fountain = new FountainScene('Amiri');
   const pump = new PumpScene('Amiri');
-  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root };
+  const peacock = new PeacockScene('Amiri');
+  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root };
   stage.addChild(page.root);
   for (const k in roots) { roots[k].visible = false; stage.addChild(roots[k]); }
   const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
   resize();
-  return { boat: scene, kaffa, elephant, fountain, pump, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => renderer.render(stage) };
+  return { boat: scene, kaffa, elephant, fountain, pump, peacock, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => renderer.render(stage) };
 }

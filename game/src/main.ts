@@ -15,12 +15,14 @@ import { kaffaLevel } from './levels/m2.ts';
 import { clockLevel } from './levels/m3.ts';
 import { fountainLevel } from './levels/m4.ts';
 import { pumpLevel } from './levels/m5.ts';
+import { peacockLevel } from './levels/m6.ts';
 import { MACHINES } from './levels/machines.ts';
 
 function openLevel(id: string, st: Stage): Screen {
   const m = 'm' + id.split('.')[0], ids = MACHINES.find((x) => x.id === m)?.levels ?? [];
   const next = ids[ids.indexOf(id) + 1] ?? null;
   if (m === 'm4') return levelScreen(fountainLevel(id, st.fountain), next, m, go);
+  if (m === 'm6') return levelScreen(peacockLevel(id, st.peacock), next, m, go);
   if (m === 'm5') return levelScreen(pumpLevel(id, st.pump), next, m, go);
   if (m === 'm3') return levelScreen(clockLevel(id, st.elephant), next, m, go);
   return m === 'm2' ? levelScreen(kaffaLevel(id, st.kaffa), next, m, go) : levelScreen(boatLevel(id, st.boat), next, m, go);
