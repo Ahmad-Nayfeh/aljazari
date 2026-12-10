@@ -99,11 +99,12 @@ Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One mach
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), 0.9 MB precache; home screen loads from a 13 KB script, the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | done on the site repo's work branch, with a pull request open for the owner to merge; the site builds, the game runs and reloads offline under `/apps/aljazari/app/` (checked locally); **not live until merged** |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.2.0 (versionCode 200), 4.1 MB, signature v2+v3 verified, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
+| PWA build | builds (`npm run build`), version 0.3.0; the home screen loads from a small script and the drawing engine loads after first paint |
+| Copy into site repo `public/apps/aljazari/app/` + app page | 0.3.0 merged into the site's `main` on 2026-12-10 (pull request 26 of the site repo), with six in-game screenshots on the app page |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.3.0 (versionCode 300), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, home page, 2026-12-05, all three machines in the build) | performance **100**, accessibility **100** (first paint 0.8 s, blocking time 40 ms). The drawing engine (WebGL) now starts at the first touch or when a level opens, not at load; before that the score was 70. The measurement is in software rendering; a real phone is still unmeasured |
+| Lighthouse (mobile, home page, 2026-12-10, all seven machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
+| Smoke run (`tools/smoke.mjs`) | all 29 levels opened in Arabic and English at 390×844 and 360×640: no errors, no missing texts |
 
 ## Unfinished, honestly
 - Seven machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5). The other forty-odd are not built; the large castle clock (I.1) and the musical automata are the most obvious absences.
