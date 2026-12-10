@@ -7,6 +7,8 @@ export interface Ctl {
   options: number[]; frac: number;
   /** a reamer: can only go up; `fresh` is the label of the "start again" button, `hint` explains */
   onlyUp?: boolean; fresh?: string; hint?: string;
+  /** i18n keys shown on the chips in place of the numbers (a choice between things, not sizes) */
+  names?: string[];
 }
 export interface Sim { readonly t: number; readonly events: SimEvent[]; step(): void }
 export interface Mark { t: number; cls: 'now' | 'whistle'; glyph: string }

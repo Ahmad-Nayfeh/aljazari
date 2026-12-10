@@ -3,6 +3,7 @@ import { BOAT_LEVELS } from './boatLevels.ts';
 import { KAFFA_LEVELS } from './m2.ts';
 import { CLOCK_LEVELS } from './m3.ts';
 import { FOUNTAIN_LEVELS } from './m4.ts';
+import { PUMP_LEVELS } from './m5.ts';
 
 export interface Machine { id: string; levels: string[]; quotes: [key: string, source: string][] }
 export const MACHINES: Machine[] = [
@@ -10,5 +11,6 @@ export const MACHINES: Machine[] = [
   { id: 'm2', levels: KAFFA_LEVELS, quotes: [['q1', 'quoteSrcMs24'], ['q4', 'quoteSrcEd306']] },
   { id: 'm3', levels: CLOCK_LEVELS, quotes: [['q2', 'quoteSrcEd117']] },
   { id: 'm4', levels: FOUNTAIN_LEVELS, quotes: [['q6', 'quoteSrcEd394']] },
+  { id: 'm5', levels: PUMP_LEVELS, quotes: [['q7', 'quoteSrcEd458']] },
 ];
 export const ALL_LEVELS: string[] = MACHINES.flatMap((m) => m.levels);

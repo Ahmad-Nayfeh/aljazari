@@ -50,12 +50,12 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
     chipsBox.replaceChildren();
     L.controls.forEach((ctl, k) => {
       const row = h('div.chips', { role: 'group', 'aria-label': t(ctl.label) });
-      for (const d of ctl.options) {
-        const b = h('button.chip', { onclick: () => choose(k, d), 'aria-pressed': String(d === c[k]) }, num(d, ctl.frac));
+      ctl.options.forEach((d, i) => {
+        const b = h('button.chip', { onclick: () => choose(k, d), 'aria-pressed': String(d === c[k]) }, ctl.names ? t(ctl.names[i]) : num(d, ctl.frac));
         if (running || (ctl.onlyUp && d < c[k])) b.disabled = true;
         row.append(b);
-      }
-      const box = h('div.ctl', null, h('label', null, t(ctl.label) + ' — ' + t(ctl.unit)), row);
+      });
+      const box = h('div.ctl', null, h('label', null, t(ctl.label) + (ctl.unit ? ' — ' + t(ctl.unit) : '')), row);
       if (ctl.fresh) {
         const fresh = h('button.btn.small', { onclick: () => choose(k, ctl.options[0], true), title: ctl.hint ? t(ctl.hint) : '' }, t(ctl.fresh));
         fresh.disabled = running || c[k] === ctl.options[0];

@@ -14,7 +14,7 @@ await p.addInitScript((l) => { if (!localStorage.getItem('aljazari.v2')) localSt
 await p.goto('http://localhost:5199/#level:' + level);
 await p.waitForSelector('.level');
 await p.click('.brief .btn.primary');
-if (chip !== '-') for (const c of chip.split(',')) await p.click(`.chip:text-is("${c}")`);
+if (chip !== '-') for (const c of chip.split(',')) { const m = /^(\d):(.*)$/.exec(c); await p.click(m ? `.ctl:nth-child(${m[1]}) .chip:text-is("${m[2]}")` : `.chip:text-is("${c}")`); } // "2:text" = the chip in the second row
 await p.click('.controls .btn:not(.primary)'); // skip to the event
 const t0 = Date.now();
 const again = setInterval(() => { p.click('.controls .btn:not(.primary)').catch(() => undefined); }, 2500);
