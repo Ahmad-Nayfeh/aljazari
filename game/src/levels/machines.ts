@@ -17,4 +17,3 @@ export const MACHINES: Machine[] = [
   { id: 'm6', levels: PEACOCK_LEVELS, quotes: [['q5', 'quoteSrcEd374']] },
   { id: 'm7', levels: BEAKER_LEVELS, quotes: [['q3', 'quoteSrcEd154']] },
 ];
-export const ALL_LEVELS: string[] = MACHINES.flatMap((m) => m.levels);

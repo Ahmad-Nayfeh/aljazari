@@ -1,16 +1,15 @@
 import { sfx, setSound, unlock } from '../audio/audio.ts';
 import { num, t } from '../i18n.ts';
-import { ALL_LEVELS, MACHINES } from '../levels/machines.ts';
+import { MACHINES } from '../levels/machines.ts';
 import { applyDocument, save, state } from '../store.ts';
 import { h, type Screen } from './dom.ts';
 
 export function homeScreen(go: (to: string) => void): Screen {
-  const all = ALL_LEVELS;
   const machine = (m: string, ids: string[]): HTMLElement => h('div.machine', null,
     h('h2', null, t(m)), h('p.sub', null, t(m + 'sub')),
     h('div.lvs', null, ...ids.map((id, i) => {
-      const k = all.indexOf(id);
-      const open = k === 0 || state.done.includes(all[k - 1]);
+      // the first level of every machine is open from the start; within a machine each level opens the next
+      const open = i === 0 || state.done.includes(ids[i - 1]);
       const done = state.done.includes(id);
       const b = h('button.lv', { onclick: () => { unlock(); sfx.tick(); go('level:' + id); }, title: open ? '' : t('locked') },
         h('span.lvno', null, num(i + 1)), h('span.lvname', null, t('l' + id)), h('span.lvmark', { 'aria-label': done ? t('done') : '' }, done ? '◆' : open ? '◇' : '·'));

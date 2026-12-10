@@ -38,7 +38,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
     slot,
     h('p.legend', null, ...L.legend.map(([letter, key]) => h('span', null, h('i', null, letter), ' ' + t(key)))),
     h('div.panel', null,
-      h('div.readouts', null,
+      h(L.readouts.length >= 2 ? 'div.readouts.many' : 'div.readouts', null,
         h('span', null, t('time') + ' ', timeOut),
         ...L.readouts.map(([key], i) => h('span', null, t(key) + ' ', outs[i]))),
       tl, result,
@@ -218,7 +218,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   setSpeed(1);
 
   showBrief(true);
-  return {
+  const screen: Screen = {
     el,
     layout(): void {
       const r = slot.getBoundingClientRect();
@@ -243,6 +243,16 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       L.readouts.forEach(([, f], i) => { outs[i].textContent = f(sim); });
       drawTimeline();
     },
-    dispose(): void { drive(0, 0); },
+    dispose(): void { drive(0, 0); watch.disconnect(); },
   };
+  // the drawing follows its slot: a readout that wraps, or a keyboard that opens, changes the slot's size
+  let slotW = 0, slotH = 0;
+  const watch = new ResizeObserver(() => {
+    const r = slot.getBoundingClientRect();
+    if (Math.abs(r.width - slotW) < 1 && Math.abs(r.height - slotH) < 1) return;
+    slotW = r.width; slotH = r.height;
+    screen.layout?.();
+  });
+  watch.observe(slot);
+  return screen;
 }

@@ -6,7 +6,7 @@ let pw;
 try { pw = require('playwright'); } catch { pw = require(execSync('npm root -g').toString().trim() + '/playwright'); }
 const [level = '1.1', chip = '-', out = 'play.png', when = 'card', lang = 'en'] = process.argv.slice(2);
 const b = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const p = await b.newPage({ viewport: { width: 415, height: 923 }, deviceScaleFactor: 1 });
+const p = await b.newPage({ viewport: { width: 415, height: 923 }, deviceScaleFactor: +(process.env.DSF || 1) });
 const errs = [];
 p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 p.on('pageerror', (e) => errs.push(String(e)));

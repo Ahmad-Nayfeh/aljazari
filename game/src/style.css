@@ -59,7 +59,11 @@ button:disabled { opacity: .38; cursor: default; }
 .legend i { font-style: normal; color: var(--red); font-family: var(--disp); font-weight: 700; }
 .panel { background: rgba(235, 219, 185, .82); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 6px 4px 8px; display: flex; flex-direction: column; gap: 6px; }
 .readouts { display: flex; justify-content: space-between; font-size: .9rem; color: var(--ink2); }
-.readouts b { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; font-family: var(--disp); }
+.readouts b { color: var(--ink); font-size: 1.15rem; font-variant-numeric: tabular-nums; font-family: var(--disp); white-space: nowrap; }
+/* three readouts or more: each is a small column, its name above its value, so nothing wraps mid-number */
+.readouts.many { gap: 8px; }
+.readouts.many span { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: .76rem; line-height: 1.25; }
+.readouts.many b { font-size: 1.05rem; }
 .timeline { position: relative; height: 46px; margin: 2px 14px 0; direction: ltr; }
 .timeline svg { position: absolute; inset: 0 0 auto 0; width: 100%; height: 30px; overflow: visible; }
 .timeline .axis { stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }

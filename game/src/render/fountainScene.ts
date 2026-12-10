@@ -2,6 +2,7 @@
 // the two downpipes, and the fountain in its pool drawn to scale, so that the height of the jets can be read.
 import { Container, Graphics, Text } from 'pixi.js';
 import { FOUNT, type FountainSim } from '../sim/fountain.ts';
+import { num } from '../i18n.ts';
 import { arc, hash, rect, shape, stroke, type Pt } from './ink.ts';
 import { C } from './palette.ts';
 
@@ -50,6 +51,12 @@ export class FountainScene {
     L('ج', HOUSE.x1 + 0.12, COMP.bot + 0.3);
     L('د', POOL.x + 0.28, NOZ_Y - 0.25);
     L('ه', POOL.x + 1.2, POOL.y + 0.3);
+    // numerals on the rule: metres above the nozzle
+    for (let i = 0; i <= 2; i++) {
+      const t = new Text({ text: num(i), style: { fontFamily: this.font, fontSize: Math.max(12, this.s * 0.13), fill: C.ink } });
+      t.anchor.set(0, 0.5); t.position.set(this.X(POOL.x + FOUNT.poolR + 0.17), this.Y(NOZ_Y + i));
+      this.labels.addChild(t);
+    }
   }
   reset(): void { this.drops.length = 0; }
 
@@ -137,7 +144,7 @@ export class FountainScene {
       const B = (u: number, v: number): Pt => [X(bx + (u * sd) * ca + v * sa), Y(BK_Y - (u * sd) * sa + v * ca)];
       const fill = clock < 0 ? st[3 + i] / FOUNT.bucket : clock < FOUNT.tDump ? 1 - clock / FOUNT.tDump : 0;
       if (fill > 0.02) { const hh = 0.02 + 0.16 * Math.sqrt(fill); f.poly([...B(-0.15, 0), ...B(0.19 * hh / 0.19 + 0.01, hh - 0.01), ...B(-0.15, hh)]).fill(WATER); }
-      stroke(f, [B(-0.15, 0.2), B(-0.15, 0), B(0.21, 0.19)], Math.max(2, 0.028 * s), C.goldShade, 440 + i);
+      shape(f, [B(-0.18, 0.21), B(-0.18, -0.03), B(-0.14, -0.03), B(0.24, 0.18), B(0.2, 0.21), B(-0.13, 0.035), B(-0.13, 0.21)], { fill: C.gold, line: C.ink, lineWidth: 1.2, seed: 440 + i, waver: 0.25 });
       stroke(f, [B(-0.15, 0), B(-0.25, 0.12)], Math.max(1.5, 0.02 * s), C.goldShade, 442 + i); // the tail that kicks the pipe
       f.circle(B(0, 0.02)[0], B(0, 0.02)[1], Math.max(1.5, 0.018 * s)).fill(C.ink);
       if (clock >= 0 && clock < FOUNT.tDump) { const e = B(0.21, 0.19); f.moveTo(e[0], e[1]).lineTo(e[0] + sd * 3, Y(COMP.bot + 0.05)).stroke({ color: JET, width: Math.max(2, 0.035 * s) }); }
