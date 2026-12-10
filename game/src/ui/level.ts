@@ -15,7 +15,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   let speed = 1, skipping = false;
   let seen = 0;
   const runs: Run[] = (state.runs[id] ??= []);
-  const U = L.unit === 'min' ? 60 : 1;
+  const U = L.unit === 'h' ? 3600 : L.unit === 'min' ? 60 : 1;
 
   const timeOut = h('b', null, clock(0));
   const outs = L.readouts.map(() => h('b', null, ''));
@@ -110,7 +110,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   function drawTimeline(force = false): void {
     const need = Math.max(L.span, sim.t * 1.08, ...runs.map((r) => (r.t ?? 0) * 1.05));
     if (!force && need <= tmax) { moveCursor(); return; }
-    const grain = L.unit === 'min' ? 300 : 20;
+    const grain = L.unit === 'h' ? 3600 : L.unit === 'min' ? 300 : 20;
     tmax = Math.ceil(need / grain) * grain;
     const units = tmax / U;
     const step = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600].find((s) => units / s <= 7) ?? 1200;
@@ -124,7 +124,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
     if (L.target) html += `<span class="mark target" style="left:${X(L.target.sec)}%" title="${t('target')}">◇</span>`;
     for (const r of runs) if (r.t != null) html += `<span class="mark ghost" style="left:${X(r.t)}%">◆</span>`;
     html += `<span class="marks"></span><span class="cursor"></span>`;
-    tl.innerHTML = html + `<span class="unit">${t(L.unit === 'min' ? 'min' : 'secs')}</span>`;
+    tl.innerHTML = html + `<span class="unit">${t(L.unit === 'h' ? 'hrs' : L.unit === 'min' ? 'min' : 'secs')}</span>`;
     nMarks = -1;
     moveCursor();
   }
@@ -239,7 +239,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       }
       L.sound(sim, speed === 1 && !skipping, running);
       L.update(sim, dt);
-      timeOut.textContent = clock(sim.t);
+      timeOut.textContent = L.unit === 'h' ? clock(sim.t / 60) : clock(sim.t);
       L.readouts.forEach(([, f], i) => { outs[i].textContent = f(sim); });
       drawTimeline();
     },

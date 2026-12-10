@@ -20,7 +20,7 @@ export interface LevelDef<S extends Sim = Sim> {
   /** target band on the timeline (seconds) */
   target: { sec: number; tol: number } | null;
   /** timeline's least span (s) and its unit */
-  span: number; unit: 'min' | 's';
+  span: number; unit: 'h' | 'min' | 's';
   legend: [letter: string, key: string][];
   primary: string;
   quote?: [string, string];
