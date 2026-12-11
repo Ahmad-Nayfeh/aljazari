@@ -170,11 +170,11 @@ Updated 2026-12-11 (ninth update: twelve machines, forty-nine levels). One machi
 | Item | State |
 |---|---|
 | PWA build | builds (`npm run build`), version 0.8.0; the home screen loads from a small script and the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | 0.7.0 merged into the site's `main` on 2026-12-11 (pull request 30 of the site repo), with ten in-game screenshots on the app page |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.7.0 (versionCode 700), 4.2 MB, signature v2+v3 verified, same certificate as 0.2.0–0.6.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
+| Copy into site repo `public/apps/aljazari/app/` + app page | 0.8.0 merged into the site's `main` on 2026-12-11 (pull request 31 of the site repo), with eleven in-game screenshots on the app page |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.8.0 (versionCode 800), 4.2 MB, signature v2+v3 verified, same certificate as 0.2.0–0.7.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, home page, 2026-12-11, all eleven machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
-| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 45 levels opened in Arabic and English at 390×844: no errors, no missing texts |
+| Lighthouse (mobile, home page, 2026-12-11, all twelve machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
+| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 49 levels opened in Arabic and English at 390×844: no errors, no missing texts |
 
 ## Unfinished, honestly
 - Twelve machines out of the book's fifty (the pitcher of hot and cold III.1, the ladle machines V.1–2, the swordsman's candle clock I.7, the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
