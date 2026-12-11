@@ -89,4 +89,22 @@ export const sfx = {
   clink: (): void => { tone(2100, 0.25, 0.06); tone(3150, 0.18, 0.03); setTimeout(() => burst(500, 200, 0.1, 0.1), 220); },
   /** a struck brass bowl: three inharmonic partials */
   bell: (): void => { tone(523, 2.2, 0.10); tone(523 * 2.76, 1.4, 0.05); tone(523 * 5.4, 0.8, 0.025); },
+  /** a jet starting: air and water hiss up through a narrow pipe */
+  jet: (): void => { burst(900, 5200, 0.45, 0.10, 'bandpass'); setTimeout(() => burst(4200, 3000, 0.5, 0.05, 'highpass'), 200); },
+  /** a brass valve thrown over by a falling bucket */
+  valve: (): void => { tone(1320, 0.09, 0.07, 'square', 0.7); tone(2480, 0.16, 0.04); burst(1800, 600, 0.06, 0.12, 'bandpass'); },
+  /** a wooden axle turning under load */
+  creak: (): void => { tone(210 + Math.random() * 40, 0.22, 0.035, 'sawtooth', 1.35); burst(900, 1500, 0.18, 0.03, 'bandpass'); },
+  /** metal on metal: the piston hits the cylinder head, or a valve is jammed shut */
+  clank: (): void => { tone(310, 0.5, 0.12, 'square', 0.97); tone(310 * 2.4, 0.35, 0.07); tone(310 * 4.1, 0.2, 0.04); burst(3000, 800, 0.05, 0.2); },
+  /** water arriving at the top of a pipe and spilling into a channel */
+  spill: (): void => { burst(3000, 900, 1.1, 0.16, 'bandpass'); setTimeout(() => sfx.bubble(), 150); setTimeout(() => sfx.bubble(), 420); setTimeout(() => sfx.bubble(), 700); },
+  /** a siphon breaking: it sucks air */
+  slurp: (): void => { burst(500, 2600, 0.5, 0.14, 'bandpass'); for (let i = 0; i < 4; i++) setTimeout(() => tone(260 + i * 70, 0.08, 0.06, 'sine', 1.8), 120 + i * 80); },
+  /** a small door on a hinge, then a soft two-note chime as a figure comes out */
+  figure: (): void => { burst(800, 300, 0.08, 0.14); setTimeout(() => { tone(1175, 0.5, 0.05); tone(1568, 0.7, 0.04); }, 120); },
+  /** a reed pen drawn across paper */
+  scratch: (): void => { burst(3800, 5200, 0.16, 0.05, 'bandpass'); setTimeout(() => burst(4600, 3400, 0.1, 0.035, 'bandpass'), 120); },
+  /** the last drops */
+  drip: (): void => { for (let i = 0; i < 3; i++) setTimeout(() => tone(900 - i * 120, 0.07, 0.06, 'sine', 1.9), i * 260); },
 };

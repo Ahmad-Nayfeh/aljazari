@@ -83,8 +83,9 @@ export function pumpLevel(id: string, scene: PumpScene): LevelDef<PumpSim> {
       return out;
     },
     voice(k) {
-      if (k === 'top') sfx.pour();
-      else if (k === 'strike' || k === 'locked') sfx.doors();
+      if (k === 'top') sfx.spill();
+      else if (k === 'strike' || k === 'locked') sfx.clank();
+      else if (k === 'turn') sfx.creak();
       else if (k === 'stall' || k === 'bubbles' || k === 'dry') sfx.gurgle();
     },
     sound(s, real, running) {

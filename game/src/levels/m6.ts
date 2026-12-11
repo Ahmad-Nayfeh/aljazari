@@ -78,8 +78,9 @@ export function peacockLevel(id: string, scene: PeacockScene): LevelDef<PeacockS
     },
     voice(k) {
       if (k === 'pour') sfx.pour();
-      else if (k === 'soap' || k === 'towel') sfx.doors();
-      else if (k === 'end' || k === 'stuck') sfx.gurgle();
+      else if (k === 'soap' || k === 'towel') sfx.figure();
+      else if (k === 'end') sfx.slurp();
+      else if (k === 'stuck') sfx.gurgle();
     },
     sound(s, real, running) {
       if (!running) { drive(0, 0); return; }

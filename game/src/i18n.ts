@@ -17,6 +17,7 @@ const D: Dict = {
   library: ['خزانة الكتاب', 'The Library'],
   settings: ['الإعدادات', 'Settings'],
   back: ['رجوع', 'Back'],
+  zoom: ['كبّر الرسم أو صغّره', 'Magnify the drawing or bring it back'],
   'l1.1': ['انظر', 'Watch'],
   'l1.2': ['المِثقَب', 'The Reamer'],
   'l1.3': ['الحوض', 'The Tub'],

@@ -67,7 +67,7 @@ export function beakerLevel(id: string, scene: BeakerScene): LevelDef<BeakerSim>
       for (const e of s.events) if (e.kind === 'empty') out.push({ t: e.t, cls: 'now', glyph: '◆' });
       return out;
     },
-    voice(k) { if (k === 'hour') sfx.tick(); else if (k === 'empty') sfx.gurgle(); },
+    voice(k) { if (k === 'hour') sfx.scratch(); else if (k === 'empty') sfx.drip(); },
     sound(s, real, running) { drive(running && s.s[3] < 0 ? (real ? 0.12 : 0.08) : 0, 0); },
     update: (s, dt) => scene.update(s, dt),
     layout: (x, y, w, h) => scene.layout(x, y, w, h),

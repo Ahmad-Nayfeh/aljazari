@@ -1,6 +1,7 @@
 // The level screen: commission, instruments, timeline, controls, notebook, result. Machine-independent.
 import { drive, sfx, unlock } from '../audio/audio.ts';
 import { clock, num, t } from '../i18n.ts';
+import { clip } from '../render/clip.ts';
 import { markDone, save, state, timelineRtl, type Run } from '../store.ts';
 import { h, type Screen } from './dom.ts';
 import type { LevelDef, Sim } from './levelDef.ts';
@@ -28,7 +29,17 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
   const chipsBox = h(dense ? 'div.tuning.dense' : 'div.tuning');
   const sheet = h('div.sheet', { hidden: true });
   const card = h('div.card', { hidden: true });
-  const slot = h('div.slot');
+  /** the drawing magnified: the touched point as fractions of the slot, or null */
+  let zoom: [number, number] | null = null;
+  const glass = h('button.glass', { 'aria-label': t('zoom') }, '⊕');
+  const slot = h('div.slot', null, glass);
+  slot.addEventListener('click', (e) => {
+    const r = slot.getBoundingClientRect();
+    zoom = zoom ? null : e.target === glass ? [0.5, 0.5] : [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    glass.textContent = zoom ? '⊖' : '⊕';
+    slot.classList.toggle('zoomed', !!zoom);
+    screen.layout?.();
+  });
   const el = h(dense ? 'section.level.dense' : 'section.level', null,
     h('header.head', null,
       h('button.btn.icon', { onclick: () => go('home'), 'aria-label': t('back') }, state.lang === 'ar' ? '›' : '‹'),
@@ -222,7 +233,17 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
     el,
     layout(): void {
       const r = slot.getBoundingClientRect();
-      L.layout(r.left, r.top, r.width, r.height);
+      if (zoom) {
+        // twice the size, with the touched point brought to the middle of the slot (as far as the edges allow)
+        const w = r.width * 2, hh = r.height * 2;
+        const x = Math.min(r.left, Math.max(r.right - w, r.left + r.width / 2 - zoom[0] * w));
+        const y = Math.min(r.top, Math.max(r.bottom - hh, r.top + r.height / 2 - zoom[1] * hh));
+        clip.rect = [r.left, r.top, r.width, r.height];
+        L.layout(x, y, w, hh);
+      } else {
+        clip.rect = null;
+        L.layout(r.left, r.top, r.width, r.height);
+      }
       drawTimeline(true);
     },
     frame(dt: number): void {
@@ -233,6 +254,8 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
         if (left < 3) { if (speed > 1 || skipping) setSpeed(1); steps = 2; }
         else if (steps / 120 > left - 3) steps = Math.max(2, Math.floor((left - 3) * 120));
         for (let i = 0; i < steps && !L.done(sim); i++) sim.step();
+        // when many events land in one frame (fast forward), only the last few are heard
+        if (sim.events.length - seen > 3) seen = sim.events.length - 3;
         for (; seen < sim.events.length; seen++) L.voice(sim.events[seen].kind);
         if (L.done(sim)) finish();
         else if (L.interim) { const m = L.interim(sim); if (m !== result.textContent) result.textContent = m; }
@@ -243,7 +266,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       L.readouts.forEach(([, f], i) => { outs[i].textContent = f(sim); });
       drawTimeline();
     },
-    dispose(): void { drive(0, 0); watch.disconnect(); },
+    dispose(): void { drive(0, 0); watch.disconnect(); clip.rect = null; },
   };
   // the drawing follows its slot: a readout that wraps, or a keyboard that opens, changes the slot's size
   let slotW = 0, slotH = 0;

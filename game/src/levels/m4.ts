@@ -114,8 +114,8 @@ export function fountainLevel(id: string, scene: FountainScene): LevelDef<Founta
     },
     voice(k) {
       if (k === 'tip') sfx.pour();
-      else if (k === 'switch') sfx.doors();
-      else if (k === 'jet') sfx.launch();
+      else if (k === 'switch') sfx.valve();
+      else if (k === 'jet') sfx.jet();
       else if (k === 'overflow' || k === 'outside') sfx.gurgle();
     },
     sound(s, real, running) {

@@ -1,7 +1,8 @@
 // The drawn page (WebGL). Loaded after the first screen is on display, so the home screen appears at once.
 import 'pixi.js/graphics';
 import 'pixi.js/text';
-import { Container, WebGLRenderer } from 'pixi.js';
+import { Container, Graphics, WebGLRenderer } from 'pixi.js';
+import { clip } from './render/clip.ts';
 import { BeakerScene } from './render/beakerScene.ts';
 import { BoatScene } from './render/boatScene.ts';
 import { ElephantScene } from './render/elephantScene.ts';
@@ -45,8 +46,20 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   const beaker = new BeakerScene('Amiri');
   const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root, m7: beaker.root };
   stage.addChild(page.root);
-  for (const k in roots) { roots[k].visible = false; stage.addChild(roots[k]); }
+  const machines = new Container();
+  const window_ = new Graphics();
+  stage.addChild(machines, window_);
+  for (const k in roots) { roots[k].visible = false; machines.addChild(roots[k]); }
+  let clipped = '';
+  const applyClip = (): void => {
+    const key = clip.rect ? clip.rect.join(',') : '';
+    if (key === clipped) return;
+    clipped = key;
+    window_.clear();
+    if (clip.rect) { window_.rect(clip.rect[0], clip.rect[1], clip.rect[2], clip.rect[3]).fill(0xffffff); machines.mask = window_; }
+    else machines.mask = null;
+  };
   const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
   resize();
-  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => renderer.render(stage) };
+  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => { applyClip(); renderer.render(stage); } };
 }
