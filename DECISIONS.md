@@ -55,3 +55,6 @@ The owner gave standing authority to merge the site's pull requests for this gam
 
 ## 23. Work continues by the owner's standing instruction; machine 8 is the castle clock's water train only (2026-12-11)
 The owner asked (through another of his sessions) to keep improving the game unattended: first the fixable items of the unfinished list, then more machines, each by the same gates, serially. For the castle clock (I.1) only the reservoir, float chamber and flow regulator are built: they are the part with physics to get right and the part al-Jazari reports calibrating by trial; its doors are drawn, and its falcons, musicians and discs are left out and listed as such. Each new machine is released to the site as its own minor version.
+
+## 24. Machine 9 is the perpetual flute with two tipping buckets (IV.8) (2026-12-11)
+It reuses what the player already knows (the tipping bucket of machine 2, the siphon of machine 6) and adds one new idea: water displacing air through a flute. The text gives no sizes, so all are reconstructed and said to be so. The speaking range of the flute (6–28 m/s of air in the windway) is an estimate. Its one quotation was read from the image of p. 427 of the edition.

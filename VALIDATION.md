@@ -139,3 +139,26 @@ Not validated, Machine 8: the tap's conical valve is a linear opening with a con
 - Machine 6: the priming rule (half a bore above the bend) is a threshold standing in for two-phase flow in the bend; surface tension is ignored.
 - Machine 7: the coefficient of discharge is constant (0.605) down to an empty beaker; a real small orifice changes with head and temperature.
 - None of the four has been compared with a physical model.
+
+## Machine 9 (perpetual flute with two tipping buckets): checks F1–F9, 2026-12-11
+| Check | Hand calculation | Simulation |
+|---|---|---|
+| F1 length of one phrase | funnel 6.67 cm deep over a 10 cm spout, 10 mm bore, Cd 0.6; the air through a 3 mm windway costs a factor √(1 + c²k) = 1.053: t = 2 A (√0.1667 − √0.1) × 1.053 ÷ (4.712e-5 × 4.429) = 27.9 s | flow ends between 27.4 and 29.4 s; the flute speaks for 26.6 s |
+| F2 air speed | 80.9 mL/s ÷ (0.7 × 7.069 mm²) = 16.4 m/s | peak 16.2 m/s |
+| F3 limits | 2 mm windway: above 28 m/s; 6 mm: below 6 m/s | shrieks for more than 5 s; never speaks |
+| F4 the siphon's bend | 2.0 L in a 100 cm² tank stands at 20 cm, the height of the bend | 2.0 L never starts the siphon; 2.2 L does, and the tank empties to the siphon's mouth |
+| F5 emptying time | 2 A (√0.32 − √0.11) ÷ (0.55 × 113.1 mm² × 4.429) = 17.0 s | between 14 and 20 s |
+| F6 conservation | supplied = held + run out + spilled | equal to nine decimal places |
+| F7 taking turns | 2.2 L at 80 mL/s: a bucket every 27.5 s, a phrase of 27 s | no silence over 2 s; the flutes alternate; each tank empty at its turn |
+| F8 wrong supply | 50 mL/s: 44 s to fill against 27 s of sound; 110 mL/s: 20 s against 27 + 17 | silence over 10 s; more than a litre still in the tank |
+| F9 determinism | — | same bits on two runs |
+
+Played through the interface on 2026-12-11:
+| Level | Choice | Result |
+|---|---|---|
+| 9.1 | 16 + 2 mm / 10 + 3 / 10 + 4 / 10 + 5 / 12 + 3 / 6 + 2 | shrieks 21 s / passes, 27 s / passes, 26 s / speaks 1.8 s then dies / 19 s, too short / 73 s, too long |
+| 9.2 | 2.0 L + 20 mm / 2.2 + 12 / 2.4 + 8 / 2.0 + 12 / 2.4 + 16 | siphon trickles, never pulls / passes, shortest 27 s / too narrow, 0.5 L left / one charge does not reach the bend / passes |
+| 9.3 | 50 / 65 / 80 / 95 / 110 mL/s | silence 17 s / 6.9 s / passes (0.6 s) / passes (0.0 s) / tank still holds 1.4 L |
+| 9.4 | 10 + 4 + 16 + 80 / 6 + 2 + 10 + 40 / 8 + 3 + 10 + 65 / 8 + 2 + 12 + 80 / 6 + 2 + 12 + 30 / 10 + 3 + 12 + 50 | shortest 25 s / passes (72 s, 0.0 s) / passes (40 s, 0.0 s) / 1.9 L left / silence 2.2 s / shortest 27 s |
+
+Not validated, Machine 9: the flute is not simulated as an instrument; "speaks between 6 and 28 m/s" is a threshold of ours, and a real flue pipe's voicing depends on its mouth, not only on the jet's speed. The air is treated as incompressible (the pressures are a few hundred pascals). The siphon starts the instant the water passes its bend and stops the instant air reaches its mouth; the trickling of the widest siphon is a rule of ours. The bucket pours at a fixed rate. Nothing has been compared with a physical model.

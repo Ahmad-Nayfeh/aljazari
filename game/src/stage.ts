@@ -4,6 +4,7 @@ import 'pixi.js/text';
 import { Container, Graphics, WebGLRenderer } from 'pixi.js';
 import { clip } from './render/clip.ts';
 import { BeakerScene } from './render/beakerScene.ts';
+import { FluteScene } from './render/fluteScene.ts';
 import { CastleScene } from './render/castleScene.ts';
 import { BoatScene } from './render/boatScene.ts';
 import { ElephantScene } from './render/elephantScene.ts';
@@ -25,6 +26,7 @@ export interface Stage {
   peacock: PeacockScene;
   beaker: BeakerScene;
   castle: CastleScene;
+  flute: FluteScene;
   /** show one machine's drawing, or none */
   show(m: string): void;
   resize(): void;
@@ -47,7 +49,8 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   const peacock = new PeacockScene('Amiri');
   const beaker = new BeakerScene('Amiri');
   const castle = new CastleScene('Amiri');
-  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root, m7: beaker.root, m8: castle.root };
+  const flute = new FluteScene('Amiri');
+  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root, m7: beaker.root, m8: castle.root, m9: flute.root };
   stage.addChild(page.root);
   const machines = new Container();
   const window_ = new Graphics();
@@ -64,5 +67,5 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   };
   const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
   resize();
-  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, castle, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => { applyClip(); renderer.render(stage); } };
+  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, castle, flute, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => { applyClip(); renderer.render(stage); } };
 }

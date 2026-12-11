@@ -55,6 +55,45 @@ export function drive(flow: number, jet: number): void {
   whistleGain.gain.setTargetAtTime(g * 0.16, now, 0.05);
   breathGain.gain.setTargetAtTime(g * 0.10, now, 0.05);
 }
+// two flutes, each a tone with its octave and a little breath; made at the first call
+interface Voice { o: OscillatorNode; o2: OscillatorNode; g: GainNode; g2: GainNode; n: GainNode; f: BiquadFilterNode }
+let voices: Voice[] | null = null;
+const FLUTE_HZ = [587.33, 440];
+/** continuous flutes of Machine 9, driven every frame by the air speed in each windway (m/s; 0 = silent) */
+export function flutes(a: number, b: number): void {
+  if (!ctx) return;
+  if (!voices) {
+    if (a <= 0 && b <= 0) return;
+    const c = ctx;
+    voices = FLUTE_HZ.map((hz) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz;
+      const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = hz * 2;
+      const lfo = c.createOscillator(); lfo.frequency.value = 4.6; const lg = c.createGain(); lg.gain.value = hz * 0.004;
+      lfo.connect(lg); lg.connect(o.frequency);
+      const g = c.createGain(); g.gain.value = 0; const g2 = c.createGain(); g2.gain.value = 0;
+      const src = c.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = hz * 2; f.Q.value = 3;
+      const n = c.createGain(); n.gain.value = 0;
+      o.connect(g).connect(master); o2.connect(g2).connect(master); src.connect(f).connect(n).connect(master);
+      o.start(); o2.start(); lfo.start(); src.start(0, Math.random());
+      return { o, o2, g, g2, n, f };
+    });
+  }
+  const now = ctx.currentTime;
+  [a, b].forEach((v, i) => {
+    const vo = voices![i], hz = FLUTE_HZ[i];
+    const speaks = v >= 6 && v <= 28, shriek = v > 28;
+    const loud = speaks ? 0.04 + (0.07 * (v - 6)) / 22 : 0;
+    // blown harder the pitch rises a little; overblown it jumps to the octave and turns harsh
+    vo.o.frequency.setTargetAtTime(hz * (1 + 0.003 * (v - 16)) * (shriek ? 2 : 1), now, 0.05);
+    vo.o2.frequency.setTargetAtTime(hz * 2 * (1 + 0.003 * (v - 16)) * (shriek ? 1.5 : 1), now, 0.05);
+    vo.g.gain.setTargetAtTime(shriek ? 0.07 : loud, now, 0.08);
+    vo.g2.gain.setTargetAtTime(shriek ? 0.06 : loud * 0.25, now, 0.08);
+    vo.n.gain.setTargetAtTime(shriek ? 0.05 : v > 1 ? 0.012 + loud * 0.15 : 0, now, 0.08);
+  });
+}
+/** stop every continuous voice (leaving a level) */
+export function hush(): void { drive(0, 0); flutes(0, 0); }
 function burst(freq0: number, freq1: number, dur: number, gain: number, type: BiquadFilterType = 'lowpass'): void {
   if (!ctx) return;
   const now = ctx.currentTime;

@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-11 (fifth update: eight machines, thirty-three levels). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-11 (sixth update: nine machines, thirty-seven levels). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -110,18 +110,32 @@ Updated 2026-12-11 (fifth update: eight machines, thirty-three levels). One mach
 | Library page with the sentence about the equal division | done; **edition reading** (al-Hassan p. 10), read from the page image |
 | Falcons, balls, musicians, zodiac discs, roundels, the wheels behind the screen | **not built** |
 
+## Machine 9 — الزمر الدائم, the perpetual flute with two tipping buckets (book IV.8) — playable
+
+| Part | State |
+|---|---|
+| Simulation: supply channel, rocking tank, two tipping buckets, funnels, two sealed tanks whose air leaves through a flute, two siphons | done, 9 automated checks pass (F1–F9) |
+| Level 9.1 «صوتٌ من ماء» (bucket spout and flute windway, one charge) | done; 10 mm with 3 or 4 mm passes; 16 + 2 shrieks |
+| Level 9.2 «السيفون» (bucket charge and siphon bore, one tank, five charges) | done; 2.2 or 2.4 L with 10–16 mm passes |
+| Level 9.3 «كفّتان» (the whole machine; the channel's flow) | done; 80 and 95 mL/s pass |
+| Level 9.4, commission «نَفَسٌ أطول» (phrases of forty seconds: spout, windway, siphon, flow) | done; six designs pass |
+| Drawing: channel, rocking tank, buckets, funnels, tanks cut open, siphons, flutes with their breath, trough | done, procedural |
+| Sound | two flute voices (D5, A4) driven by the air speed, harsh when overblown; pour, siphon break |
+| Library page with the sentence about the siphon | done; **edition reading** (al-Hassan p. 427), read from the page image |
+| The flute as an instrument (pitch from its length, finger holes) | **not modelled**: it speaks or does not, by the speed of the air |
+
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), version 0.4.0; the home screen loads from a small script and the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | 0.4.0 merged into the site's `main` on 2026-12-11 (pull request 27 of the site repo), with seven in-game screenshots on the app page |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.4.0 (versionCode 400), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0 and 0.3.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
+| PWA build | builds (`npm run build`), version 0.5.0; the home screen loads from a small script and the drawing engine loads after first paint |
+| Copy into site repo `public/apps/aljazari/app/` + app page | 0.5.0 merged into the site's `main` on 2026-12-11 (pull request 28 of the site repo), with eight in-game screenshots on the app page |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.5.0 (versionCode 500), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0–0.4.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, home page, 2026-12-11, all eight machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
-| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 33 levels opened in Arabic and English at 390×844: no errors, no missing texts |
+| Lighthouse (mobile, home page, 2026-12-11, all nine machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
+| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 37 levels opened in Arabic and English at 390×844: no errors, no missing texts |
 
 ## Unfinished, honestly
-- Eight machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
+- Nine machines out of the book's fifty (the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
 - Every size in Machines 4–7 that the text does not give is our estimate (`HISTORY_NOTES.md`); the target times and volumes of their levels are ours.
 - Machines 4–7 now have sounds of their own (jet, valve, creak, clank, spill, siphon breaking, figure, pen, drip); none has been heard on a phone's speaker.
 - The peacock is drawn small on a phone because the whole tower is drawn to one scale; touching any drawing now magnifies it twice (touch again to return).
@@ -129,7 +143,7 @@ Updated 2026-12-11 (fifth update: eight machines, thirty-three levels). One mach
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.
 - GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
-- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker) and I.1 (castle clock) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker), I.1 (castle clock) and IV.8 (flute) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
 - Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
 - Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
 - Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

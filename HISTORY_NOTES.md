@@ -144,3 +144,17 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.
 - Dates as 602 AH / 1206 CE. Name: بديع الزمان أبو العزّ إسماعيل بن الرزّاز الجزري.
 - No claim that this is the first game about him (an iOS game, "Hiyal: Clockwork Puzzle", exists).
+
+## Machine 9 — the perpetual flute with two tipping buckets (IV.8)
+Read in al-Hassan's edition (1979, pp. 426–427, from the page images) and Hill's translation (1974, chapter 8 of Category IV). The sentence quoted in level 9.2 and the library was read from the image of p. 427; it is an edition reading, not checked against a manuscript. Al-Jazari's word for the siphon is *maqlab*; his letters for the parts are not the ones in our drawing.
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A supply channel pouring into a small tank on an axle, with two pipes, that leans to one side or the other | text | same; drawn as a tilting trough | from the text, the drawing simplified |
+| Two tipping buckets; one that fills tips, empties into its funnel, and in tipping throws the small tank over to the other side | text | same | from the text |
+| Two closed tanks, each with a funnel into it, a flute on its top and a siphon that empties it | text | same | from the text |
+| While one tank is being filled and its flute sounds, the other empties through its siphon; the sound passes from one flute to the other for as long as the water runs | text | level 9.3 | from the text |
+| Every size: bucket charge (1.8–2.4 L), funnel, spout bore (6–16 mm), tank (10 cm × 10 cm × 22.5 cm inside), siphon bend at 20 cm, siphon bores (8–20 mm), supply (30–110 mL/s) | not in the text | as listed | **our reconstruction** |
+| The flute speaks when the air in its windway moves between 6 and 28 m/s; faster, it shrieks | not in the text | as listed | **our estimate**, from the usual range of recorder and organ flue jets; not measured |
+| The two flutes' pitches (D5 and A4) | not in the text | 587 Hz and 440 Hz | **our invention** |
+| A siphon of 20 mm that lets water trickle over its bend without starting | not in the text | level 9.2 | **our modelling choice** (a wide bore does not fill at these flows); the threshold is ours |
+| Levels 9.1 (one charge), 9.2 (one tank), 9.4 (the patron's forty-second phrases) | not in the text | — | **our invention**, to teach the machine part by part |

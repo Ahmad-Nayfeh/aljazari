@@ -1,5 +1,5 @@
 // The level screen: commission, instruments, timeline, controls, notebook, result. Machine-independent.
-import { drive, sfx, unlock } from '../audio/audio.ts';
+import { hush, sfx, unlock } from '../audio/audio.ts';
 import { clock, num, t } from '../i18n.ts';
 import { clip } from '../render/clip.ts';
 import { markDone, save, state, timelineRtl, type Run } from '../store.ts';
@@ -266,7 +266,7 @@ export function levelScreen<S extends Sim>(L: LevelDef<S>, nextId: string | null
       L.readouts.forEach(([, f], i) => { outs[i].textContent = f(sim); });
       drawTimeline();
     },
-    dispose(): void { drive(0, 0); watch.disconnect(); clip.rect = null; },
+    dispose(): void { hush(); watch.disconnect(); clip.rect = null; },
   };
   // the drawing follows its slot: a readout that wraps, or a keyboard that opens, changes the slot's size
   let slotW = 0, slotH = 0;
