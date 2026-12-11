@@ -208,3 +208,28 @@ Played through the interface on 2026-12-11:
 | 11.4 | 5 + 24 + 3.0 + 2 / 4 + 48 + 2.0 + 4 / 4 + 36 + 1.5 + 4 / 4 + 48 + 1.5 + 4 / 4 + 48 + 2.5 + 4 / 3 + 48 + 2.0 + 4 / 4 + 48 + 2.0 + 3 / 4 + 36 + 2.0 + 4 | strikes (42° above) / passes, 300 L/min at 254 N / passes, 300 / stops, 339 N asked / 274 / 59 / 227 / 268 |
 
 Not validated, Machine 11: the animal is a constant pace with a hard limit on its pull; the ladle is a point mass on a weightless arm, with no buoyancy and no drag in the pool; the gearing loses a fixed fifth; the pour is orifice flow down the stem with a constant coefficient; the scoop refills in one second. Nothing has been compared with a physical model.
+
+## Machine 12 (pitcher of hot, cold and mixed water): checks P1–P11, 2026-12-11
+| Check | Hand calculation | Simulation |
+|---|---|---|
+| P1 the partition | one plate: 1 ÷ (1/200 + 1/200) = 100 W/m² K × 0.02 m² = 2 W/K; two plates 2 cm apart: 1 ÷ (0.01 + 0.02/0.026) = 1.283 W/m² K → 0.0257 W/K | 2.000; 0.02567 |
+| P2 one plate | each chamber 0.6 kg × 4186 = 2511.6 J/K; the difference decays at (2 × 2 + 0.3) ÷ 2511.6 a second: 1/e after 584 s | 0.368 of the first difference after 584.1 s |
+| P3 the room | the mean of the two obeys d(mean − 25)/dt = −(0.3 ÷ 2511.6)(mean − 25): from 49 to 44.36 °C in 30 min, with one plate or two | 44.4 °C both ways |
+| P4 heat | what both waters lost together = what went to the room | equal to three decimal places of a joule |
+| P5 the float | 4 + 3 + 1.5 g on 5.31 cm² sits 1.60 cm deep; edge to be raised to 5.6 cm, lug 2 cm, float 2.5 cm: water at 2.70 cm in the funnel = 584.4 mL, at 30 mL/s 19.5 s | draft 1.60 cm; click at 19.48 s with 584 mL; no cold water in the hot chamber |
+| P6 too heavy | 4 dirhams: (4 + 12 + 1.5) g ÷ 5.31 cm² = 3.30 cm > 2.5 cm | the float drowns; 600 mL of cold water reach the hot chamber |
+| P7 the lug | shorter than 1.6 cm it cannot tip the disc before the cross-piece stops the float; at 4 cm it holds the disc up from the start; a quarter dirham is less than the friction | three different failures, each named |
+| P8 pouring | 5 × 0.6 × π × (1 mm)² × √(2 × 9.81 × 0.05) = 9.33 mL/s a chamber; 300 mL mixed in 16.1 s at the mean, 40 °C | 16.1 s, 40.0 °C; hot alone above 69, cold alone below 11 |
+| P9 both holes closed | air 320 mL × (1000 × 9.81 × 0.05 ÷ 101 325) = 1.55 mL from each chamber | 3.1–3.2 mL in all |
+| P10 the seal | 4 × 0.07 ÷ (1000 × 9.81 × 0.01) = 2.85 mm for five holes; at 4 mm the closed chamber leaks 0.35 of its flow: (70 + 0.35 × 10) ÷ 1.35 = 54.4 °C | 2.854 mm; 54.4 °C, and over 100 mL for the man refused |
+| P11 conservation, determinism | poured in = left in the chambers + poured out | equal to the millilitre; same bits on two runs |
+
+Played through the interface on 2026-12-11:
+| Level | Choice | Result |
+|---|---|---|
+| 12.1 | one plate / ½ cm / 1 cm / a finger | 46 and 42 °C, fails / 73 and 16, fails / passes, 75 and 14 / passes, 76 and 12 |
+| 12.2 | lug 1 cm + 4 dirhams / 1.5 + 1 / 4 + 1 / 2 + ¼ / 3 + 2 / 2 + 1 | float drowns (3.3 cm asked) / lug too short / lug too long / weight too light / passes, tips at 19 s with 579 mL / passes, 584 mL |
+| 12.3 | 4 mm × 7 / 2 × 5 / 1 × 5 / 1.5 × 7 / 2.5 × 3 / 4 × 3 / 2 × 7 | leaks, 220 mL to the man refused / passes, 16 s, 3.2 mL / only 140 mL in 30 s / 20.4 s, too slow / passes, 17 s / passes, 7 s / leaks, 55 mL |
+| 12.4 | one plate + 65 + 5 / finger + 80 + 5 / finger + 65 + 5 / finger + 95 + 5 / finger + 95 + 4 / 1 cm + 80 + 5 / finger + 80 + 7 / finger + 80 + 2 | both near 34 °C / passes, 39, 65, 14 °C / hot only 54 / mixed 45, too hot / passes, 41, 75, 15 / cold 15.4, fails / leaks, cold comes at 30 / 23 s, too slow |
+
+Not validated, Machine 12: each chamber is taken as one temperature; the coefficients are textbook orders of magnitude, not measurements; radiation, movement of the air in the gap and conduction where the plates are soldered together are left out, and each would let more heat across than the game does; the head over the holes is constant while pouring; the rule for when holes let air back in is a simple criterion of ours, and the leak fraction (0.35) is a guess. Nothing has been compared with a real vessel.

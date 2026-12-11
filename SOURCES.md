@@ -19,7 +19,7 @@ No manuscript image is shipped at present.
 | Source | Use |
 |---|---|
 | Berlin, Staatsbibliothek, Ms. or. fol. 3306 (Public Domain Mark), f. 133r | reading of the closing lines of VI.5 |
-| Ahmad Y. al-Hassan (ed.), *al-Jāmiʿ bayn al-ʿilm wa-l-ʿamal…*, Aleppo 1979 | Arabic readings (eleven quotations, among them pp. 10, 117, 154, 187, 306, 374, 394, 427, 441 and 458, each flagged in the game as an edition reading) |
+| Ahmad Y. al-Hassan (ed.), *al-Jāmiʿ bayn al-ʿilm wa-l-ʿamal…*, Aleppo 1979 | Arabic readings (twelve quotations, among them pp. 10, 117, 154, 187, 306, 316, 374, 394, 427, 441 and 458, each flagged in the game as an edition reading) |
 | Donald R. Hill (tr.), *The Book of Knowledge of Ingenious Mechanical Devices*, 1974 | understanding only; no sentence of the translation is used. English renderings are ours |
 | Hydraulics: orifice law, Cd(Re) fit after Merritt / Wu et al., capillary pressure | formulas (not copyrightable), see `research/round1/B_physics.md` |
 

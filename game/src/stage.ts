@@ -6,6 +6,7 @@ import { clip } from './render/clip.ts';
 import { BeakerScene } from './render/beakerScene.ts';
 import { CandleScene } from './render/candleScene.ts';
 import { LadleScene } from './render/ladleScene.ts';
+import { PitcherScene } from './render/pitcherScene.ts';
 import { FluteScene } from './render/fluteScene.ts';
 import { CastleScene } from './render/castleScene.ts';
 import { BoatScene } from './render/boatScene.ts';
@@ -31,6 +32,7 @@ export interface Stage {
   flute: FluteScene;
   candle: CandleScene;
   ladle: LadleScene;
+  pitcher: PitcherScene;
   /** show one machine's drawing, or none */
   show(m: string): void;
   resize(): void;
@@ -56,7 +58,8 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   const flute = new FluteScene('Amiri');
   const candle = new CandleScene('Amiri');
   const ladle = new LadleScene('Amiri');
-  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root, m7: beaker.root, m8: castle.root, m9: flute.root, m10: candle.root, m11: ladle.root };
+  const pitcher = new PitcherScene('Amiri');
+  const roots: Record<string, Container> = { m1: scene.root, m2: kaffa.root, m3: elephant.root, m4: fountain.root, m5: pump.root, m6: peacock.root, m7: beaker.root, m8: castle.root, m9: flute.root, m10: candle.root, m11: ladle.root, m12: pitcher.root };
   stage.addChild(page.root);
   const machines = new Container();
   const window_ = new Graphics();
@@ -73,5 +76,5 @@ export async function makeStage(canvas: HTMLCanvasElement): Promise<Stage> {
   };
   const resize = (): void => { renderer.resize(innerWidth, innerHeight); page.layout(innerWidth, innerHeight); };
   resize();
-  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, castle, flute, candle, ladle, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => { applyClip(); renderer.render(stage); } };
+  return { boat: scene, kaffa, elephant, fountain, pump, peacock, beaker, castle, flute, candle, ladle, pitcher, show: (m) => { for (const k in roots) roots[k].visible = k === m; }, resize, render: () => { applyClip(); renderer.render(stage); } };
 }

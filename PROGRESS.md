@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-11 (eighth update: eleven machines, forty-five levels). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-11 (ninth update: twelve machines, forty-nine levels). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -152,10 +152,24 @@ Updated 2026-12-11 (eighth update: eleven machines, forty-five levels). One mach
 | Library page with the sentence about the ladle pouring | done; **edition reading** (al-Hassan p. 441), read from the page image |
 | V.3 (the ladle with a slotted crank) and V.4 (the chain of pots) | **not built** |
 
+## Machine 12 — إبريق الحار والبارد, the pitcher of hot, cold and mixed water (book III.1) — playable
+
+| Part | State |
+|---|---|
+| Simulation: heat between two chambers through one plate or two plates and an air gap, and to the room; the float, its lug and the deflector while filling; pouring through small holes with each chamber's air hole open or closed | done, 11 automated checks pass (P1–P11) |
+| Level 12.1 «صفيحةٌ أم صفيحتان» (what stands between the chambers) | done; two plates 1 cm or a finger apart pass |
+| Level 12.2 «الصدفة» (the lug's length and the weight under the disc's edge) | done; four of twenty choices pass |
+| Level 12.3 «ثقبا العروة» (width and number of the holes into the spout) | done; four of fifteen choices pass |
+| Level 12.4, commission «مائدة الأمير» (partition, temperature of the hot water, holes of the hot chamber) | done; four designs pass |
+| Drawing: the pitcher cut open with both chambers, plates, deflector, float and lug, walnut and rod, handle with two air holes and a fingertip, spout, stream, basin; it tilts to pour and the water stays level | done, procedural; spout and handle are drawn at the sides (a liberty, said in the library) |
+| Sound | click of the deflector, pour, spill; shared set |
+| Library page with his sentence about the first pitcher with one plate | done; **edition reading** (al-Hassan p. 316), read from the page image |
+| The other pitchers and basins of Category III (III.2–III.8, III.10) | **not built** |
+
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), version 0.7.0; the home screen loads from a small script and the drawing engine loads after first paint |
+| PWA build | builds (`npm run build`), version 0.8.0; the home screen loads from a small script and the drawing engine loads after first paint |
 | Copy into site repo `public/apps/aljazari/app/` + app page | 0.7.0 merged into the site's `main` on 2026-12-11 (pull request 30 of the site repo), with ten in-game screenshots on the app page |
 | Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.7.0 (versionCode 700), 4.2 MB, signature v2+v3 verified, same certificate as 0.2.0–0.6.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
@@ -163,7 +177,7 @@ Updated 2026-12-11 (eighth update: eleven machines, forty-five levels). One mach
 | Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 45 levels opened in Arabic and English at 390×844: no errors, no missing texts |
 
 ## Unfinished, honestly
-- Eleven machines out of the book's fifty (the ladle machines V.1–2, the swordsman's candle clock I.7, the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
+- Twelve machines out of the book's fifty (the pitcher of hot and cold III.1, the ladle machines V.1–2, the swordsman's candle clock I.7, the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
 - Every size in Machines 4–7 that the text does not give is our estimate (`HISTORY_NOTES.md`); the target times and volumes of their levels are ours.
 - Machines 4–7 now have sounds of their own (jet, valve, creak, clank, spill, siphon breaking, figure, pen, drip); none has been heard on a phone's speaker.
 - The peacock is drawn small on a phone because the whole tower is drawn to one scale; touching any drawing now magnifies it twice (touch again to return).
@@ -171,7 +185,7 @@ Updated 2026-12-11 (eighth update: eleven machines, forty-five levels). One mach
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.
 - GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
-- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker), I.1 (castle clock), IV.8 (flute), I.7 (candle clock) and V.1 (ladle) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker), I.1 (castle clock), IV.8 (flute), I.7 (candle clock), V.1 (ladle) and III.1 (pitcher) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
 - Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
 - Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
 - Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

@@ -192,3 +192,22 @@ Read in al-Hassan's edition (1979, pp. 441 ff.; p. 441 from its page image) and 
 | Teeth of the wheels (24 on the axle; 12–48 for the animal), lever 1.5–3 m | not in the text | as listed | **our reconstruction** |
 | The animal: a donkey walking 0.9 m/s that pulls at most 300 N and stops when asked for more; a fifth lost in the wooden gearing | not in the text | as listed | **our estimate**; a real animal slows before it stops |
 | Options of quarter-wheels 45°, 60°, 120° or 180° apart | not in the text | level 11.3 | **our invention**, to show why a quarter-turn |
+
+## Machine 12 — the pitcher of hot, cold and mixed water (III.1)
+Read in al-Hassan's edition (1979, pp. 315 ff.; pp. 315 and 316 from their page images) and Hill's translation (1974, Category III, chapter 1). The sentence quoted in level 12.1 and the library was read from the image of p. 316; it is an edition reading, not checked against a manuscript.
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A brass pitcher divided lengthwise, from its bottom to a third of its neck, by a copper plate; a second plate like it, "a gap the width of a finger" between them | text | two plates 2 cm apart (also offered: ½ cm, 1 cm, one plate) | from the text; the finger taken as 2 cm |
+| "I made a pitcher with a single plate and the hot went cold and the cold lukewarm; so I made it again with two plates" | text | level 12.1 | from the text |
+| A funnel on each chamber; a light copper disc on an axle in the neck (the deflector), one edge weighted so that it rests on the lug of a float; a cross-piece over the float | text | same | from the text |
+| The float rises when its chamber is full, its lug lifts the disc's edge, the disc falls toward the other funnel and "the sound of it is heard" | text | level 12.2 | from the text |
+| A walnut with a thin rod as long as the neck in the other funnel; the rod's tip rises above the pitcher when the hot chamber is full | text | same | from the text |
+| About five holes from each chamber into the spout; a pipe from each chamber into the hollow handle, their ends one above the other | text | five holes each (the player may choose 3, 5 or 7) | from the text |
+| Finger on the upper hole: hot; on the lower: cold; on neither: mixed; on both: nothing | text | level 12.3; the cold chamber's pipe is the upper one | from the text |
+| Cold water is poured first, then water "almost boiling" | text | 8 °C, then 90 °C (65–95 in the commission) | order from the text; temperatures **ours** |
+| Each chamber 600 mL; partition 200 cm², outer wall 300 cm² a chamber; funnel 12 cm² × 4 cm | not in the text | as listed | **our reconstruction** |
+| Float 2.6 cm across, 2.5 cm high, 4 g; edge weight ¼–4 dirhams; axle friction worth 1.5 g at the edge; seat 1 cm above the cross-piece, travel 0.6 cm | not in the text | as listed | **our reconstruction** |
+| Holes 1–4 mm; 5 cm of water over them when tilted; the servant pours in at 30 mL/s | not in the text | as listed | **our reconstruction** |
+| Heat: 200 W/m² K between water and copper, still air 0.026 W/m K in the gap, 10 W/m² K from the wall to a room at 25 °C | not in the text | as listed | **our estimate** (textbook orders of magnitude) |
+| The meal lasts half an hour (forty minutes in the commission); warm is 35–43 °C, "cannot be touched" is 55 °C or more, "very cold" is 15 °C or less | not in the text | as listed | **our invention** |
+| The drawing shows the chambers side by side with spout and handle at the sides | — | — | a liberty: in the pitcher both sit on the line of the plates (said in the library page) |

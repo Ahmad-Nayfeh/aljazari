@@ -64,3 +64,6 @@ It is the first machine without water: time is told by an even candle. The burni
 
 ## 26. Machine 11 joins V.1 and V.2 as "the ladle machines" (2026-12-11)
 The second chapter is the first with more ladles, so both are one machine in the game: the quarter-wheel (11.1), the animal's wheel and lever (11.2), two to four ladles (11.3) and a commission. The animal is a donkey with a fixed pace and a hard limit on its pull; this is said to be an estimate. With several ladles the drawing shows them about one centre, one behind another, since they stand on parallel axles seen from the side.
+
+## 27. Machine 12 is the pitcher of hot, cold and mixed water (III.1) (2026-12-11)
+It brings heat into the game for the first time, through al-Jazari's own failed experiment with a single plate. Three ideas, one level each: the air gap (12.1), the float that tips the deflector (12.2), the finger on the air hole (12.3), then a commission. The heat model is two well-mixed chambers with fixed coefficients, said to be approximate in the library page. For the closed chamber we added one thing the text does not discuss: the holes must be narrow enough for surface tension to keep air from coming back through them; the limit used (4σ/d against the head across the group of holes) is a simple criterion of ours. The drawing unfolds the pitcher so that both chambers show, and says so.
