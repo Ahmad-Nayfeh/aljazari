@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-11 (fifth update: eight machines, thirty-three levels). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -113,12 +113,12 @@ Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One mach
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), version 0.3.0; the home screen loads from a small script and the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | 0.3.0 merged into the site's `main` on 2026-12-10 (pull request 26 of the site repo), with six in-game screenshots on the app page |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.3.0 (versionCode 300), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
+| PWA build | builds (`npm run build`), version 0.4.0; the home screen loads from a small script and the drawing engine loads after first paint |
+| Copy into site repo `public/apps/aljazari/app/` + app page | 0.4.0 merged into the site's `main` on 2026-12-11 (pull request 27 of the site repo), with seven in-game screenshots on the app page |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.4.0 (versionCode 400), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0 and 0.3.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, home page, 2026-12-10, all seven machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
-| Smoke run (`tools/smoke.mjs`) | all 29 levels opened in Arabic and English at 390×844 and 360×640: no errors, no missing texts |
+| Lighthouse (mobile, home page, 2026-12-11, all eight machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
+| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 33 levels opened in Arabic and English at 390×844: no errors, no missing texts |
 
 ## Unfinished, honestly
 - Eight machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
@@ -129,7 +129,7 @@ Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One mach
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.
 - GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
-- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock) and I.5 (beaker) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker) and I.1 (castle clock) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
 - Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
 - Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
 - Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

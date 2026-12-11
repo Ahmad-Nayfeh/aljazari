@@ -52,3 +52,6 @@ Level 5.1 (the flap valves) has only four possible settings and a wrong one cost
 
 ## 22. Site release 0.3.0 merged by the build session (2026-12-10)
 The owner gave standing authority to merge the site's pull requests for this game. The site page keeps the browser version as the main offer and the APK as a download marked untested on a real phone.
+
+## 23. Work continues by the owner's standing instruction; machine 8 is the castle clock's water train only (2026-12-11)
+The owner asked (through another of his sessions) to keep improving the game unattended: first the fixable items of the unfinished list, then more machines, each by the same gates, serially. For the castle clock (I.1) only the reservoir, float chamber and flow regulator are built: they are the part with physics to get right and the part al-Jazari reports calibrating by trial; its doors are drawn, and its falcons, musicians and discs are left out and listed as such. Each new machine is released to the site as its own minor version.
