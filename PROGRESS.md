@@ -96,6 +96,20 @@ Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One mach
 | Drawing: beaker cut open on its closed base, rule with the hour marks the water leaves, float, two pulleys, weight, scribe, the ring seen from above, strokes for the hourly falls | done, procedural |
 | Library page with the commissioning sentence | done; **edition reading** (al-Hassan p. 154), opening words supplied by the editor |
 
+## Machine 8 — ساعة القلعة, the castle clock's water train (book I.1) — playable
+
+| Part | State |
+|---|---|
+| Simulation: reservoir, tap with float valve, float chamber, disc regulator with the onyx at a chosen distance and angle, twelve doors by day and twelve by night, refill at sunset | done, 8 automated checks pass (C1–C8) |
+| Level 8.1 «الرُّبع» (with or without the float chamber; the onyx) | done; without it the first door opens at 0:50 and the last hour takes 2:09; with it and 1.7 mm every door is on its hour |
+| Level 8.2 «أوّل الثور» (the pointer's mark for a day of 13 h 9 min) | done; the equal division's 60° runs 34 min early, 48° passes |
+| Level 8.3 «النظير» (distance of the onyx from the centre, judged on the night of the longest day) | done; 9 cm (the text's "about 4½ fingers") passes |
+| Level 8.4, commission «مدينةٌ أبعد شمالًا» (longest day 15 h: onyx, head at Cancer, distance) | done; two designs pass (1.7 mm + 12.6 cm + 11.2 cm, 1.6 mm + 16.1 cm + 14.3 cm) |
+| Drawing: reservoir on its stand, float and string, tap, float chamber with float and plug, the disc with onyx, pointer and the head marked in red, trough, the screen of twelve doors with the crescent, day and night | done, procedural; the chamber and disc are enlarged |
+| Sound | door knocks and the water poured back at sunset; shared set |
+| Library page with the sentence about the equal division | done; **edition reading** (al-Hassan p. 10), read from the page image |
+| Falcons, balls, musicians, zodiac discs, roundels, the wheels behind the screen | **not built** |
+
 ## Release
 | Item | State |
 |---|---|
@@ -107,10 +121,10 @@ Updated 2026-12-10 (fourth update: seven machines, twenty-nine levels). One mach
 | Smoke run (`tools/smoke.mjs`) | all 29 levels opened in Arabic and English at 390×844 and 360×640: no errors, no missing texts |
 
 ## Unfinished, honestly
-- Seven machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5). The other forty-odd are not built; the large castle clock (I.1) and the musical automata are the most obvious absences.
+- Eight machines out of the book's fifty (the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
 - Every size in Machines 4–7 that the text does not give is our estimate (`HISTORY_NOTES.md`); the target times and volumes of their levels are ours.
-- Machines 4–7 share the sounds of Machines 1–2 (water, slosh, knock, click); none has a sound of its own.
-- The peacock is drawn small on a phone because the whole tower is drawn to one scale.
+- Machines 4–7 now have sounds of their own (jet, valve, creak, clank, spill, siphon breaking, figure, pen, drip); none has been heard on a phone's speaker.
+- The peacock is drawn small on a phone because the whole tower is drawn to one scale; touching any drawing now magnifies it twice (touch again to return).
 - No test on a real phone or emulator: the APK has never been installed; frame rate, GPU cost, touch feel and sound on a device are unverified.
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.

@@ -111,6 +111,28 @@ B1 a straight vessel empties in (2A / cd·a·√2g)(√(H+e) − √e) = 14 h 30
 
 Also on 2026-12-10: `tools/smoke.mjs` opened all 29 levels in both languages (58 screens) and both started: no script error, no missing text, no page taller than a 390 × 844 screen. `tools/check.mjs` on the built app: cold start 140 ms, offline reload works, frame script time p95 6.7 ms at 4× CPU throttle. Lighthouse (mobile, home page): performance 100, accessibility 100.
 
+## Machine 8 (castle clock water train): checks C1–C8, 2026-12-11
+| Check | Hand calculation | Simulation |
+|---|---|---|
+| C1 flow at Cancer | a = 2.2698 mm², v = √(2 × 9.81 × 0.135) = 1.6275 m/s, Cd 0.613: 8.15 L/h = 10.0 kayl of 0.816 L | 10.0 kayl in the first hour |
+| C2 the longest day | 145 kayl ÷ 10 = 14.5 h | twelfth door at 14 h 29 min; worst door 0.1 min from its hour |
+| C3 float valve | gap needed for 2.27 mL/s at 1.5 m: 2.27e-6 ÷ (0.6 × π × 0.015 × 0.5 × 5.5) ≈ 0.03 mm; near empty ≈ 0.25 mm | the chamber's level never leaves a band of 0.3 mm |
+| C4 no chamber | time for a twelfth goes as √(h₁ + e) − √(h₂ + e), e = 0.185 m: last ÷ first = 0.12666 ÷ 0.04908 = 2.58 | 2.58 |
+| C5 the night | √(31.5 ÷ 13.5) = 1.528 against 14.5 ÷ 9.5 = 1.526 | night's twelfth door at 24 h 01 min |
+| C6 the scale | first of Taurus, 13.15 h: head 13.5 × (14.5 ÷ 13.15)² = 16.41 cm; cos θ = (22.5 − 16.41) ÷ 9; θ = 47.5° | 48° → worst door 0.5 min; 60° → 34 min early |
+| C7 another latitude | r = top × ((L ÷ (24 − L))² − 1) ÷ 2: 9.0 cm for 14½ h, 11.2 cm for 15 h with a head of 12.6 cm | passes with 11.2 cm; with 8.9 cm the night runs over by more than half an hour |
+| C8 determinism | — | same bits on two runs |
+
+Played through the interface on 2026-12-11:
+| Level | Choice | Result |
+|---|---|---|
+| 8.1 | no chamber 1.1 mm / chamber 1.7 mm / chamber 1.5 mm | first door at 0:50, last hour 2:09 / passes at 14:30 / not finished four hours after sunset |
+| 8.2 | 60° / 48° / 42° | 34 min early / passes at 13:08 / 16 min late |
+| 8.3 | 5 / 9 / 11 cm | night ends 25:31 / passes (14:30 and 24:02) / 23:29 |
+| 8.4 | 1.7 mm + 12.6 cm + 11.2 cm / 1.6 + 16.1 + 14.3 / 1.8 + 11.0 + 9.0 / 1.7 + 12.6 + 14.3 | passes (15:00, 24:03) / passes (15:00, 24:02) / day 41 min early / night ends early |
+
+Not validated, Machine 8: the tap's conical valve is a linear opening with a constant coefficient; the real float has weight and friction and would hunt or stick; the onyx's coefficient follows the same Re fit as Machine 1; evaporation and temperature are ignored; nothing has been compared with a physical model. The small lateness of the night (1–3 min) comes from the coefficient changing with the stronger flow.
+
 ## Not validated, Machines 4–7
 - Machine 4: jets are ballistic with a fixed efficiency (0.85), no air drag or break-up; the changeover is a fixed kick, not a computed swing.
 - Machine 5: the water is rigid (no water hammer, no air vessel); the wheel is a single thrust coefficient; valves open and shut instantly; friction is one constant torque.

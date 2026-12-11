@@ -17,6 +17,7 @@ import { fountainLevel } from './levels/m4.ts';
 import { pumpLevel } from './levels/m5.ts';
 import { peacockLevel } from './levels/m6.ts';
 import { beakerLevel } from './levels/m7.ts';
+import { castleLevel } from './levels/m8.ts';
 import { MACHINES } from './levels/machines.ts';
 
 function openLevel(id: string, st: Stage): Screen {
@@ -24,6 +25,7 @@ function openLevel(id: string, st: Stage): Screen {
   const next = ids[ids.indexOf(id) + 1] ?? null;
   if (m === 'm4') return levelScreen(fountainLevel(id, st.fountain), next, m, go);
   if (m === 'm7') return levelScreen(beakerLevel(id, st.beaker), next, m, go);
+  if (m === 'm8') return levelScreen(castleLevel(id, st.castle), next, m, go);
   if (m === 'm6') return levelScreen(peacockLevel(id, st.peacock), next, m, go);
   if (m === 'm5') return levelScreen(pumpLevel(id, st.pump), next, m, go);
   if (m === 'm3') return levelScreen(clockLevel(id, st.elephant), next, m, go);

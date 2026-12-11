@@ -120,6 +120,26 @@ Rule: the game never presents our numbers as al-Jazari's. In the game, the libra
 | The counterweight's travel | — | drawn shortened | **drawing simplification** |
 | Quotation after level 7.4 | al-Hassan's edition, p. 154 | shown with its source | **edition reading**; opening words supplied by the editor; "free of chains" is read by us as the chains of the large clocks, and the library page says this is our reading |
 
+## Machine 8 — the castle clock's water train (I.1)
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| Reservoir of copper in four hammered rings, six spans of working water, trued ring by ring with measured water | text | 1.5 m of working water; drawn with four rings | from the text |
+| Turnip-shaped float on the reservoir whose string drives the display | text | the float draws a crescent past twelve doors, one for each twelfth of the water | from the text, the drive simplified (no wheels, cart or trip rods) |
+| Tap with its end bent down, a conical plug ground to fit it | text | same | from the text |
+| Float chamber (rubʿ) 1½ spans high and four fingers wide, with a float carrying the plug | text | 8 cm wide; drawn enlarged | from the text |
+| Upright disc (dastūr) with a channel on its back and a drilled onyx on a radius; pointer at Cancer = onyx highest, weakest flow; at Capricorn lowest, strongest | text | same | from the text |
+| 145 kayl; latitude 36°, longest day 14½ h; 10 kayl per equal hour at the first of Cancer, about 15¼ at Capricorn, 12 1/12 at the equinoxes | text | the simulation gives 10.0 kayl/h at Cancer and a night of 9 h 31 min at Capricorn | from the text |
+| He moved the onyx toward or away from the centre and lowered or raised the reservoir by as much, until both extremes were right: about 4½ fingers | text | level 8.3: the head at Cancer stays fixed while the distance is chosen; 9 cm passes | from the text; finger taken as 2 cm (Hill) |
+| "For higher latitudes the outlet is moved farther from the centre" | text | level 8.4 (a city with a 15-hour longest day): the solutions have 11.2 or 14.3 cm | from the text; the city is ours |
+| The equal division of the signs "did not work except for one day"; he marked the scale by trial | text | level 8.2: the equal division puts the first of Taurus at 60° from Cancer; the working mark is near 48° | from the text; the angles are ours |
+| Day length at the first of Taurus: 13 h 9 min | computed by us for a longest day of 14½ h and obliquity 23°35′ (his figure) | 13.15 h | **our calculation** |
+| Bore of the onyx 1.7 mm; head at Cancer 13.5 cm; tap bore 1.5 cm; cone opening factor 0.5; the tap's mouth 5 cm under the working water | not in the text | as listed | **our reconstruction** |
+| Size of the kayl | not in the text; Hill estimates about 0.78 L from his own reservoir dimensions | 0.816 L (so that 1.7 mm and 13.5 cm give ten kayl an hour) | **our reconstruction**, 5 % above Hill's estimate |
+| Level 8.1 "without the float chamber" | not in the text | the onyx fed straight from the reservoir | **our invention**, to show what the chamber is for |
+| At sunset the water is poured back and the pointer set to the opposite degree | text | done at the instant of sunset | from the text |
+| Doors, falcons, musicians, zodiac, sun and moon discs, glass roundels, the scoop-wheel and the flute | text | only the doors and crescent are drawn; none of the rest is made | **not built** |
+| Quotation after level 8.2 | al-Hassan's edition, p. 10, read from the page image | shown with its source | **edition reading**; it speaks of the semicircular instrument he attributes to Archimedes, and the game says so; translation ours |
+
 ## Wording rules used in the game
 - No claim that al-Jazari "invented" the crankshaft, camshaft or robot; see `research/round2/A2_history.md` §6.2.
 - Dates as 602 AH / 1206 CE. Name: بديع الزمان أبو العزّ إسماعيل بن الرزّاز الجزري.

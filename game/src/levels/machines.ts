@@ -6,6 +6,7 @@ import { FOUNTAIN_LEVELS } from './m4.ts';
 import { PUMP_LEVELS } from './m5.ts';
 import { PEACOCK_LEVELS } from './m6.ts';
 import { BEAKER_LEVELS } from './m7.ts';
+import { CASTLE_LEVELS } from './m8.ts';
 
 export interface Machine { id: string; levels: string[]; quotes: [key: string, source: string][] }
 export const MACHINES: Machine[] = [
@@ -16,4 +17,5 @@ export const MACHINES: Machine[] = [
   { id: 'm5', levels: PUMP_LEVELS, quotes: [['q7', 'quoteSrcEd458']] },
   { id: 'm6', levels: PEACOCK_LEVELS, quotes: [['q5', 'quoteSrcEd374']] },
   { id: 'm7', levels: BEAKER_LEVELS, quotes: [['q3', 'quoteSrcEd154']] },
+  { id: 'm8', levels: CASTLE_LEVELS, quotes: [['q9', 'quoteSrcEd10']] },
 ];
