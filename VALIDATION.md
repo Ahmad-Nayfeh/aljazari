@@ -185,3 +185,26 @@ Played through the interface on 2026-12-11:
 | 10.4 | 3.0 + 1.0 + 2.20 + 12 / same with a 6-dirham ball / 2.5 + 1.0 + 3.20 + 12 / 3.5 + 1.5 + 2.45 + 12 / 3.0 + 1.0 + 1.80 + 6 | passes (80 dirhams, worst ball 3.8 min) / ball too light, 11:04 / candle 51.2 cm, too long / needs 121 dirhams / ball too light, 9:11 |
 
 Not validated, Machine 10: a candle's burning is not simulated from heat and wax flow; the rate is a number per dirham of wick, and the effect of an untrimmed wick is an estimate. Real candles also burn at a rate that depends on thickness, draught and temperature, all ignored. The pulleys' friction is a constant. Nothing has been compared with a real candle.
+
+## Machine 11 (ladle machines): checks M1–M9, 2026-12-11
+| Check | Hand calculation | Simulation |
+|---|---|---|
+| M1 gearing | 5 teeth on 20 rungs: 360 × 5 ÷ 20 = 90°, from 60° below to 30° above | top of the swing 30° |
+| M2 the pull | (4 + 12.2) × 9.81 × 1.6 = 254.3 N·m when level; ÷ (2.5 m × 0.8) = 127 N | 127 N |
+| M3 a turn | 2π × 2.5 ÷ 0.9 = 17.45 s; 12.2 L a turn = 42 L/min | 17.45 s; 42 L/min |
+| M4 four teeth | 12° above the level for 0.73 s; 9.2 L/s at 12°, two thirds of it on average = 4.5 L, about 1.9 L more while falling back to level | 6.3 L from each lift; three teeth: none; six teeth: strikes |
+| M5 too much asked | wheel of 36 on a 1.5 m lever: 254.3 × 1.5 ÷ (1.5 × 0.8) = 318 N > 300 | the animal stops; with 2 m, 238 N |
+| M6 overlap | two ladles 60° apart: one level (1) while the other starts (cos 60° = 0.5): 1.5 × 238 = 357 N | stops; the pull had reached 350–365 N |
+| M7 four ladles | a quarter-turn apart they never overlap | the same greatest pull, 3.9–4.05 times the water |
+| M8 conservation | lifted = delivered + fallen back + in the air | equal to nine decimal places |
+| M9 determinism | — | same bits on two runs |
+
+Played through the interface on 2026-12-11:
+| Level | Choice | Result |
+|---|---|---|
+| 11.1 | 3 / 4 / 5 / 6 teeth | never reaches the level / 6.3 L a lift / passes, 12.2 L / strikes the wheel |
+| 11.2 | 12 + 3.0 m / 36 + 2.0 / 48 + 2.5 / 48 + 2.0 / 24 + 1.5 / 48 + 3.0 | 17 L/min / passes, 79 at 238 N / passes, 81 at 254 N / stops, 318 N asked / 70 L/min / 70 L/min |
+| 11.3 | 1 ladle / 2 at 60° / 4 at 90° / 3 at 120° / 4 at 120° / 2 at 180° | 79 L/min / stops, two rising together / passes, 312 L/min at 238 N / 236 / stops / 157 |
+| 11.4 | 5 + 24 + 3.0 + 2 / 4 + 48 + 2.0 + 4 / 4 + 36 + 1.5 + 4 / 4 + 48 + 1.5 + 4 / 4 + 48 + 2.5 + 4 / 3 + 48 + 2.0 + 4 / 4 + 48 + 2.0 + 3 / 4 + 36 + 2.0 + 4 | strikes (42° above) / passes, 300 L/min at 254 N / passes, 300 / stops, 339 N asked / 274 / 59 / 227 / 268 |
+
+Not validated, Machine 11: the animal is a constant pace with a hard limit on its pull; the ladle is a point mass on a weightless arm, with no buoyancy and no drag in the pool; the gearing loses a fixed fifth; the pour is orifice flow down the stem with a constant coefficient; the scoop refills in one second. Nothing has been compared with a physical model.

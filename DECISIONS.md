@@ -61,3 +61,6 @@ It reuses what the player already knows (the tipping bucket of machine 2, the si
 
 ## 25. Machine 10 is the candle clock of the swordsman (I.7) (2026-12-11)
 It is the first machine without water: time is told by an even candle. The burning rate is not in the text (al-Jazari measures it), so the game fixes it from his own figures (160 dirhams, sixteen marks) and lets the player repeat his measurement. The swordsman is treated as a working part: trimming keeps the flame, and so the hours, even. The numbers for that effect are our estimate and are said to be so in the library page.
+
+## 26. Machine 11 joins V.1 and V.2 as "the ladle machines" (2026-12-11)
+The second chapter is the first with more ladles, so both are one machine in the game: the quarter-wheel (11.1), the animal's wheel and lever (11.2), two to four ladles (11.3) and a commission. The animal is a donkey with a fixed pace and a hard limit on its pull; this is said to be an estimate. With several ladles the drawing shows them about one centre, one behind another, since they stand on parallel axles seen from the side.

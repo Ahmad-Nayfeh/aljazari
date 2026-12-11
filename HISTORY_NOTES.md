@@ -177,3 +177,18 @@ Read in al-Hassan's edition (1979, pp. 186 ff.; p. 187 from its page image) and 
 | An untrimmed wick leaves 1 cm of char an hour, each centimetre makes the flame 8 % larger, up to 5 cm | not in the text | level 10.3 | **our estimate**; the direction is well known (candles needed snuffing), the numbers are not measured |
 | A flame that has sunk 3 cm into the sheath goes out; a sword lying on the wick puts it out | not in the text | levels 10.2, 10.3 | **our rule** |
 | Level 10.4: a holder that takes 100 dirhams of wax | not in the text | — | **our invention** |
+
+## Machine 11 — the ladle machines (V.1 and V.2)
+Read in al-Hassan's edition (1979, pp. 441 ff.; p. 441 from its page image) and Hill's translation (1974, Category V, chapters 1 and 2). The sentence quoted in level 11.1 and the library was read from the image of p. 441; it is an edition reading, not checked against a manuscript.
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| A pool, two stanchions, an axle with a wheel of two rings and rungs "about a small span" apart | text | lantern wheel of 20 rungs at 18 cm | spacing from the text (fitr taken as 18 cm); the number of rungs is **ours** |
+| A wooden ladle holding "about thirty Baghdadi ratls or more", its stem a channel | text | 12.2 L (ratl of 406 g) | from the text; the ratl's size is the usual modern estimate |
+| Raised "until level with the horizon and a little more", the water runs down the stem into an irrigation channel | text | the pour is computed from the slope of the stem | from the text |
+| A quarter-wheel with teeth at the rungs' spacing on an axle above; a toothed wheel on that axle meshing with one on a vertical axle; lever and animal | text | same | from the text |
+| The teeth leave, and the ladle falls back "with great force" and stays under water for three quarters of a turn | text | same | from the text |
+| V.2: two ladles, their quarter-wheels a quarter-turn apart; "it is possible with four", one animal, a single load | text | levels 11.3 and 11.4 | from the text |
+| Ladle length 1.6 m, weight of scoop and stem 4 kg, the stem's section 60 cm², rest angle 60° (48° in the commission), the limit of 40° above the level | not in the text | as listed | **our reconstruction** |
+| Teeth of the wheels (24 on the axle; 12–48 for the animal), lever 1.5–3 m | not in the text | as listed | **our reconstruction** |
+| The animal: a donkey walking 0.9 m/s that pulls at most 300 N and stops when asked for more; a fifth lost in the wooden gearing | not in the text | as listed | **our estimate**; a real animal slows before it stops |
+| Options of quarter-wheels 45°, 60°, 120° or 180° apart | not in the text | level 11.3 | **our invention**, to show why a quarter-turn |
