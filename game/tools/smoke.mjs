@@ -29,7 +29,7 @@ for (const lang of ['ar', 'en']) {
     if (errs.length || raw.length || over > 0) { bad++; console.log(lang, id, 'ERR', errs.splice(0).slice(0, 2), raw, 'overflow', over); }
   }
   await p.goto('http://localhost:5199/');
-  for (let m = 1; m <= 9; m++) { await p.goto('http://localhost:5199/#library:m' + m); await p.reload(); await p.waitForSelector('.library, section'); if (errs.length) { bad++; console.log(lang, 'library', m, errs.splice(0)); } }
+  for (let m = 1; m <= 10; m++) { await p.goto('http://localhost:5199/#library:m' + m); await p.reload(); await p.waitForSelector('.library, section'); if (errs.length) { bad++; console.log(lang, 'library', m, errs.splice(0)); } }
   await p.close();
 }
 console.log(`opened ${n} level screens, ${bad} with problems`);

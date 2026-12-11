@@ -158,3 +158,22 @@ Read in al-Hassan's edition (1979, pp. 426–427, from the page images) and Hill
 | The two flutes' pitches (D5 and A4) | not in the text | 587 Hz and 440 Hz | **our invention** |
 | A siphon of 20 mm that lets water trickle over its bend without starting | not in the text | level 9.2 | **our modelling choice** (a wide bore does not fill at these flows); the threshold is ours |
 | Levels 9.1 (one charge), 9.2 (one tank), 9.4 (the patron's forty-second phrases) | not in the text | — | **our invention**, to teach the machine part by part |
+
+## Machine 10 — the candle clock of the swordsman (I.7)
+Read in al-Hassan's edition (1979, pp. 186 ff.; p. 187 from its page image) and Hill's translation (1974, Category I, chapter 7). The sentence quoted in level 10.1 and the library was read from the image of p. 187; it is an edition reading, not checked against a manuscript.
+| Item | Source | Value in the game | Status |
+|---|---|---|---|
+| He had seen no treatise on candle clocks and no finished one; he had heard of a holder in which a ball fell from a lion's head each hour | text | library page | from the text |
+| Candle of pure wax, 160 dirhams, about a span and a half long, wick of 2 dirhams, of exactly even thickness | text | 480 g, 37.9 cm (16 marks of 2.37 cm), 4.1 cm thick | weight, length and wick from the text; the thickness follows from them with wax at 0.96 g/cm³ (**ours**) |
+| An hour's burn is measured with an instrument and marked thirteen more times: fourteen hours, with two marks left unburnt | text | level 10.1: the player sees what the first hour takes and chooses the chamber | from the text |
+| Burning rate | not in the text (he measures it) | 10 dirhams an hour for the 2-dirham wick, taking the whole candle as exactly sixteen marks; 5 dirhams an hour for each dirham of wick | **our reconstruction**; the text says any surplus is cut off, so his rate was at most this |
+| Sheath about four spans, inner sheath with a slot, two pulleys, a dish under the candle, a lead weight of about 400 dirhams whose strings pass over the pulleys | text | same; the inner sheath is not drawn separately | from the text, the drawing simplified |
+| The dish hangs "about two marks of the candle" below the top of the sheath when the candle has risen | Arabic text (Hill's English has "two candle-lengths") | the candle ends with two marks left under the cap | from the Arabic text |
+| Cap with a hole for the wick, held by a bayonet catch; "the flame grows large and rises about a fitr" | text | cap drawn; the flame is drawn large | from the text |
+| Channel of fourteen chambers with fourteen bronze balls of about 12 dirhams, held in by the candle and dish; a ball is freed each time the dish has risen one chamber | text | same | from the text |
+| Falcon whose beak the ball pushes open; the ball lands on the foot of the holder | text | same | from the text |
+| Swordsman on a bracket; the ball falls into a pouch whose string lifts his hand so the sword strikes the burnt wick away; a weight on his elbow "heavier than his hand and the sword" returns it | text | level 10.3 | from the text |
+| Weights of dish (20 dirhams), hand and sword (5 dirhams at the string), friction of the pulleys (25 dirhams), the margin a stroke needs (4 dirhams) | not in the text | as listed | **our reconstruction** |
+| An untrimmed wick leaves 1 cm of char an hour, each centimetre makes the flame 8 % larger, up to 5 cm | not in the text | level 10.3 | **our estimate**; the direction is well known (candles needed snuffing), the numbers are not measured |
+| A flame that has sunk 3 cm into the sheath goes out; a sword lying on the wick puts it out | not in the text | levels 10.2, 10.3 | **our rule** |
+| Level 10.4: a holder that takes 100 dirhams of wax | not in the text | — | **our invention** |

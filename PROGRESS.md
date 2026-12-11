@@ -1,6 +1,6 @@
 # PROGRESS
 
-Updated 2026-12-11 (sixth update: nine machines, thirty-seven levels). One machine is complete at a time; the next starts only when this one is polished.
+Updated 2026-12-11 (seventh update: ten machines, forty-one levels). One machine is complete at a time; the next starts only when this one is polished.
 
 ## Machine 1 — الزورق الصافر, the whistling boat (book VI.5) — playable
 
@@ -124,18 +124,32 @@ Updated 2026-12-11 (sixth update: nine machines, thirty-seven levels). One machi
 | Library page with the sentence about the siphon | done; **edition reading** (al-Hassan p. 427), read from the page image |
 | The flute as an instrument (pitch from its length, finger holes) | **not modelled**: it speaks or does not, by the speed of the air |
 
+## Machine 10 — فنكان السيّاف, the candle clock of the swordsman (book I.7) — playable
+
+| Part | State |
+|---|---|
+| Simulation: even candle, burning rate by wick, cap, dish, pulleys and lead weight, channel of fourteen balls, falcon, swordsman who trims the wick | done, 9 automated checks pass (K1–K9) |
+| Level 10.1 «ساعةٌ من شمع» (measure an hour's burn, choose the chamber) | done; 2.37 cm passes |
+| Level 10.2 «الثقّالة» (the lead weight) | done; 220 and 400 dirhams pass; 200 lets the flame sink 1.2 cm; 150 and 180 go out |
+| Level 10.3 «الغلام السيّاف» (the weight on his elbow) | done; 8 and 12 dirhams pass |
+| Level 10.4, commission «شمعةٌ أصغر» (100 dirhams of wax: thickness, wick, chamber, ball) | done; one design passes (3.0 cm, 1 dirham, 2.2 cm, 12 dirhams) |
+| Drawing: holder, sheath cut open, candle with its marks, dish, strings, pulleys, weight, channel and balls, cap, flame and wick, falcon, swordsman | done, procedural |
+| Sound | ball, sword stroke, flame going out; shared set. No sound for the flame itself |
+| Library page with the sentence about the even thickness | done; **edition reading** (al-Hassan p. 187), read from the page image |
+| The other three candle clocks (I.8–I.10) | **not built** |
+
 ## Release
 | Item | State |
 |---|---|
-| PWA build | builds (`npm run build`), version 0.5.0; the home screen loads from a small script and the drawing engine loads after first paint |
-| Copy into site repo `public/apps/aljazari/app/` + app page | 0.5.0 merged into the site's `main` on 2026-12-11 (pull request 28 of the site repo), with eight in-game screenshots on the app page |
-| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.5.0 (versionCode 500), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0–0.4.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
+| PWA build | builds (`npm run build`), version 0.6.0; the home screen loads from a small script and the drawing engine loads after first paint |
+| Copy into site repo `public/apps/aljazari/app/` + app page | 0.6.0 merged into the site's `main` on 2026-12-11 (pull request 29 of the site repo), with nine in-game screenshots on the app page |
+| Signed Android APK | built: `com.ahmadnayfeh.aljazari` 0.6.0 (versionCode 600), 4.1 MB, signature v2+v3 verified, same certificate as 0.2.0–0.5.0, offered for download on the site's app page. **Never installed or run on a device** (no phone or emulator in the build container) |
 | GitHub Release | **not created**: this kind of session is not permitted to create releases. The signed APK and the signing key were handed to the owner as files instead |
-| Lighthouse (mobile, home page, 2026-12-11, all nine machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
-| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 37 levels opened in Arabic and English at 390×844: no errors, no missing texts |
+| Lighthouse (mobile, home page, 2026-12-11, all ten machines in the build) | performance **100**, accessibility **100** (largest paint 0.8 s, blocking time 30 ms). Measured in software rendering; a real phone is still unmeasured |
+| Smoke run (`tools/smoke.mjs`) | on 2026-12-11 all 41 levels opened in Arabic and English at 390×844: no errors, no missing texts |
 
 ## Unfinished, honestly
-- Nine machines out of the book's fifty (the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
+- Ten machines out of the book's fifty (the swordsman's candle clock I.7, the perpetual flute IV.8, the boat VI.5, the tipping bucket and servant I.2/II.10, the Elephant Clock I.4, the fountain IV.1, the pump V.5, the peacock basin III.9, the beaker clock I.5, the water train of the castle clock I.1). The other forty-odd are not built; of the castle clock only the reservoir, float chamber and regulator are made, not its display; the musical automata are the most obvious absence.
 - Every size in Machines 4–7 that the text does not give is our estimate (`HISTORY_NOTES.md`); the target times and volumes of their levels are ours.
 - Machines 4–7 now have sounds of their own (jet, valve, creak, clank, spill, siphon breaking, figure, pen, drip); none has been heard on a phone's speaker.
 - The peacock is drawn small on a phone because the whole tower is drawn to one scale; touching any drawing now magnifies it twice (touch again to return).
@@ -143,7 +157,7 @@ Updated 2026-12-11 (sixth update: nine machines, thirty-seven levels). One machi
 - Firefox and Safari are untested: the build container has only Chromium.
 - No human playtest. Whether the commission levels are fun or tedious is unjudged.
 - GitHub Release not created (not permitted for this kind of session); the APK is on the site's app page instead.
-- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker), I.1 (castle clock) and IV.8 (flute) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
+- Quotations: q8 (boat), I.4 (elephant), II.10 (servant), IV.1 (fountain), V.5 (pump), III.9 (peacock), I.5 (beaker), I.1 (castle clock), IV.8 (flute) and I.7 (candle clock) are edition readings (al-Hassan 1979), flagged as such in the game. A try to find q8 in the Berlin scan failed: the two images next to f. 133r belong to another treatise bound in the same volume, and the scan is not in reading order.
 - Machine 1's commission is a 40-minute round with ballast, not the plan's two-hour launch (impossible with this hull).
 - Machine 2's commission shows the servant's level only; the tank and its height are numbers, not drawn there.
 - Elephant Clock: no spiral magazine, no riding ball, no hour-pointing figure; the dial is drawn on the dome.

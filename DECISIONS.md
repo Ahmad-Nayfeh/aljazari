@@ -58,3 +58,6 @@ The owner asked (through another of his sessions) to keep improving the game una
 
 ## 24. Machine 9 is the perpetual flute with two tipping buckets (IV.8) (2026-12-11)
 It reuses what the player already knows (the tipping bucket of machine 2, the siphon of machine 6) and adds one new idea: water displacing air through a flute. The text gives no sizes, so all are reconstructed and said to be so. The speaking range of the flute (6–28 m/s of air in the windway) is an estimate. Its one quotation was read from the image of p. 427 of the edition.
+
+## 25. Machine 10 is the candle clock of the swordsman (I.7) (2026-12-11)
+It is the first machine without water: time is told by an even candle. The burning rate is not in the text (al-Jazari measures it), so the game fixes it from his own figures (160 dirhams, sixteen marks) and lets the player repeat his measurement. The swordsman is treated as a working part: trimming keeps the flame, and so the hours, even. The numbers for that effect are our estimate and are said to be so in the library page.

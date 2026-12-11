@@ -162,3 +162,26 @@ Played through the interface on 2026-12-11:
 | 9.4 | 10 + 4 + 16 + 80 / 6 + 2 + 10 + 40 / 8 + 3 + 10 + 65 / 8 + 2 + 12 + 80 / 6 + 2 + 12 + 30 / 10 + 3 + 12 + 50 | shortest 25 s / passes (72 s, 0.0 s) / passes (40 s, 0.0 s) / 1.9 L left / silence 2.2 s / shortest 27 s |
 
 Not validated, Machine 9: the flute is not simulated as an instrument; "speaks between 6 and 28 m/s" is a threshold of ours, and a real flue pipe's voicing depends on its mouth, not only on the jet's speed. The air is treated as incompressible (the pressures are a few hundred pascals). The siphon starts the instant the water passes its bend and stops the instant air reaches its mouth; the trickling of the widest siphon is a rule of ours. The bucket pours at a fixed rate. Nothing has been compared with a physical model.
+
+## Machine 10 (candle clock of the swordsman): checks K1–K9, 2026-12-11
+| Check | Hand calculation | Simulation |
+|---|---|---|
+| K1 the candle | 4.1 cm thick: 13.203 cm²; sixteen marks of 2.367 cm = 37.87 cm; × 0.96 = 480 g = 160 dirhams; 30 g an hour ÷ (0.96 × 13.203) = 2.367 cm | 160 dirhams; 2.367 cm |
+| K2 fourteen hours | chamber = an hour's burn | every ball within a minute of its hour; fourteen cuts |
+| K3 chamber of 2.6 cm | T + 0.04 T² = 1.04 × 2.6 ÷ 2.367, T = 1.0944 h; × 14 = 15.32 h | first ball at 1.094 h, last at 15.3 h |
+| K4 the lead | 160 + 20 + 25 dirhams must be overcome. 180: free only after 25 dirhams have burned (2½ h), the flame is 3 cm down before that. 200: free after 5 dirhams, ½ h, 1.18 cm down | 180: out between 1.1 and 1.3 h, no ball; 200: sinks 1.1–1.3 cm, then fourteen balls; 220: never sinks |
+| K5 no trimming | length = 2.276 (t + 0.04 t²) cm for five hours = 13.66 cm, then 3.186 cm/h; 33.14 cm at 11.1 h | last ball between 10.9 and 11.3 h |
+| K6 the sword | counterweight 4 < 5 (hand and sword): lies on the wick; 12: 12 − 7 = 5 ≥ 4 cuts; 16: 12 − 11 = 1 moves, does not cut; 24: does not move; a 6-dirham ball with 8: 3 < 4 | as calculated |
+| K7 smaller candle | 3 cm, 1-dirham wick: 15 g ÷ (0.96 × 7.0686) = 2.2105 cm/h; sixteen marks of 2.2 cm = 238.9 g = 79.6 dirhams | 79.6 dirhams; fourteen balls, the worst under 6 min from its hour |
+| K8 conservation | burned + left = initial | equal to nine decimal places |
+| K9 determinism | — | same bits on two runs |
+
+Played through the interface on 2026-12-11:
+| Level | Choice | Result |
+|---|---|---|
+| 10.1 | 1.90 / 2.10 / 2.37 / 2.60 cm | last ball at 11:19 / 12:28 / passes, 14:01 / 15:19 |
+| 10.2 | 150 / 180 / 200 / 220 / 400 dirhams | out at 1:15 / out at 1:15 / flame sinks 1.2 cm / passes / passes |
+| 10.3 | 24 / 4 / 8 / 12 / 16 dirhams | sword never moves, last ball 11:08 / sword lies on the wick / passes / passes / weak stroke, 11:08 |
+| 10.4 | 3.0 + 1.0 + 2.20 + 12 / same with a 6-dirham ball / 2.5 + 1.0 + 3.20 + 12 / 3.5 + 1.5 + 2.45 + 12 / 3.0 + 1.0 + 1.80 + 6 | passes (80 dirhams, worst ball 3.8 min) / ball too light, 11:04 / candle 51.2 cm, too long / needs 121 dirhams / ball too light, 9:11 |
+
+Not validated, Machine 10: a candle's burning is not simulated from heat and wax flow; the rate is a number per dirham of wick, and the effect of an untrimmed wick is an estimate. Real candles also burn at a rate that depends on thickness, draught and temperature, all ignored. The pulleys' friction is a constant. Nothing has been compared with a real candle.
